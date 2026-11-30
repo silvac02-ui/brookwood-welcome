@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireplace Operation — animated explainer</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0d0a09; }
+  body { display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #stage {
+    position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9;
+    overflow: hidden; container-type: inline-size; cursor: pointer;
+    background: #1b1512; user-select: none;
+  }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #cap { position: absolute; left: 61%; top: 6.5%; width: 36%; color: #f6ece4; }
+  #tag { font-size: 1.55cqw; letter-spacing: .14em; text-transform: uppercase; color: #f5a623; font-weight: 700; min-height: 1.2em; }
+  #title { font-size: 3.4cqw; line-height: 1.12; margin: .5cqw 0 .8cqw; font-weight: 800; }
+  #sub { font-size: 1.9cqw; line-height: 1.35; margin: 0; color: #cdbfb5; min-height: 2.6em; }
+  #cap.big #title { font-size: 4.4cqw; }
+  .in { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.2cqw); } to { opacity: 1; transform: none; } }
+  #bar { position: absolute; left: 0; right: 0; bottom: 0; height: .6cqw; background: rgba(255,255,255,.08); }
+  #bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #e67e22, #f5c542); }
+  #fade { position: absolute; inset: 0; background: #0d0a09; pointer-events: none; opacity: 1; }
+  #paused { position: absolute; right: 1.4cqw; bottom: 1.6cqw; font-size: 1.3cqw; color: #8a7b72; letter-spacing: .08em; }
+  .flick { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .18s ease-in-out infinite alternate; }
+  .flick.b { animation-duration: .23s; animation-delay: -.1s; }
+  .flick.c { animation-duration: .29s; animation-delay: -.05s; }
+  @keyframes flick { from { transform: scale(1, 1) skewX(-2deg); } to { transform: scale(.94, 1.07) skewX(2deg); } }
+  @media (orientation: portrait) {
+    body { display: flex; flex-direction: column; justify-content: center; min-height: 100%; }
+    #stage { width: 100vw; aspect-ratio: auto; overflow: visible; }
+    svg { position: relative; height: auto; aspect-ratio: 16 / 9; }
+    #cap { position: static; width: auto; padding: 6vw 7vw 9vw; }
+    #tag { font-size: 3.6vw; }
+    #title, #cap.big #title { font-size: 7.6vw; margin: 1.5vw 0 2vw; }
+    #sub { font-size: 4.6vw; }
+    #bar { height: 1.2vw; }
+    #paused { font-size: 3.4vw; bottom: 3vw; }
+  }
+</style>
+</head>
+<body>
+<div id="stage" title="Click to pause / play">
+<svg viewBox="0 0 800 450" aria-label="Animated fireplace operation instructions">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241c18"/><stop offset="1" stop-color="#16110f"/>
+    </linearGradient>
+    <linearGradient id="fOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#d9480f"/><stop offset=".6" stop-color="#f08c00"/><stop offset="1" stop-color="#ffd43b" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="fInner" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#fff9db" stop-opacity=".3"/>
+    </linearGradient>
+    <linearGradient id="pilotG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#4dabf7"/><stop offset=".45" stop-color="#74c0fc"/><stop offset="1" stop-color="#ffa94d"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx=".5" cy=".75" r=".6">
+      <stop offset="0" stop-color="#ff922b" stop-opacity=".55"/><stop offset="1" stop-color="#ff922b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="metal" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#d9d4cf"/><stop offset=".6" stop-color="#8d8580"/><stop offset="1" stop-color="#4b4541"/>
+    </radialGradient>
+    <radialGradient id="hl" cx=".5" cy=".5" r=".5">
+      <stop offset=".55" stop-color="#f5a623" stop-opacity=".0"/><stop offset=".75" stop-color="#f5a623" stop-opacity=".45"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- room -->
+  <rect width="800" height="450" fill="url(#wall)"/>
+  <pattern id="rock" width="9" height="7" patternUnits="userSpaceOnUse">
+    <rect width="9" height="7" fill="#2a2725"/>
+    <circle cx="2" cy="2" r="1.8" fill="#4a4542"/><circle cx="6.5" cy="4.5" r="2" fill="#3b3734"/><circle cx="3" cy="6" r="1.2" fill="#55504c"/>
+  </pattern>
+  <linearGradient id="bark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5a4535"/><stop offset=".5" stop-color="#3f3027"/><stop offset="1" stop-color="#2a201b"/>
+  </linearGradient>
+
+  <!-- firebox -->
+  <rect x="22" y="22" width="436" height="292" rx="10" fill="#2b2421"/>
+  <rect x="32" y="30" width="416" height="278" rx="6" fill="#040303"/>
+  <ellipse id="glow" cx="240" cy="215" rx="200" ry="120" fill="url(#glowG)" opacity="0"/>
+
+  <!-- lava rock bed -->
+  <ellipse cx="240" cy="282" rx="196" ry="24" fill="url(#rock)"/>
+
+  <!-- back log -->
+  <rect x="70" y="196" width="340" height="52" rx="16" fill="url(#bark)"/>
+  <g stroke="#2a1f19" stroke-width="2" fill="none" opacity=".8">
+    <path d="M90,210 q40,-6 80,2 t90,-2 t80,4"/><path d="M85,228 q50,6 100,-2 t110,3 t70,-2"/>
+  </g>
+
+  <!-- flames (two clusters, like the log set) -->
+  <g id="flames" opacity="0"></g>
+
+  <!-- front / crossing logs -->
+  <g>
+    <rect x="68" y="168" width="130" height="30" rx="13" fill="url(#bark)" transform="rotate(-14 133 183)"/>
+    <ellipse cx="72" cy="196" rx="11" ry="13" fill="#8a6a4a"/>
+    <rect x="205" y="160" width="40" height="110" rx="16" fill="url(#bark)" transform="rotate(24 225 215)"/>
+    <rect x="285" y="168" width="140" height="30" rx="13" fill="url(#bark)" transform="rotate(-22 355 183)"/>
+    <ellipse cx="415" cy="170" rx="10" ry="13" fill="#8a6a4a" transform="rotate(-22 415 170)"/>
+    <rect x="345" y="150" width="34" height="80" rx="14" fill="#4b3a2e" transform="rotate(-30 362 190)"/>
+  </g>
+  <!-- grate -->
+  <g stroke="#111" stroke-width="5" stroke-linecap="round">
+    <line x1="80" y1="262" x2="400" y2="262"/><line x1="110" y1="245" x2="110" y2="270"/>
+    <line x1="240" y1="245" x2="240" y2="252"/><line x1="370" y1="245" x2="370" y2="270"/>
+  </g>
+  <!-- ember line -->
+  <g id="embers" opacity=".25">
+    <path d="M120,270 C170,266 210,272 240,268 C280,264 320,272 360,268" stroke="#ff6b1a" stroke-width="4" fill="none" stroke-dasharray="3 3" stroke-linecap="round"/>
+  </g>
+
+  <!-- pilot (front, under the grate) -->
+  <rect x="229" y="270" width="22" height="6" rx="2" fill="#555"/>
+  <g id="pilot" opacity="0">
+    <path class="flick" d="M240,270 C234,270 235,262 240,251 C245,262 246,270 240,270 Z" fill="url(#pilotG)"/>
+  </g>
+  <g id="sparks" opacity="0" stroke="#fff3bf" stroke-width="2" stroke-linecap="round"></g>
+  <circle id="pilotRing" cx="240" cy="262" r="20" fill="none" stroke="#f5a623" stroke-width="3" opacity="0"/>
+  <text id="pilotLabel" x="240" y="302" text-anchor="middle" font-size="13" font-weight="800" fill="#f5a623" opacity="0">PILOT</text>
+
+  <!-- control strip: striker LEFT, knob RIGHT -->
+  <rect x="22" y="322" width="436" height="98" rx="12" fill="#2a2321" stroke="#4a3f3a" stroke-width="2"/>
+  <text x="240" y="364" text-anchor="middle" font-size="11" letter-spacing="3" fill="#7d6f67" font-weight="700">CONTROLS</text>
+  <text x="240" y="380" text-anchor="middle" font-size="10" fill="#5f534c">◀ striker · knob ▶</text>
+
+  <circle id="strikerHl" cx="90" cy="372" r="36" fill="url(#hl)" opacity="0"/>
+  <circle cx="90" cy="372" r="22" fill="#1a1514" stroke="#3d3431" stroke-width="2"/>
+  <g id="striker"><circle cx="90" cy="372" r="15" fill="#c92a2a"/><circle cx="85" cy="367" r="5" fill="#ff8787" opacity=".5"/></g>
+  <text x="90" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#bfb1a8" letter-spacing="1.5">STRIKER</text>
+
+  <circle id="knobHl" cx="385" cy="372" r="48" fill="url(#hl)" opacity="0"/>
+  <text x="349" y="356" text-anchor="middle" font-size="10" font-weight="700" fill="#bfb1a8">OFF</text>
+  <text x="385" y="338" text-anchor="middle" font-size="10" font-weight="700" fill="#bfb1a8">PILOT</text>
+  <text x="421" y="356" text-anchor="middle" font-size="10" font-weight="700" fill="#bfb1a8">ON</text>
+  <circle id="timer" cx="385" cy="372" r="30" fill="none" stroke="#f5c542" stroke-width="3.5" stroke-linecap="round"
+          stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 385 372)" opacity="0"/>
+  <g id="knobPush">
+    <circle id="knobShadow" cx="387" cy="375" r="24" fill="#000" opacity=".5"/>
+    <g id="knobRot">
+      <circle cx="385" cy="372" r="23" fill="url(#metal)"/>
+      <circle cx="385" cy="372" r="17" fill="none" stroke="#6e6662" stroke-width="1.6" stroke-dasharray="2.5 3.5"/>
+      <rect x="383" y="351" width="4" height="20" rx="2" fill="#f5a623"/>
+    </g>
+  </g>
+  <text id="knobLabel" x="385" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#bfb1a8" letter-spacing="1.5">GAS KNOB</text>
+  <text id="knobSub" x="0" y="0" opacity="0"></text>
+  <g id="hold" opacity="0">
+    <rect x="330" y="400" width="110" height="18" rx="9" fill="#f5a623"/>
+    <text x="385" y="413" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1b1512" letter-spacing=".8">▼ PUSHED · HOLD</text>
+  </g>
+
+  <!-- remote (right column) -->
+  <g id="remote" opacity="0">
+    <g transform="translate(600 248) scale(1.25)">
+      <rect x="0" y="0" width="46" height="92" rx="12" fill="#1f1f22" stroke="#55555c" stroke-width="2"/>
+      <circle id="ripple" cx="23" cy="22" r="9" fill="none" stroke="#ff6b6b" stroke-width="2" opacity="0"/>
+      <circle id="rbtn" cx="23" cy="22" r="9" fill="#e03131"/>
+      <path d="M23,16 v6 M19,19 a5,5 0 1,0 8,0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <rect x="12" y="42" width="22" height="7" rx="3" fill="#3a3a40"/>
+      <rect x="12" y="55" width="22" height="7" rx="3" fill="#3a3a40"/>
+      <rect x="12" y="68" width="22" height="7" rx="3" fill="#3a3a40"/>
+      <text x="23" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#bfb1a8" letter-spacing="1">REMOTE</text>
+    </g>
+  </g>
+</svg>
+
+<div id="cap"><div id="tag"></div><div id="title"></div><p id="sub"></p></div>
+<div id="bar"><i></i></div>
+<div id="paused"></div>
+<div id="fade"></div>
+</div>
+
+<script>
+(() => {
+  const D = 45, K = D / 30;  // 45 s total; scenes authored on a 30-unit timeline
+  const scenes = [
+    [0, 3,  "",                    "Fireplace Operation",             "Turning it on — and lighting the pilot if it’s out.", true],
+    [3, 7,  "Step 1",              "Check the pilot light",           "Look to see if the small pilot flame is on."],
+    [7, 12, "Step 2 · Pilot is on","Turn the right knob to ON",       "The fireplace turns on. You can also use the remote."],
+    [12,14, "Pilot is off?",       "Light it manually",               "Six steps — keep watching."],
+    [14,17, "Manual · 1 of 6",     "Push in and turn the knob to PILOT", "Right-hand knob."],
+    [17,19, "Manual · 2 of 6",     "Push and hold the knob down",     "Don’t let go yet."],
+    [19,23, "Manual · 3 of 6",     "Press the striker repeatedly",    "Keep holding the knob until the pilot flame ignites."],
+    [23,26, "Manual · 4 of 6",     "Keep holding 30–60 seconds",      ""],
+    [26,28, "Manual · 5 of 6",     "Release, then turn to ON",        ""],
+    [28,30, "Manual · 6 of 6",     "Use the remote to turn it on",    "That’s it — enjoy the fire."]
+  ];
+  const $ = id => document.getElementById(id);
+  const cap = $("cap"), tag = $("tag"), title = $("title"), sub = $("sub");
+  const NS = "http://www.w3.org/2000/svg";
+
+  // build main flames
+  const flames = $("flames");
+  const tear = (x, base, w, h) =>
+    `M${x},${base} C${x-w},${base} ${x-w*.6},${base-h*.5} ${x},${base-h} C${x+w*.6},${base-h*.5} ${x+w},${base} ${x},${base} Z`;
+  [[145,18,70,"b"],[170,24,120,""],[195,18,85,"c"],[295,18,90,"b"],[322,24,135,"c"],[348,18,80,""]].forEach(([x,w,h,c]) => {
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "flick " + c);
+    g.innerHTML = `<path d="${tear(x,222,w,h)}" fill="url(#fOuter)"/><path d="${tear(x,222,w*.5,h*.55)}" fill="url(#fInner)"/>`;
+    flames.appendChild(g);
+  });
+  // sparks
+  const sparks = $("sparks");
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2, l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", 240 + Math.cos(a) * 6); l.setAttribute("y1", 262 + Math.sin(a) * 6);
+    l.setAttribute("x2", 240 + Math.cos(a) * 15); l.setAttribute("y2", 262 + Math.sin(a) * 15);
+    sparks.appendChild(l);
+  }
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = x => { x = clamp(x); return x < .5 ? 2*x*x : 1 - Math.pow(-2*x + 2, 2) / 2; };
+  const seg = (t, a, b) => ease((t - a) / (b - a));
+  const inR = (t, a, b) => t >= a && t < b;
+  const strikes = [19.4, 20.1, 20.8, 21.5];
+  const C = 188.5;
+
+  let cur = -1;
+  function setScene(i, t) {
+    if (i === cur) return;
+    cur = i;
+    const s = scenes[i];
+    tag.textContent = s[2]; title.textContent = s[3]; sub.textContent = s[4];
+    cap.classList.toggle("big", !!s[5]);
+    cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
+  }
+
+  function render(t) {
+    setScene(scenes.findIndex(s => t >= s[0] && t < s[1]), t);
+
+    // knob rotation (OFF −60°, PILOT 0°, ON +60°)
+    let ang;
+    if (t < 8) ang = 0;
+    else if (t < 12) ang = 60 * seg(t, 8, 9);
+    else if (t < 14) ang = 60 - 120 * seg(t, 12, 12.7);
+    else if (t < 26.6) ang = -60 + 60 * seg(t, 15, 16);
+    else ang = 60 * seg(t, 26.7, 27.5);
+    $("knobRot").setAttribute("transform", `rotate(${ang} 385 372)`);
+
+    // push in / release
+    let p = 0;
+    if (t >= 14 && t < 26.2) p = seg(t, 14.2, 14.5);
+    else if (t >= 26.2 && t < 26.6) p = 1 - seg(t, 26.2, 26.5);
+    $("knobPush").setAttribute("transform", `translate(385 372) scale(${1 - .09*p}) translate(-385 -372)`);
+    $("knobShadow").setAttribute("opacity", .5 - .35*p);
+    const holding = t >= 17 && t < 26.2;
+    $("hold").setAttribute("opacity", holding ? 1 : 0);
+    $("knobLabel").setAttribute("opacity", holding ? 0 : 1);
+    $("knobSub").setAttribute("opacity", holding ? 0 : 1);
+
+    // knob highlight while acting on it
+    const kh = inR(t,7.6,10) || inR(t,14,19) || inR(t,23,28) ? .6 + .4*Math.sin(t*6) : 0;
+    $("knobHl").setAttribute("opacity", Math.max(0, kh));
+
+    // striker
+    let press = 0, spark = 0;
+    strikes.forEach(s => { const d = t - s; if (d >= 0 && d < .3) { press = Math.max(press, 1 - d/.3); spark = Math.max(spark, 1 - d/.3); } });
+    $("striker").setAttribute("transform", `translate(90 372) scale(${1 - .14*press}) translate(-90 -372)`);
+    $("strikerHl").setAttribute("opacity", inR(t,19,22.2) ? .6 + .4*Math.sin(t*6) : 0);
+    sparks.setAttribute("opacity", spark);
+    sparks.setAttribute("transform", `rotate(${t*400 % 360} 240 262)`);
+
+    // pilot flame
+    let pil;
+    if (t < 12) pil = 1 - seg(t, 12, 12.5);
+    else if (t < 21.8) pil = t < 12.5 ? 1 - seg(t, 12, 12.5) : 0;
+    else pil = seg(t, 21.8, 22.2);
+    $("pilot").setAttribute("opacity", pil);
+    const ring = inR(t,3,7) || inR(t,21.8,23.2) || inR(t,12.6,14);
+    $("pilotRing").setAttribute("opacity", ring ? .55 + .45*Math.sin(t*7) : 0);
+    $("pilotRing").setAttribute("stroke", inR(t,12.6,14) ? "#ff6b6b" : "#f5a623");
+    $("pilotLabel").setAttribute("opacity", ring ? 1 : 0);
+    $("pilotLabel").textContent = inR(t,12.6,14) ? "PILOT OFF" : (inR(t,21.8,23.2) ? "LIT!" : "PILOT");
+
+    // main flames
+    let f = 0;
+    if (t >= 9 && t < 12) f = seg(t, 9, 10);
+    else if (t >= 12 && t < 12.6) f = 1 - seg(t, 12, 12.5);
+    else if (t >= 28.3) f = seg(t, 28.3, 28.9);
+    flames.setAttribute("opacity", f);
+    flames.setAttribute("transform", `translate(245 222) scale(${.85 + .15*f}, ${.2 + .8*f}) translate(-245 -222)`);
+    $("glow").setAttribute("opacity", Math.max(f, pil * .22));
+    $("embers").setAttribute("opacity", .15 + .85*f);
+
+    // hold timer (30–60 s, sped up)
+    if (inR(t, 23, 26.2)) {
+      const fr = clamp((t - 23) / 2.8);
+      $("timer").setAttribute("opacity", 1);
+      $("timer").setAttribute("stroke-dashoffset", C * (1 - fr));
+      sub.textContent = `Held: ${Math.round(fr * 45)} s  (sped up)`;
+    } else $("timer").setAttribute("opacity", 0);
+
+    // remote
+    let r = 0;
+    if (t >= 9.8 && t < 12.2) r = Math.min(seg(t, 9.8, 10.3), 1 - seg(t, 11.8, 12.2));
+    else if (t >= 27.6) r = seg(t, 27.6, 28);
+    $("remote").setAttribute("opacity", r);
+    $("remote").setAttribute("transform", `translate(0 ${(1 - r) * 18})`);
+    const rp = t >= 28.1 && t < 28.9 ? (t - 28.1) / .8 : (t >= 10.6 && t < 11.4 ? (t - 10.6) / .8 : -1);
+    if (rp >= 0) { $("ripple").setAttribute("r", 9 + rp*14); $("ripple").setAttribute("opacity", 1 - rp); }
+    else $("ripple").setAttribute("opacity", 0);
+    $("rbtn").setAttribute("fill", inR(t,28.1,28.4) || inR(t,10.6,10.9) ? "#ff8787" : "#e03131");
+
+    // progress + loop fade
+    document.querySelector("#bar i").style.width = (t / 30 * 100) + "%";
+    $("fade").style.opacity = t < .4 ? 1 - t/.4 : (t > 29.7 ? (t - 29.7)/.3 : 0);
+  }
+
+  let start = performance.now(), paused = false, pausedAt = 0;
+  function frame() {
+    const now = performance.now();
+    if (!paused) render((((now - start) / 1000) % D) / K);
+    requestAnimationFrame(frame);
+  }
+  $("stage").addEventListener("click", () => {
+    const now = performance.now();
+    if (paused) { start = now - pausedAt * 1000; paused = false; $("paused").textContent = ""; }
+    else { pausedAt = ((now - start) / 1000) % D; paused = true; $("paused").textContent = "❚❚ PAUSED — click to play"; }
+    document.querySelectorAll(".flick").forEach(el => el.style.animationPlayState = paused ? "paused" : "running");
+  });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
