@@ -74,12 +74,28 @@
   body.portrait li b{font-size:36px}
   body.portrait li span{font-size:27px}
   body.portrait .foot{margin-top:auto;padding:30px 40px;gap:36px;font-size:29px}
+
+  /* Weather (portrait only, top-right of welcome panel) */
+  #wx{display:none}
+  body.portrait #wx.on{display:block;position:absolute;top:74px;right:90px;width:430px;color:var(--cream)}
+  body.portrait .left{position:relative}
+  #wx .wk{font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  #wx .today{display:flex;align-items:center;gap:18px;margin:10px 0 2px}
+  #wx .today svg{width:92px;height:92px;flex:none}
+  #wx .big{font-family:"Bitter",serif;font-weight:800;font-size:90px;line-height:1}
+  #wx .lo{font-size:40px;font-weight:600;opacity:.75}
+  #wx .desc{font-size:28px;font-weight:500;opacity:.9;margin-bottom:10px}
+  #wx .row{display:grid;grid-template-columns:92px 60px 1fr auto;align-items:center;column-gap:14px;
+    padding:5px 0;border-top:2px solid rgba(244,239,227,.18);font-size:31px;font-weight:600}
+  #wx .row svg{width:46px;height:46px}
+  #wx .row .rn{font-size:26px;opacity:.75;text-align:right}
 </style>
 </head>
 <body>
 <div id="stage">
 <div class="wrap">
   <section class="left">
+    <div id="wx"></div>
     <div class="brand">The View at the Blue &middot; Brookwood</div>
     <div class="hello">Welcome,</div>
     <div class="name" id="name">&nbsp;</div>
@@ -147,22 +163,56 @@
 var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function fit(){var p=window.innerHeight>window.innerWidth;document.body.classList.toggle('portrait',p);
   var W=p?1440:2560,H=p?2560:1440,s=Math.min(window.innerWidth/W,window.innerHeight/H),st=document.getElementById('stage');
-  st.style.transform='scale('+s+')';st.style.left=((window.innerWidth-W*s)/2)+'px';st.style.top=((window.innerHeight-H*s)/2)+'px';}
+  st.style.transform='scale('+s+')';st.style.left=((window.innerWidth-W*s)/2)+'px';st.style.top=((window.innerHeight-H*s)/2)+'px';if(window.placeWx)placeWx();}
 function pd(s){var p=s.split('-');return {y:+p[0],m:+p[1]-1,d:+p[2]};}
 function at10(s){var a=pd(s);return new Date(a.y,a.m,a.d,10,0,0).getTime();}
 function pick(list,now){for(var i=0;i<list.length;i++){var g=list[i];if(g&&g.name&&g.arrive&&g.depart&&at10(g.arrive)<=now&&now<at10(g.depart))return g;}return null;}
 var shown=null;
+
+/* ---- Blue Ridge weather (Open-Meteo, free, no key) ---- */
+var WX_URL='https://api.open-meteo.com/v1/forecast?latitude=34.864&longitude=-84.324&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=4';
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wxShown=null;
+function wxKind(c){if(c<=1)return'sun';if(c<=2)return'part';if(c<=3)return'cloud';if(c<=48)return'fog';
+  if((c>=71&&c<=77)||c===85||c===86)return'snow';if(c>=95)return'storm';return'rain';}
+function wxText(k){return{sun:'Sunny',part:'Partly cloudy',cloud:'Cloudy',fog:'Foggy',snow:'Snow',storm:'Thunderstorms',rain:'Rain'}[k];}
+function wxIcon(k){var Y='#d9a441',C='#f4efe3',sun='<circle cx="22" cy="22" r="9" fill="'+Y+'"/><g stroke="'+Y+'" stroke-width="3" stroke-linecap="round"><path d="M22 6v4M22 34v4M6 22h4M34 22h4M10.7 10.7l2.8 2.8M30.5 30.5l2.8 2.8M10.7 33.3l2.8-2.8M30.5 13.5l2.8-2.8"/></g>',
+  cl='<path d="M17 44h24a9 9 0 0 0 0-18 12 12 0 0 0-23-2 10 10 0 0 0-1 20z" fill="'+C+'"/>',s='';
+  if(k==='sun')s='<g transform="translate(6 6)">'+sun+'</g>';
+  else if(k==='part')s=sun+'<g transform="translate(6 6)">'+cl+'</g>';
+  else if(k==='fog')s='<g stroke="'+C+'" stroke-width="4" stroke-linecap="round"><path d="M10 22h36M14 32h32M10 42h30"/></g>';
+  else{s='<g transform="translate(0 -6)">'+cl+'</g>';
+    if(k==='rain')s+='<g stroke="#8fb8d8" stroke-width="3.5" stroke-linecap="round"><path d="M22 44l-3 7M32 44l-3 7M42 44l-3 7"/></g>';
+    if(k==='snow')s+='<g fill="'+C+'"><circle cx="20" cy="48" r="2.6"/><circle cx="30" cy="51" r="2.6"/><circle cx="40" cy="48" r="2.6"/></g>';
+    if(k==='storm')s+='<path d="M31 40l-7 10h6l-4 8 10-12h-6l4-6z" fill="'+Y+'"/>';}
+  return '<svg viewBox="0 0 56 56">'+s+'</svg>';}
+function wxRender(d){var key=JSON.stringify(d);if(key===wxShown)return;wxShown=key;
+  var t=d.time,hi=d.temperature_2m_max,lo=d.temperature_2m_min,c=d.weather_code,p=d.precipitation_probability_max||[];
+  var k0=wxKind(c[0]),h='<div class="wk">Blue Ridge Weather</div><div class="today">'+wxIcon(k0)+
+    '<div><span class="big">'+Math.round(hi[0])+'&deg;</span> <span class="lo">/ '+Math.round(lo[0])+'&deg;</span></div></div>'+
+    '<div class="desc">Today &middot; '+wxText(k0)+(p[0]>=20?' &middot; '+p[0]+'% rain':'')+'</div>';
+  for(var i=1;i<4&&i<t.length;i++){var dt=t[i].split('-'),day=DAYS[new Date(+dt[0],+dt[1]-1,+dt[2]).getDay()];
+    h+='<div class="row"><span>'+day+'</span>'+wxIcon(wxKind(c[i]))+'<span>'+Math.round(hi[i])+'&deg; <span style="opacity:.7">/ '+Math.round(lo[i])+'&deg;</span></span><span class="rn">'+(p[i]>=20?p[i]+'%':'')+'</span></div>';}
+  var el=document.getElementById('wx');el.innerHTML=h;el.className='on';placeWx();}
+function wxUpdate(){var x=new XMLHttpRequest();x.open('GET',WX_URL,true);x.timeout=20000;
+  x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.daily&&j.daily.time)wxRender(j.daily);}catch(e){}};x.send();}
+/* keep long guest names clear of the weather box in portrait */
+function fitName(){var el=document.getElementById('name');if(!document.body.classList.contains('portrait'))return;
+  el.style.width='max-content';var f=parseFloat(el.style.fontSize)||170;
+  while(el.offsetWidth>780&&f>70){f-=6;el.style.fontSize=f+'px';}el.style.width='';}
+function placeWx(){var rule=document.querySelector('.left .rule'),w=document.getElementById('wx');rule.style.marginTop='';
+  if(!document.body.classList.contains('portrait')||w.className!=='on')return;
+  var need=w.offsetTop+w.offsetHeight+24-rule.offsetTop; if(need>0)rule.style.marginTop=(parseFloat(getComputedStyle(rule).marginTop)+need)+'px';}
 function render(g){
   var key=g?(g.name+g.arrive):'general'; if(key===shown)return; shown=key;  // only redraw e-paper when something changes
   var el=document.getElementById('name'),name=g?g.name:'Friends';
   el.textContent=name+'!';var n=name.length;
-  el.style.fontSize=(n<=6?210:n<=9?170:n<=13?128:100)+'px';
+  el.style.fontSize=(n<=6?210:n<=9?170:n<=13?128:100)+'px';fitName();
   var fire='<b>Fireplaces:</b> Oct&ndash;Apr', mo=new Date().getMonth();
   if(g){var a=pd(g.arrive),b=pd(g.depart);
     document.getElementById('dates').textContent=M[a.m]+' '+a.d+' – '+(a.m===b.m&&a.y===b.y?'':M[b.m]+' ')+b.d+', '+b.y; mo=a.m;}
   else document.getElementById('dates').textContent='Make yourselves at home.';
   if(!(mo>=9||mo<=3)) fire='<b>Fireplaces:</b> off for summer';
-  document.getElementById('fire').innerHTML=fire;
+  document.getElementById('fire').innerHTML=fire;placeWx();
 }
 function update(){
   var x=new XMLHttpRequest();x.open('GET','guests.json?t='+Date.now(),true);
@@ -170,7 +220,7 @@ function update(){
   x.onerror=function(){if(shown===null)render(null);};
   x.send();
 }
-fit();window.addEventListener('resize',fit);update();setInterval(update,30*60*1000);
+fit();window.addEventListener('resize',fit);update();wxUpdate();setInterval(function(){update();wxUpdate();},30*60*1000);
 </script>
 </body>
 </html>
