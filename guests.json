@@ -1,8 +1,57 @@
 [
-  {"name": "Ana", "arrive": "2026-12-05", "depart": "2026-12-09"},
-  {"name": "Denise", "arrive": "2026-12-12", "depart": "2026-12-17"},
-  {"name": "Leigh", "arrive": "2026-12-17", "depart": "2026-12-22"},
-  {"name": "Andy", "arrive": "2026-12-23", "depart": "2026-12-27"},
-  {"name": "Joel", "arrive": "2026-12-27", "depart": "2026-12-30"},
-  {"name": "Alec", "arrive": "2026-12-30", "depart": "2027-01-02"}
+  {
+    "name": "Kendall",
+    "arrive": "2026-11-28",
+    "depart": "2026-12-05"
+  },
+  {
+    "name": "Ana",
+    "arrive": "2026-12-05",
+    "depart": "2026-12-09"
+  },
+  {
+    "name": "Denise",
+    "arrive": "2026-12-12",
+    "depart": "2026-12-17"
+  },
+  {
+    "name": "Leigh",
+    "arrive": "2026-12-17",
+    "depart": "2026-12-22"
+  },
+  {
+    "name": "Andy",
+    "arrive": "2026-12-23",
+    "depart": "2026-12-27"
+  },
+  {
+    "name": "Joel",
+    "arrive": "2026-12-27",
+    "depart": "2026-12-30"
+  },
+  {
+    "name": "Alec",
+    "arrive": "2026-12-30",
+    "depart": "2027-01-02"
+  },
+  {
+    "name": "Morgan",
+    "arrive": "2027-02-04",
+    "depart": "2027-02-08"
+  },
+  {
+    "name": "Adriana",
+    "arrive": "2027-02-23",
+    "depart": "2027-02-27"
+  },
+  {
+    "name": "Chris",
+    "arrive": "2027-03-22",
+    "depart": "2027-03-27"
+  },
+  {
+    "name": "Tiana",
+    "arrive": "2027-04-14",
+    "depart": "2027-04-19"
+  }
 ]
