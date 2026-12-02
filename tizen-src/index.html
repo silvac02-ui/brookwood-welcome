@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Brookwood Welcome</title>
+<style>html,body{margin:0;height:100%;background:#f4efe3;color:#1f3d2b;font:40px sans-serif;display:flex;align-items:center;justify-content:center;text-align:center}</style>
+</head><body><div id="m">Loading welcome screen&hellip;</div>
+<script>
+// Opens the live welcome page. If the internet isn't ready yet, keeps trying every 30 seconds.
+var URL_LIVE='https://silvac02-ui.github.io/brookwood-welcome/index.html';
+function go(){
+  var x=new XMLHttpRequest();
+  x.open('GET',URL_LIVE+'?t='+Date.now(),true); x.timeout=20000;
+  x.onload=function(){ if(x.status>=200&&x.status<400){ window.location.replace(URL_LIVE); } else retry(); };
+  x.onerror=x.ontimeout=retry; x.send();
+}
+function retry(){ document.getElementById('m').innerHTML='Connecting to Wi-Fi&hellip;'; setTimeout(go,30000); }
+go();
+</script></body></html>
