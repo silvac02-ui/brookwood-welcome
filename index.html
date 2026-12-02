@@ -223,7 +223,7 @@ function wxUpdate(){var x=new XMLHttpRequest();x.open('GET',WX_URL,true);x.timeo
   x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.daily&&j.daily.time)wxRender(j.daily);}catch(e){}};x.send();}
 /* keep long guest names clear of the weather box in portrait */
 function fitName(){var el=document.getElementById('name');if(!document.body.classList.contains('portrait'))return;
-  el.style.width='max-content';var f=parseFloat(el.style.fontSize)||170;
+  el.style.width='max-content';var f=Math.min(parseFloat(el.style.fontSize)||170,170);el.style.fontSize=f+'px';
   while(el.offsetWidth>780&&f>70){f-=6;el.style.fontSize=f+'px';}el.style.width='';}
 function placeWx(){var rule=document.querySelector('.left .rule'),w=document.getElementById('wx');rule.style.marginTop='';
   if(!document.body.classList.contains('portrait')||w.className!=='on')return;
