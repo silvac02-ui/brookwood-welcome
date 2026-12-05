@@ -147,6 +147,19 @@
   body.portrait li{padding:10px 0}
   body.portrait li.r{padding:5px 0}
   body.portrait li.r .qr{width:98px;height:98px}
+
+  #wx .rhead{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:20px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:#8fb8d8;margin:2px 0 2px}
+  #wx .rhead .drop{width:16px;height:21px}
+  #wx .drop{display:inline-block;vertical-align:-2px}
+  #wx .row .rn .drop{display:none}
+  #wx .row .rn{color:#bcd6ea;opacity:1}
+  body:not(.portrait) #wx .rhead{display:none}
+  body:not(.portrait) #wx .row .rn .drop{display:inline-block;width:13px;height:17px;margin-right:3px}
+  body:not(.portrait) #wx.on{gap:22px}
+  body:not(.portrait) #wx .today > div, body:not(.portrait) #wx .row span{white-space:nowrap}
+  body:not(.portrait) #wx .desc{width:130px;font-size:21px}
+  body:not(.portrait) #wx .row{padding-left:20px;column-gap:6px;font-size:24px}
 </style>
 </head>
 <body>
@@ -231,6 +244,7 @@ var shown=null;
 /* ---- Blue Ridge weather (Open-Meteo, free, no key) ---- */
 var WX_URL='https://api.open-meteo.com/v1/forecast?latitude=34.864&longitude=-84.324&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=4';
 var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wxShown=null;
+var DROP='<svg class="drop" viewBox="0 0 20 26"><path d="M10 1C10 1 2 11 2 17a8 8 0 0 0 16 0C18 11 10 1 10 1z" fill="#8fb8d8"/></svg>';
 function wxKind(c){if(c<=1)return'sun';if(c<=2)return'part';if(c<=3)return'cloud';if(c<=48)return'fog';
   if((c>=71&&c<=77)||c===85||c===86)return'snow';if(c>=95)return'storm';return'rain';}
 function wxText(k){return{sun:'Sunny',part:'Partly cloudy',cloud:'Cloudy',fog:'Foggy',snow:'Snow',storm:'Thunderstorms',rain:'Rain'}[k];}
@@ -248,9 +262,10 @@ function wxRender(d){var key=JSON.stringify(d);if(key===wxShown)return;wxShown=k
   var t=d.time,hi=d.temperature_2m_max,lo=d.temperature_2m_min,c=d.weather_code,p=d.precipitation_probability_max||[];
   var k0=wxKind(c[0]),h='<div class="wk">Blue Ridge Weather</div><div class="today">'+wxIcon(k0)+
     '<div><span class="big">'+Math.round(hi[0])+'&deg;</span> <span class="lo">/ '+Math.round(lo[0])+'&deg;</span></div></div>'+
-    '<div class="desc">Today &middot; '+wxText(k0)+(p[0]>=20?' &middot; '+p[0]+'% rain':'')+'</div>';
+    '<div class="desc">Today &middot; '+wxText(k0)+(p[0]>=20?' &middot; '+p[0]+'% rain':'')+'</div>'+
+    '<div class="rhead">'+DROP+'Rain</div>';
   for(var i=1;i<4&&i<t.length;i++){var dt=t[i].split('-'),day=DAYS[new Date(+dt[0],+dt[1]-1,+dt[2]).getDay()];
-    h+='<div class="row"><span>'+day+'</span>'+wxIcon(wxKind(c[i]))+'<span>'+Math.round(hi[i])+'&deg; <span style="opacity:.7">/ '+Math.round(lo[i])+'&deg;</span></span><span class="rn">'+(p[i]>=20?p[i]+'%':'')+'</span></div>';}
+    h+='<div class="row"><span>'+day+'</span>'+wxIcon(wxKind(c[i]))+'<span>'+Math.round(hi[i])+'&deg; <span style="opacity:.7">/ '+Math.round(lo[i])+'&deg;</span></span><span class="rn">'+DROP+(p[i]!=null?p[i]:0)+'%</span></div>';}
   var el=document.getElementById('wx');el.innerHTML=h;el.className='on';placeWx();}
 function wxUpdate(){var x=new XMLHttpRequest();x.open('GET',WX_URL,true);x.timeout=20000;
   x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.daily&&j.daily.time)wxRender(j.daily);}catch(e){}};x.send();}
