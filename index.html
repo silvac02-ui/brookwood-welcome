@@ -160,6 +160,13 @@
   body:not(.portrait) #wx .today > div, body:not(.portrait) #wx .row span{white-space:nowrap}
   body:not(.portrait) #wx .desc{width:130px;font-size:21px}
   body:not(.portrait) #wx .row{padding-left:20px;column-gap:6px;font-size:24px}
+  #wx .flake{display:inline-block;vertical-align:-3px;width:20px;height:20px}
+  #wx .rhead .flake{width:18px;height:18px}
+  #wx .row .rn.snow{color:#eaf3fb}
+  #wx .row .rn .flake{margin-right:4px}
+  body:not(.portrait) #wx .row .rn .flake{width:16px;height:16px;margin-right:3px}
+  #wx .row .rn svg.flake{width:20px;height:20px}
+  #wx .row .rn svg.drop{width:14px;height:18px}
 </style>
 </head>
 <body>
@@ -242,8 +249,9 @@ function pick(list,now){for(var i=0;i<list.length;i++){var g=list[i];if(g&&g.nam
 var shown=null;
 
 /* ---- Blue Ridge weather (Open-Meteo, free, no key) ---- */
-var WX_URL='https://api.open-meteo.com/v1/forecast?latitude=34.864&longitude=-84.324&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=4';
+var WX_URL='https://api.open-meteo.com/v1/forecast?latitude=34.864&longitude=-84.324&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=4';
 var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], wxShown=null;
+var FLAKE='<svg class="flake" viewBox="0 0 24 24"><g stroke="#eaf3fb" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3 10.5l3.6-.6-1.2-3.5M21 13.5l-3.6.6 1.2 3.5M3 13.5l3.6.6-1.2 3.5M21 10.5l-3.6-.6 1.2-3.5"/></g></svg>';
 var DROP='<svg class="drop" viewBox="0 0 20 26"><path d="M10 1C10 1 2 11 2 17a8 8 0 0 0 16 0C18 11 10 1 10 1z" fill="#8fb8d8"/></svg>';
 function wxKind(c){if(c<=1)return'sun';if(c<=2)return'part';if(c<=3)return'cloud';if(c<=48)return'fog';
   if((c>=71&&c<=77)||c===85||c===86)return'snow';if(c>=95)return'storm';return'rain';}
@@ -259,13 +267,15 @@ function wxIcon(k){var Y='#d9a441',C='#f4efe3',sun='<circle cx="22" cy="22" r="9
     if(k==='storm')s+='<path d="M31 40l-7 10h6l-4 8 10-12h-6l4-6z" fill="'+Y+'"/>';}
   return '<svg viewBox="0 0 56 56">'+s+'</svg>';}
 function wxRender(d){var key=JSON.stringify(d);if(key===wxShown)return;wxShown=key;
-  var t=d.time,hi=d.temperature_2m_max,lo=d.temperature_2m_min,c=d.weather_code,p=d.precipitation_probability_max||[];
+  var t=d.time,hi=d.temperature_2m_max,lo=d.temperature_2m_min,c=d.weather_code,p=d.precipitation_probability_max||[],sn=d.snowfall_sum||[];
+  function snowy(i){return wxKind(c[i])==='snow'||(sn[i]||0)>0;}
+  var anySnow=snowy(1)||snowy(2)||snowy(3);
   var k0=wxKind(c[0]),h='<div class="wk">Blue Ridge Weather</div><div class="today">'+wxIcon(k0)+
     '<div><span class="big">'+Math.round(hi[0])+'&deg;</span> <span class="lo">/ '+Math.round(lo[0])+'&deg;</span></div></div>'+
-    '<div class="desc">Today &middot; '+wxText(k0)+(p[0]>=20?' &middot; '+p[0]+'% rain':'')+'</div>'+
-    '<div class="rhead">'+DROP+'Rain</div>';
+    '<div class="desc">Today &middot; '+wxText(k0)+(p[0]>=20?' &middot; '+p[0]+'% '+(snowy(0)?'snow':'rain'):'')+'</div>'+
+    '<div class="rhead">'+DROP+(anySnow?FLAKE+'Rain / Snow':'Rain')+'</div>';
   for(var i=1;i<4&&i<t.length;i++){var dt=t[i].split('-'),day=DAYS[new Date(+dt[0],+dt[1]-1,+dt[2]).getDay()];
-    h+='<div class="row"><span>'+day+'</span>'+wxIcon(wxKind(c[i]))+'<span>'+Math.round(hi[i])+'&deg; <span style="opacity:.7">/ '+Math.round(lo[i])+'&deg;</span></span><span class="rn">'+DROP+(p[i]!=null?p[i]:0)+'%</span></div>';}
+    h+='<div class="row"><span>'+day+'</span>'+wxIcon(wxKind(c[i]))+'<span>'+Math.round(hi[i])+'&deg; <span style="opacity:.7">/ '+Math.round(lo[i])+'&deg;</span></span><span class="rn'+(snowy(i)?' snow':'')+'">'+(snowy(i)?FLAKE:DROP)+(p[i]!=null?p[i]:0)+'%</span></div>';}
   var el=document.getElementById('wx');el.innerHTML=h;el.className='on';placeWx();}
 function wxUpdate(){var x=new XMLHttpRequest();x.open('GET',WX_URL,true);x.timeout=20000;
   x.onload=function(){try{var j=JSON.parse(x.responseText);if(j.daily&&j.daily.time)wxRender(j.daily);}catch(e){}};x.send();}
