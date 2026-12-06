@@ -1,10 +1,5 @@
 [
   {
-    "name": "Kendall",
-    "arrive": "2026-11-28",
-    "depart": "2026-12-05"
-  },
-  {
     "name": "Ana",
     "arrive": "2026-12-05",
     "depart": "2026-12-09"
@@ -33,11 +28,6 @@
     "name": "Alec",
     "arrive": "2026-12-30",
     "depart": "2027-01-02"
-  },
-  {
-    "name": "Keshawn",
-    "arrive": "2027-01-21",
-    "depart": "2027-01-24"
   },
   {
     "name": "Steve",
