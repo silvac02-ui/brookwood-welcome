@@ -7,6 +7,7 @@ set -uo pipefail
 DIR=/opt/windy-sign
 WWW=$DIR/www
 FORCE=${1:-}
+TEST_GUEST=${2:-}   # optional: sudo windy-sign --force "Name" makes a test picture for tonight
 log() { echo "$(date '+%F %T') $*"; }
 
 IP=$(hostname -I | awk '{print $1}')
@@ -19,7 +20,7 @@ else
   CHROME=$(command -v chromium || command -v chromium-browser)
   SHOT=$(mktemp --suffix=.png)
   log "making the picture (can take 1-2 minutes)"
-  "$DIR/venv/bin/python" -u "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | tail -5 | while read -r l; do log "$l"; done
+  "$DIR/venv/bin/python" -u "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)${TEST_GUEST:+&guest=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$TEST_GUEST")}" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | tail -5 | while read -r l; do log "$l"; done
   if [ ! -s "$SHOT" ]; then log "screenshot failed"; exit 1; fi
 
   # 2. Build the PNG + manifest (skips if nothing changed, to save battery)

@@ -296,6 +296,10 @@ function render(g){
   placeWx();
 }
 function update(){
+  // test mode for the Pi: ?guest=Name shows that name for tonight (never used by the real schedule)
+  var tg=(location.search.match(/[?&]guest=([^&]+)/)||[])[1];
+  if(tg){var d=new Date(),f=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);},n=new Date(d.getTime()+864e5);
+    render({name:decodeURIComponent(tg.replace(/\+/g,' ')),arrive:f(d),depart:f(n)});return;}
   var x=new XMLHttpRequest();x.open('GET','guests.json?t='+Date.now(),true);
   x.onload=function(){try{if(x.status==200){render(pick(JSON.parse(x.responseText),Date.now()));return;}}catch(e){} if(shown===null)render(null);};
   x.onerror=function(){if(shown===null)render(null);};
