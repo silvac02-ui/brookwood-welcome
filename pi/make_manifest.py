@@ -27,12 +27,13 @@ os.makedirs(www, exist_ok=True)
 tmp = os.path.join(www, '_new.png')
 img.save(tmp, 'PNG', optimize=True)
 data = open(tmp, 'rb').read()
-cid = 'windy-' + hashlib.sha256(data).hexdigest()[:16].upper()
+hid = 'windy-' + hashlib.sha256(data).hexdigest()[:16].upper()   # same picture -> same hid
+cid = hid + '-' + datetime.datetime.now().strftime('%m%d%H%M%S')  # unique per send
 
 last = os.path.join(www, 'last_id')
-if os.path.exists(last) and open(last).read().strip() == cid:
+if os.path.exists(last) and open(last).read().strip() == hid:
     os.remove(tmp)
-    print('unchanged', cid)
+    print('unchanged', hid)
     sys.exit(3)
 
 for old in glob.glob(os.path.join(www, 'windy-*.png')):
