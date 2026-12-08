@@ -29,22 +29,23 @@ wake() {
 python3 - "$PANEL_MAC" "$PANEL_IP" <<'PY'
 import socket, sys, time
 mac = bytes.fromhex(sys.argv[1].replace(':', '').replace('-', '')); ip = sys.argv[2]
+subnet_bcast = '.'.join(ip.split('.')[:3] + ['255'])
 pkt = b'\xff' * 6 + mac * 16
 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
 for _ in range(3):
-    for t in [('255.255.255.255', 9), (ip, 9), (ip, 7)]:
+    for t in [(subnet_bcast, 9), (subnet_bcast, 7), ('255.255.255.255', 9), (ip, 9), (ip, 7)]:
         try: s.sendto(pkt, t)
         except OSError: pass
     time.sleep(0.1)
 PY
 }
 log "waking screen"; wake; sleep 4
-for attempt in 1 2 3 4 5 6; do
+for attempt in 1 2 3 4 5 6 7 8 9 10; do
   OUT=$("$DIR/venv/bin/samsung-mdc" -p "$PANEL_PIN" -t 12 --connect-timeout 8 "0@$PANEL_IP" \
         set_content_download "$BASE/content.json" 2>&1 | tail -1)
   case "$OUT" in
     *rror*|*NAK*|*imeout*|*refused*|*nreachable*)
-      log "attempt $attempt: $OUT"; [ $((attempt % 2)) -eq 0 ] && wake; sleep 4 ;;
+      log "attempt $attempt: $OUT"; wake; sleep 4 ;;
     *) log "pushed $NEWID: $OUT"; echo "$NEWID" > "$WWW/last_id"; exit 0 ;;
   esac
 done
