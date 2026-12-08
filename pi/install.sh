@@ -26,11 +26,20 @@ chmod +x "$DIR/windy-sign.sh"; ln -sf "$DIR/windy-sign.sh" /usr/local/bin/windy-
 
 if [ ! -f /etc/windy-sign.conf ]; then
   echo "== Screen details =="
-  echo "Find the screen's IP address in VXT (Screen > windy-welcome > Detail Info), or in your router."
-  PANEL_IP=$(ask "Screen IP address")
-  PANEL_MAC=$(ask "Screen MAC address" "b0:f2:f6:27:e1:52")
-  read -r -s -p "Screen MDC PIN (4 digits, not shown): " PANEL_PIN </dev/tty; echo
-  PAGE_URL=$(ask "Welcome page" "https://silvac02-ui.github.io/brookwood-welcome/windy-welcome/")
+  echo "Which cabin is this Pi for?  1) Windy Valley   2) Brookwood"
+  CABIN=$(ask "Type 1 or 2" "1")
+  if [ "$CABIN" = "2" ]; then
+    DEF_MAC="74:6d:fa:51:60:92"; DEF_IP="192.168.50.248"
+    DEF_URL="https://silvac02-ui.github.io/brookwood-welcome/"
+  else
+    DEF_MAC="b0:f2:f6:27:e1:52"; DEF_IP="192.168.101.135"
+    DEF_URL="https://silvac02-ui.github.io/brookwood-welcome/windy-welcome/"
+  fi
+  echo "Check the screen's IP address in VXT (Screen > Detail Info) - it can change."
+  PANEL_IP=$(ask "Screen IP address" "$DEF_IP")
+  PANEL_MAC=$(ask "Screen MAC address" "$DEF_MAC")
+  read -r -s -p "Screen PIN (the one set in VXT, not shown): " PANEL_PIN </dev/tty; echo
+  PAGE_URL=$(ask "Welcome page" "$DEF_URL")
   umask 077
   cat > /etc/windy-sign.conf <<EOF
 PANEL_IP="$PANEL_IP"
@@ -84,3 +93,4 @@ sleep 2
 "$DIR/windy-sign.sh" --force || echo "First push failed - see above. Fix /etc/windy-sign.conf, then run: sudo windy-sign --force"
 echo
 echo "Done. Logs: journalctl -u windy-sign   Run now: sudo windy-sign --force"
+echo "IMPORTANT: once a push works, delete this screen's schedule in VXT, or VXT will put its own picture back."
