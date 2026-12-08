@@ -51,6 +51,8 @@ for i in $(seq 1 30); do
   ping -c 1 -W 1 "$PANEL_IP" >/dev/null 2>&1 && { log "screen is awake"; break; }
   [ $((i % 5)) -eq 0 ] && wake
 done
+# keep the screen in phone-app mode (04); VXT cloud mode (05) ignores pictures sent this way
+"$DIR/venv/bin/samsung-mdc" -p "$PANEL_PIN" -t 12 --connect-timeout 8 "0@$PANEL_IP" raw c7:81 04 >/dev/null 2>&1 && sleep 2
 for attempt in 1 2 3 4 5 6 7 8 9 10; do
   OUT=$("$DIR/venv/bin/samsung-mdc" -p "$PANEL_PIN" -t 12 --connect-timeout 8 "0@$PANEL_IP" \
         set_content_download "$BASE/content.json" 2>&1 | tail -1)
