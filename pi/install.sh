@@ -21,6 +21,7 @@ echo "== Downloading the updater =="
 curl -fsSL "$REPO/windy-sign.sh"     -o "$DIR/windy-sign.sh"
 curl -fsSL "$REPO/make_manifest.py"  -o "$DIR/make_manifest.py"
 curl -fsSL "$REPO/render.py"         -o "$DIR/render.py"
+curl -fsSL "$REPO/server.py"         -o "$DIR/server.py"
 chmod +x "$DIR/windy-sign.sh"; ln -sf "$DIR/windy-sign.sh" /usr/local/bin/windy-sign
 
 if [ ! -f /etc/windy-sign.conf ]; then
@@ -47,7 +48,7 @@ cat > /etc/systemd/system/windy-sign-web.service <<EOF
 Description=Windy Valley sign picture server
 After=network-online.target
 [Service]
-ExecStart=/usr/bin/python3 -m http.server 8088 --directory $DIR/www
+ExecStart=/usr/bin/python3 $DIR/server.py 8088
 Restart=always
 [Install]
 WantedBy=multi-user.target
@@ -76,6 +77,7 @@ EOF
 timedatectl set-timezone America/New_York || true
 systemctl daemon-reload
 systemctl enable --now windy-sign-web.service windy-sign.timer >/dev/null
+systemctl restart windy-sign-web.service
 
 echo "== First push to the screen =="
 sleep 2
