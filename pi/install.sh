@@ -15,11 +15,12 @@ apt-get install -y -qq chromium >/dev/null 2>&1 || apt-get install -y -qq chromi
 echo "== Installing the Samsung MDC tool =="
 mkdir -p "$DIR/www"
 python3 -m venv "$DIR/venv"
-"$DIR/venv/bin/pip" install -q "git+https://github.com/vgavro/samsung-mdc.git"
+"$DIR/venv/bin/pip" install -q "git+https://github.com/vgavro/samsung-mdc.git" playwright
 
 echo "== Downloading the updater =="
 curl -fsSL "$REPO/windy-sign.sh"     -o "$DIR/windy-sign.sh"
 curl -fsSL "$REPO/make_manifest.py"  -o "$DIR/make_manifest.py"
+curl -fsSL "$REPO/render.py"         -o "$DIR/render.py"
 chmod +x "$DIR/windy-sign.sh"; ln -sf "$DIR/windy-sign.sh" /usr/local/bin/windy-sign
 
 if [ ! -f /etc/windy-sign.conf ]; then

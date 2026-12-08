@@ -11,9 +11,7 @@ log() { echo "$(date '+%F %T') $*"; }
 # 1. Screenshot the live page (guest name, dates, live weather) at 1440x2560
 CHROME=$(command -v chromium || command -v chromium-browser)
 SHOT=$(mktemp --suffix=.png)
-"$CHROME" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
-  --force-device-scale-factor=1 --window-size=1440,2560 --virtual-time-budget=20000 \
-  --screenshot="$SHOT" "${PAGE_URL}?t=$(date +%s)" >/dev/null 2>&1
+"$DIR/venv/bin/python" "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | while read -r l; do log "$l"; done
 if [ ! -s "$SHOT" ]; then log "screenshot failed"; exit 1; fi
 
 # 2. Build the PNG + manifest (skips if nothing changed, to save battery)
