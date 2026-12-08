@@ -1,6 +1,7 @@
 #!/bin/bash
 # Render the Windy Valley welcome page and push it to the Samsung e-paper screen.
-# Runs from a systemd timer; also safe to run by hand:  sudo windy-sign  (add --force to repaint)
+# Runs from a systemd timer; also by hand:  sudo windy-sign --force   (new picture now)
+#                                          sudo windy-sign --push-only (resend last picture fast)
 set -uo pipefail
 . /etc/windy-sign.conf          # PANEL_IP PANEL_MAC PANEL_PIN PAGE_URL PORT ROTATE
 DIR=/opt/windy-sign
@@ -8,20 +9,26 @@ WWW=$DIR/www
 FORCE=${1:-}
 log() { echo "$(date '+%F %T') $*"; }
 
-# 1. Screenshot the live page (guest name, dates, live weather) at 1440x2560
-CHROME=$(command -v chromium || command -v chromium-browser)
-SHOT=$(mktemp --suffix=.png)
-"$DIR/venv/bin/python" "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | while read -r l; do log "$l"; done
-if [ ! -s "$SHOT" ]; then log "screenshot failed"; exit 1; fi
-
-# 2. Build the PNG + manifest (skips if nothing changed, to save battery)
 IP=$(hostname -I | awk '{print $1}')
 BASE="http://$IP:$PORT"
-[ "$FORCE" = "--force" ] && rm -f "$WWW/last_id"
-python3 "$DIR/make_manifest.py" "$SHOT" "$WWW" "$BASE" "${ROTATE:-0}"
-rc=$?; rm -f "$SHOT"
-if [ $rc -eq 3 ]; then log "picture unchanged, not pushing"; exit 0; fi
-[ $rc -ne 0 ] && { log "manifest failed"; exit 1; }
+
+if [ "$FORCE" = "--push-only" ] && [ -s "$WWW/content.json" ]; then
+  log "sending the last picture again (no new screenshot)"
+else
+  # 1. Screenshot the live page (guest name, dates, live weather) at 1440x2560
+  CHROME=$(command -v chromium || command -v chromium-browser)
+  SHOT=$(mktemp --suffix=.png)
+  log "making the picture (can take 1-2 minutes)"
+  "$DIR/venv/bin/python" -u "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | tail -5 | while read -r l; do log "$l"; done
+  if [ ! -s "$SHOT" ]; then log "screenshot failed"; exit 1; fi
+
+  # 2. Build the PNG + manifest (skips if nothing changed, to save battery)
+  [ "$FORCE" = "--force" ] && rm -f "$WWW/last_id"
+  python3 "$DIR/make_manifest.py" "$SHOT" "$WWW" "$BASE" "${ROTATE:-0}"
+  rc=$?; rm -f "$SHOT"
+  if [ $rc -eq 3 ]; then log "picture unchanged, not pushing"; exit 0; fi
+  [ $rc -ne 0 ] && { log "manifest failed"; exit 1; }
+fi
 NEWID=$(grep -o 'windy-[0-9A-F]*' "$WWW/content.json" | head -1)
 
 # 3. Wake the screen and tell it to fetch the manifest (MDC over TLS, port 1515)
@@ -39,7 +46,11 @@ for _ in range(3):
     time.sleep(0.1)
 PY
 }
-log "waking screen"; wake; sleep 4
+log "waking screen"; wake
+for i in $(seq 1 30); do
+  ping -c 1 -W 1 "$PANEL_IP" >/dev/null 2>&1 && { log "screen is awake"; break; }
+  [ $((i % 5)) -eq 0 ] && wake
+done
 for attempt in 1 2 3 4 5 6 7 8 9 10; do
   OUT=$("$DIR/venv/bin/samsung-mdc" -p "$PANEL_PIN" -t 12 --connect-timeout 8 "0@$PANEL_IP" \
         set_content_download "$BASE/content.json" 2>&1 | tail -1)
