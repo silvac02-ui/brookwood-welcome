@@ -321,6 +321,15 @@ function xtree(x,y){ // Christmas tree with presents, about 230 x 210 px, top-le
   '<rect x="160" y="176" width="52" height="30" rx="3" fill="#f2c464"/><path d="M186 176v30M160 190h52" stroke="#d63a2f" stroke-width="5"/>'+
   '<rect x="128" y="188" width="30" height="18" rx="2" fill="#f6f0e2"/><path d="M143 188v18" stroke="#d63a2f" stroke-width="4"/>'+
   '</svg>';}
+
+function xfire(cx,cy,r,c){ // firework burst centred at (cx,cy), radius r
+  var s='<svg style="left:'+(cx-r-6)+'px;top:'+(cy-r-6)+'px;width:'+(2*r+12)+'px;height:'+(2*r+12)+'px" viewBox="'+(-r-6)+' '+(-r-6)+' '+(2*r+12)+' '+(2*r+12)+'"><g stroke="'+c+'" stroke-width="'+Math.max(2.5,r/18)+'" stroke-linecap="round">';
+  for(var k=0;k<12;k++){var a=k*Math.PI/6,i=r*0.32,o=r*(k%2?0.78:1);s+='<line x1="'+(Math.cos(a)*i).toFixed(1)+'" y1="'+(Math.sin(a)*i).toFixed(1)+'" x2="'+(Math.cos(a)*o).toFixed(1)+'" y2="'+(Math.sin(a)*o).toFixed(1)+'"/>';}
+  s+='</g><g fill="'+c+'">';
+  for(var k=0;k<12;k++){var a=(k+0.5)*Math.PI/6,d=r*0.6;s+='<circle cx="'+(Math.cos(a)*d).toFixed(1)+'" cy="'+(Math.sin(a)*d).toFixed(1)+'" r="'+Math.max(2.5,r/16)+'"/>';}
+  return s+'<circle r="'+Math.max(3,r/10)+'"/></g></svg>';}
+function trail(x1,y1,x2,y2,c){var l=Math.min(x1,x2)-4,t=Math.min(y1,y2)-4,w=Math.abs(x2-x1)+8,h=Math.abs(y2-y1)+8;
+  return '<svg style="left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px" viewBox="'+l+' '+t+' '+w+' '+h+'"><path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>';}
 function decorate(kind,g){
   var b=document.body, d=document.getElementById('deco'), hl=document.getElementById('hello');
   b.classList.toggle('xmas',kind==='xmas'); b.classList.toggle('ny',kind==='ny');
@@ -329,7 +338,7 @@ function decorate(kind,g){
   var spots=[[930,900,34],[1010,960,22],[1090,890,26],[1160,950,30],[960,990,18]];
   for(var j=0;j<spots.length;j++){var q=spots[j];sky+=kind==='ny'?star(q[0],q[1],q[2],j%2?'#f6f0e2':'#f2c464'):flake(q[0],q[1],q[2],j%2?.6:.85);}
   if(kind==='xmas'){hl.textContent='Merry Christmas,';d.innerHTML=top+xtree(915,828)+flake(1200,900,26,.7)+flake(880,905,20,.5);}
-  else if(kind==='ny'){hl.textContent='Happy New Year,';d.innerHTML=top+sky;}
+  else if(kind==='ny'){hl.textContent='Happy New Year,';d.innerHTML=top+trail(1040,1060,1040,975,'#f2c464')+trail(1180,1060,1170,935,'#d63a2f')+trail(940,1070,950,1005,'#f6f0e2')+xfire(1040,915,62,'#f2c464')+xfire(1172,885,42,'#d63a2f')+xfire(950,975,32,'#f6f0e2')+star(1230,960,18,'#f2c464')+star(890,900,16,'#f6f0e2');}
   else {hl.textContent='Welcome,'; d.innerHTML='';}
   var dt=document.getElementById('dates');
   if(kind){var s=document.createElement('span');s.className='hol';
