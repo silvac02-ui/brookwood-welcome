@@ -55,12 +55,13 @@
     padding:34px 48px;display:flex;gap:56px;align-items:center;font-size:32px;line-height:1.3}
   .foot .t{font-family:"Bitter",serif;font-weight:800;font-size:40px;color:var(--gold);white-space:nowrap}
   .foot div.i{flex:1}
-  #deco{position:absolute;inset:0;pointer-events:none;display:none}
+  #deco{position:absolute;inset:0;pointer-events:none;display:none;z-index:2}
   body.xmas #deco,body.ny #deco{display:block}
   #deco svg{position:absolute}
   body.xmas .rule{background:#d63a2f}
   body.ny .rule{background:#f2c464}
-  .hol{display:block;font-family:"Inter",sans-serif;font-size:34px;font-weight:700;letter-spacing:.06em;color:#f2c464;margin-top:14px}
+  .hol{display:block;font-family:"Inter",sans-serif;font-size:32px;font-weight:700;letter-spacing:.06em;color:#f2c464;margin-top:8px}
+  body.portrait.xmas .rule,body.portrait.ny .rule{margin:22px 0 26px}
   li b .ti{vertical-align:-8px;margin-right:10px}
   .foot .gi{vertical-align:-7px;margin-right:6px}
   .foot b{color:#fff}
@@ -306,6 +307,19 @@ function holiday(g){
 }
 function flake(x,y,s,o){return '<svg style="left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px;opacity:'+o+'" viewBox="0 0 24 24"><g stroke="#f6f0e2" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M4 10.2l3.2-.4-1-3M20 13.8l-3.2.4 1 3M4 13.8l3.2.4-1 3M20 10.2l-3.2-.4 1-3"/></g></svg>';}
 function star(x,y,s,c){return '<svg style="left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="'+c+'"/></svg>';}
+
+function xtree(x,y){ // Christmas tree with presents, about 230 x 210 px, top-left at (x,y)
+  return '<svg style="left:'+x+'px;top:'+y+'px;width:265px;height:242px" viewBox="0 0 230 210">'+
+  '<path d="M115 6l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#f2c464"/>'+
+  '<path d="M115 40L70 98h20L55 140h22L35 184h160l-42-44h22l-35-42h20z" fill="#6c9a78" stroke="#f6f0e2" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M84 96q31 14 62 0M70 138q45 18 90 0" stroke="#f2c464" stroke-width="3" fill="none"/>'+
+  '<g fill="#d63a2f"><circle cx="100" cy="80" r="5"/><circle cx="132" cy="118" r="5"/><circle cx="88" cy="158" r="6"/><circle cx="150" cy="166" r="6"/></g>'+
+  '<g fill="#f6f0e2"><circle cx="122" cy="72" r="4"/><circle cx="96" cy="124" r="5"/><circle cx="118" cy="168" r="5"/></g>'+
+  '<rect x="104" y="184" width="22" height="16" fill="#8a5a3b"/>'+
+  '<rect x="18" y="166" width="44" height="40" rx="3" fill="#d63a2f"/><path d="M40 166v40M18 184h44" stroke="#f2c464" stroke-width="5"/><path d="M40 166c-8-14-18-8-12 0M40 166c8-14 18-8 12 0" stroke="#f2c464" stroke-width="4" fill="none"/>'+
+  '<rect x="160" y="176" width="52" height="30" rx="3" fill="#f2c464"/><path d="M186 176v30M160 190h52" stroke="#d63a2f" stroke-width="5"/>'+
+  '<rect x="128" y="188" width="30" height="18" rx="2" fill="#f6f0e2"/><path d="M143 188v18" stroke="#d63a2f" stroke-width="4"/>'+
+  '</svg>';}
 function decorate(kind,g){
   var b=document.body, d=document.getElementById('deco'), hl=document.getElementById('hello');
   b.classList.toggle('xmas',kind==='xmas'); b.classList.toggle('ny',kind==='ny');
@@ -313,7 +327,7 @@ function decorate(kind,g){
   for(var i=0;i<18;i++){var x=40+i*78,s=i%2?22:30,y=i%2?20:12;top+=kind==='ny'?star(x,y,s,i%2?'#f6f0e2':'#f2c464'):flake(x,y,s,i%2?.55:.85);}
   var spots=[[930,900,34],[1010,960,22],[1090,890,26],[1160,950,30],[960,990,18]];
   for(var j=0;j<spots.length;j++){var q=spots[j];sky+=kind==='ny'?star(q[0],q[1],q[2],j%2?'#f6f0e2':'#f2c464'):flake(q[0],q[1],q[2],j%2?.6:.85);}
-  if(kind==='xmas'){hl.textContent='Merry Christmas,';d.innerHTML=top+sky;}
+  if(kind==='xmas'){hl.textContent='Merry Christmas,';d.innerHTML=top+xtree(915,828)+flake(1200,900,26,.7)+flake(880,905,20,.5);}
   else if(kind==='ny'){hl.textContent='Happy New Year,';d.innerHTML=top+sky;}
   else {hl.textContent='Welcome,'; d.innerHTML='';}
   var dt=document.getElementById('dates');
