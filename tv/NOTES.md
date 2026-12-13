@@ -21,6 +21,10 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
     **Share & get $20** (the "Post it. Tag us. Get paid." card from the Share the Love designs, C · Pop Confetti).
 - Same data as the e-paper signs: guests.json (Hospitable, every 6 h), live weather,
   Christmas / New Year's / Easter editions (Easter = stay includes Easter Sunday; bunny hops).
+- Weather + time of day (approved Dec 13): live Blue Ridge forecast (Open-Meteo, no key) sets the scene:
+  clear, cloudy (drifting clouds), rain (gray sky, rain streaks), snow (falling flakes, snow on the peaks).
+  Night follows the real sunset: dark sky, stars, and a moon rising (hidden behind clouds when it rains/snows).
+  Weather box shows the moon icon and "tonight" after dark. No fireflies in rain/snow.
 - Build one page per cabin (Windy and Brookwood content), widescreen 1920x1080.
 
 ## Pi behaviour to build
