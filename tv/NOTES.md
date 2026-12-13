@@ -24,12 +24,10 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
   starburst (arrow nudges gently), each account on its own line (@theviewattheblue Windy Valley,
   @theviewatthebluecreek Brookwood, @theviewat_theblue TikTok), "One $20 per reservation", and a cream card
   with the theviewattheblue.com QR + WELCOMEBACK10 = 10% off. Copy it exactly from the demo link above.
-- Eat & drink page (final, Dec 13): laid out like Get outside. Two columns with gold headings:
-  DATE NIGHT · make a reservation (Grace Prime, The Falls, Harvest on Main) and CASUAL (Habanero's,
-  Chester's, Southern Charm, Twisted Tomato - replaces The Pullman, Papa John's). Each row: gold icon
-  (wine glass, waterfall, leaf, pepper, beer, mug, pizza), name, short description, small Google Maps QR
-  (58 px, low error correction so it stays scannable) on the right. Under Date night: phone icon +
-  "Point your phone camera at a code for directions".
+- Eat & drink page (final, Dec 13): three columns, 3 rows. Gold headings: DATE NIGHT · make a reservation
+  (Grace Prime, The Falls, Whiskey & Water - seafood & bourbon bar, 187 Depot St) and CASUAL spanning two
+  columns (Harvest on Main, Habanero's, Chester's, Southern Charm, Twisted Tomato - replaces The Pullman,
+  Papa John's). Each row: gold icon, name, short description, Google Maps QR 92 px (about 2.7 in on a 65").
   Brookwood: same layout with the Brookwood sign's restaurants (Twisted Tomato) + Kenny's Pizza & Subs,
   64 Toccoa Ave, McCaysville (local pizza, across from the McCaysville train stop).
 - Get outside page: two columns with the same icons as the e-paper sign. Trails (Fall Branch Falls host
