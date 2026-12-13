@@ -45,6 +45,11 @@ Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza
   Blue Ridge Cabin Cuisine (706) 374-1298, Appalachian Trail Rides (706) 374-0362 (call QR codes),
   Blue Ridge Scenic Railway (blueridgescenic.com QR), Rafting/ziplining/massage (Ocoee rafting map QR).
   Fun one-line descriptions, gold icons, 2 columns.
+  Early check-in / late checkout is SMART (from guests.json, same list the signs use):
+  - nobody checks out on this guest's arrival day -> show "Early check-in" ("no one checks out the day you arrive")
+  - nobody checks in on their departure day -> show "Late checkout" ("no one arrives the day you leave")
+  - both free -> "Early check-in or late checkout"; neither -> hide the item completely.
+  Matches Hospitable's Early Check-in / Late Checkout upsells, which already block same-day turnovers.
 - House notes page: gold icon on every line (hot tub and pickleball icons from the e-paper sign; no-smoking,
   trash, chat bubble, envelope).
 - Share page: Instagram camera icon next to each Instagram account, music-note icon next to TikTok.
