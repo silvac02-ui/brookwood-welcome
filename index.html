@@ -177,6 +177,26 @@
   body:not(.portrait) #wx .row .rn .flake{width:16px;height:16px;margin-right:3px}
   #wx .row .rn svg.flake{width:20px;height:20px}
   #wx .row .rn svg.drop{width:14px;height:18px}
+  /* Share-the-love band ($20 for tagging us), portrait only */
+  .share{display:none}
+  body.portrait .share{display:flex;align-items:center;gap:26px;margin-top:auto;margin-bottom:12px;background:#fff8e6;
+    border:4px solid var(--forest);border-radius:22px;padding:10px 30px 10px 16px}
+  body.portrait .share + .foot{margin-top:0}
+  .share .burst{flex:none;width:108px;height:108px;position:relative;transform:rotate(-8deg)}
+  .share .burst svg{position:absolute;inset:0;width:100%;height:100%}
+  .share .burst div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1}
+  .share .burst b{font-family:"Bitter",serif;font-weight:800;font-size:40px}
+  .share .burst span{font-size:12px;font-weight:800;letter-spacing:.12em;margin-top:2px}
+  .share .st{font-family:"Bitter",serif;font-weight:800;font-size:40px;color:var(--forest);line-height:1.05}
+  .share .st em{font-style:normal;color:var(--rust)}
+  .share .sx{font-size:24px;line-height:1.25;color:var(--ink);margin-top:4px}
+  .share .sx b{font-weight:800}
+  .share .sx .one{font-weight:700;color:var(--rust)}
+  body.portrait .mtn{height:100px !important}
+  body.portrait .left{padding-bottom:116px}
+  body.portrait .cols{gap:8px}
+  body.portrait .grp .sub{margin-top:10px}
+  body.portrait .right{padding-top:22px;padding-bottom:24px}
 </style>
 </head>
 <body>
@@ -236,6 +256,11 @@
           <li><b><svg class="ti" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2f5d42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M3 21c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"/><path d="M12 3v10M12 3l6 8h-6"/><path d="M6 13h18"/></svg>Lake Blue Ridge</b><span>Kayak, paddleboard &amp; pontoon rentals</span></li>
         </ul></div>
       </div>
+    </div>
+    <div class="share">
+      <div class="burst" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon fill="#b5482a" points="50,0 59,15 75,7 77,25 93,25 87,41 100,50 87,59 93,75 77,75 75,93 59,85 50,100 41,85 25,93 23,75 7,75 13,59 0,50 13,41 7,25 23,25 25,7 41,15"/></svg><div><b>$20</b><span>THANK-YOU</span></div></div>
+      <div><div class="st">Post it. Tag us. <em>Get $20!</em></div>
+        <div class="sx">Share your stay and tag <b>@theviewatthebluecreek</b> on Instagram or <b>@theviewat_theblue</b> on TikTok, then DM us a screenshot. <span class="one">One $20 per reservation, but share as much as you want!</span></div></div>
     </div>
     <div class="foot">
       <div class="t">Good to know</div>
