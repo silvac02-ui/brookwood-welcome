@@ -6,7 +6,7 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
 The approved TV design is saved in this folder as `design/FINAL-tv-design.html`
 (same as https://claude.ai/artifact/FVxAjSEm5dCvYj6yq3pNuz on Dec 13). Build the TVs to match it exactly:
 weather + moon scene, Wi-Fi & check-out, Eat & drink (3 columns, Date night / Casual, icons, 92 px QRs),
-Get outside (icons), House notes (icons), Share & get $20 (arrow to big $20, Instagram/TikTok icons).
+Get outside (icons), Book ahead (QR codes), House notes (icons), Share & get $20 (arrow to big $20, Instagram/TikTok icons).
 Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza & Subs) and activities.
 
 ## Hardware (ordered)
@@ -40,6 +40,11 @@ Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza
 - Get outside page: two columns with the same icons as the e-paper sign. Trails (Fall Branch Falls host
   favorite, Mineral Springs, Aska, Curtis Switch) with a mountain icon; things to do with train, Bigfoot foot,
   apple and sailboat icons. Brookwood uses its own sign's list and icons.
+- Book ahead page (new, Dec 13): menu item after Get outside (calendar icon). Same as the 1-day-after-booking
+  Hospitable message: Firewood delivered ($75) and Early check-in/late checkout ("Message us to add it" pill);
+  Blue Ridge Cabin Cuisine (706) 374-1298, Appalachian Trail Rides (706) 374-0362 (call QR codes),
+  Blue Ridge Scenic Railway (blueridgescenic.com QR), Rafting/ziplining/massage (Ocoee rafting map QR).
+  Fun one-line descriptions, gold icons, 2 columns.
 - House notes page: gold icon on every line (hot tub and pickleball icons from the e-paper sign; no-smoking,
   trash, chat bubble, envelope).
 - Share page: Instagram camera icon next to each Instagram account, music-note icon next to TikTok.
