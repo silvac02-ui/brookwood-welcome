@@ -56,7 +56,8 @@
   .foot .t{font-family:"Bitter",serif;font-weight:800;font-size:40px;color:var(--gold);white-space:nowrap}
   .foot div.i{flex:1}
   #deco{position:absolute;inset:0;pointer-events:none;display:none;z-index:2}
-  body.xmas #deco,body.ny #deco{display:block}
+  body.xmas #deco,body.ny #deco,body.occ #deco{display:block}
+  body.occ .rule{background:#f2c464}
   #deco svg{position:absolute}
   body.xmas .rule{background:#d63a2f}
   body.ny .rule{background:#f2c464}
@@ -330,31 +331,56 @@ function xfire(cx,cy,r,c){ // firework burst centred at (cx,cy), radius r
   return s+'<circle r="'+Math.max(3,r/10)+'"/></g></svg>';}
 function trail(x1,y1,x2,y2,c){var l=Math.min(x1,x2)-4,t=Math.min(y1,y2)-4,w=Math.abs(x2-x1)+8,h=Math.abs(y2-y1)+8;
   return '<svg style="left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px" viewBox="'+l+' '+t+' '+w+' '+h+'"><path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>';}
+
+/* ---- Guest occasions (from the trip survey; see scripts/update_guests.py) ---- */
+function balloon(x,y,s,c){return '<svg style="left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+(s*1.9)+'px" viewBox="0 0 40 76"><ellipse cx="20" cy="18" rx="15" ry="17" fill="'+c+'"/><path d="M17 34l3 4 3-4z" fill="'+c+'"/><path d="M20 38c-4 8 4 14 0 22s3 10 0 14" stroke="#f6f0e2" stroke-width="1.6" fill="none"/><ellipse cx="14" cy="11" rx="3.5" ry="5" fill="#fff" opacity=".35"/></svg>';}
+function heart(x,y,s,c){return '<svg style="left:'+x+'px;top:'+y+'px;width:'+s+'px;height:'+s+'px" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="'+c+'"/></svg>';}
+var OCC={
+  birthday:{hello:'Happy Birthday,',sub:'Wishing you the best birthday in the mountains!'},
+  anniversary:{hello:'Happy Anniversary,',sub:'Here\'s to many more adventures together'},
+  honeymoon:{hello:'Congratulations,',sub:'Welcome to your honeymoon getaway'},
+  girls:{hello:'Girls\' trip time,',sub:'Hot tub, games & good times await'},
+  guys:{hello:'Guys\' trip time,',sub:'Grab the paddles, the hoops are waiting'},
+  trip:{hello:'Let the fun begin,',sub:'Hot tub, games & good times await'},
+  family:{hello:'Welcome, family of',sub:'Make some memories at The View at the Blue'},
+  reunion:{hello:'Welcome to the reunion,',sub:'So glad you\'re all together at The View at the Blue'},
+  holiday:{hello:'Happy Holidays,',sub:'Happy holidays from all of us at The View at the Blue'}};
+function occasion(g){var t=(location.search.match(/[?&]occasion=([a-z]+)/)||[])[1];if(t)return OCC[t]?t:null;
+  return g&&g.occasion&&OCC[g.occasion]?g.occasion:null;}
 function decorate(kind,g){
   var b=document.body, d=document.getElementById('deco'), hl=document.getElementById('hello');
-  b.classList.toggle('xmas',kind==='xmas'); b.classList.toggle('ny',kind==='ny');
+  b.classList.toggle('occ',!!OCC[kind]); b.classList.toggle('xmas',kind==='xmas'); b.classList.toggle('ny',kind==='ny');
   var top='',sky='';
   for(var i=0;i<18;i++){var x=40+i*78,s=i%2?22:30,y=i%2?20:12;top+=kind==='ny'?star(x,y,s,i%2?'#f6f0e2':'#f2c464'):flake(x,y,s,i%2?.55:.85);}
   var spots=[[930,900,34],[1010,960,22],[1090,890,26],[1160,950,30],[960,990,18]];
   for(var j=0;j<spots.length;j++){var q=spots[j];sky+=kind==='ny'?star(q[0],q[1],q[2],j%2?'#f6f0e2':'#f2c464'):flake(q[0],q[1],q[2],j%2?.6:.85);}
   if(kind==='xmas'){hl.textContent='Merry Christmas,';d.innerHTML=top+xtree(915,828)+flake(1200,900,26,.7)+flake(880,905,20,.5);}
   else if(kind==='ny'){hl.textContent='Happy New Year,';d.innerHTML=top+trail(1040,1060,1040,975,'#f2c464')+trail(1180,1060,1170,935,'#d63a2f')+trail(940,1070,950,1005,'#f6f0e2')+xfire(1040,915,62,'#f2c464')+xfire(1172,885,42,'#d63a2f')+xfire(950,975,32,'#f6f0e2')+star(1230,960,18,'#f2c464')+star(890,900,16,'#f6f0e2');}
+  else if(OCC[kind]){var o=OCC[kind],tp='';hl.textContent=o.hello;
+    var C=['#f2c464','#d63a2f','#6c9a78','#8fb8d8','#f6f0e2'];
+    for(var i=0;i<18;i++){var x=40+i*78,y=i%2?20:12;tp+=(kind==='anniversary'||kind==='honeymoon')?heart(x,y,i%2?22:30,i%2?'#f6f0e2':'#d63a2f'):star(x,y,i%2?22:30,C[i%5]);}
+    var art='';
+    if(kind==='birthday')art=balloon(930,860,58,'#d63a2f')+balloon(1000,830,66,'#f2c464')+balloon(1080,870,54,'#8fb8d8')+balloon(1150,840,60,'#6c9a78')+star(900,1010,20,'#f6f0e2')+star(1220,990,18,'#f2c464');
+    else if(kind==='anniversary'||kind==='honeymoon')art=heart(950,880,80,'#d63a2f')+heart(1060,850,110,'#f2c464')+heart(1170,900,70,'#d63a2f')+heart(1010,990,36,'#f6f0e2');
+    else art=star(950,900,40,'#f2c464')+star(1040,860,30,'#f6f0e2')+star(1120,910,46,'#d63a2f')+star(1200,870,26,'#8fb8d8')+star(1010,980,22,'#6c9a78');
+    d.innerHTML=tp+art;}
   else {hl.textContent='Welcome,'; d.innerHTML='';}
   var dt=document.getElementById('dates');
-  if(kind){var s=document.createElement('span');s.className='hol';
+  if(kind&&OCC[kind]){var s=document.createElement('span');s.className='hol';s.textContent=OCC[kind].sub;dt.appendChild(s);}
+  else if(kind){var s=document.createElement('span');s.className='hol';
     s.textContent=kind==='xmas'?'Happy holidays from all of us at The View at the Blue':'Cheers to '+(g?(+g.arrive.slice(0,4)+1):new Date().getFullYear()+1)+'!';
     dt.appendChild(s);}
 }
 function render(g){
-  var key=g?(g.name+g.arrive):'general'; if(key===shown)return; shown=key;  // only redraw e-paper when something changes
-  var el=document.getElementById('name'),name=g?g.name:'Friends';
+  var oc=occasion(g),key=g?(g.name+g.arrive+(oc||'')+(g.honoree||'')):'general'; if(key===shown)return; shown=key;  // only redraw e-paper when something changes
+  var el=document.getElementById('name'),name=g?((oc==='birthday'&&g.honoree)?g.honoree:g.name):'Friends';
   el.textContent=name+'!';var n=name.length;
   el.style.fontSize=(n<=6?210:n<=9?170:n<=13?128:100)+'px';fitName();
   var fire='<b>Fireplaces:</b> Oct&ndash;Apr', mo=new Date().getMonth();
   if(g){var a=pd(g.arrive),b=pd(g.depart);
     document.getElementById('dates').textContent=M[a.m]+' '+a.d+' – '+(a.m===b.m&&a.y===b.y?'':M[b.m]+' ')+b.d+', '+b.y; mo=a.m;}
   else document.getElementById('dates').textContent='Make yourselves at home.';
-  decorate(holiday(g),g);
+  var hk=holiday(g); decorate((oc&&!(oc==='holiday'&&hk))?oc:hk,g);
   if(!(mo>=9||mo<=3)) fire='<b>Fireplaces:</b> off for summer';
   document.getElementById('fire').innerHTML=fire;
   document.getElementById('fireqr').style.display=(fire.indexOf('off for summer')>-1)?'none':'';placeWx();
@@ -363,7 +389,7 @@ function update(){
   // test mode for the Pi: ?guest=Name shows that name for tonight (never used by the real schedule)
   var tg=(location.search.match(/[?&]guest=([^&]+)/)||[])[1];
   if(tg){var d=new Date(),f=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);},n=new Date(d.getTime()+864e5);
-    render({name:decodeURIComponent(tg.replace(/\+/g,' ')),arrive:f(d),depart:f(n)});return;}
+    var th=(location.search.match(/[?&]honoree=([^&]+)/)||[])[1];render({name:decodeURIComponent(tg.replace(/\+/g,' ')),honoree:th?decodeURIComponent(th):undefined,arrive:f(d),depart:f(n)});return;}
   var x=new XMLHttpRequest();x.open('GET','guests.json?t='+Date.now(),true);
   x.onload=function(){try{if(x.status==200){render(pick(JSON.parse(x.responseText),Date.now()));return;}}catch(e){} if(shown===null)render(null);};
   x.onerror=function(){if(shown===null)render(null);};
