@@ -34,6 +34,9 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
 - Get outside page: two columns with the same icons as the e-paper sign. Trails (Fall Branch Falls host
   favorite, Mineral Springs, Aska, Curtis Switch) with a mountain icon; things to do with train, Bigfoot foot,
   apple and sailboat icons. Brookwood uses its own sign's list and icons.
+- House notes page: gold icon on every line (hot tub and pickleball icons from the e-paper sign; no-smoking,
+  trash, chat bubble, envelope).
+- Share page: Instagram camera icon next to each Instagram account, music-note icon next to TikTok.
 - Smallest TV is 65": size all text and QR codes for that.
 - Same data as the e-paper signs: guests.json (Hospitable, every 6 h), live weather,
   Christmas / New Year's / Easter editions (Easter = stay includes Easter Sunday; bunny hops).
