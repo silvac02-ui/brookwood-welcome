@@ -1,0 +1,44 @@
+# TV welcome screens: notes for when the Raspberry Pis arrive
+
+Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from.
+
+## Hardware (ordered)
+- 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
+  mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
+- 6 cases, 6 PNY 32 GB microSD cards, HDMI cables.
+- Power: 5V 2.5A micro-USB wall supply (official 12.5W is safest). TV USB only if the port says 1A,
+  and then make the Pi read-only so power cuts can't hurt the card.
+
+## Where they go
+- 3 TVs per cabin: 3 at Windy Valley, 3 at Brookwood.
+- Room names still to confirm (hostnames like `windy-tv-gameroom`). Fallback: `windy-tv1..3`, `brookwood-tv1..3`.
+- Each TV: Pi on HDMI 1, TV set to start on HDMI 1, Anynet+ (HDMI-CEC) on.
+
+## Design (approved)
+- Use the "Pi Zero 2 W max" design: https://claude.ai/artifact/FVxAjSEm5dCvYj6yq3pNuz
+  - Sky fades afternoon -> sunset -> stars, two gliding mountain layers, fireflies, solid (not frosted) panels.
+  - Remote menu (arrows + OK): Wi-Fi & check-out, Eat & drink, Get outside, House notes,
+    **Share & get $20** (the "Post it. Tag us. Get paid." card from the Share the Love designs, C · Pop Confetti).
+- Same data as the e-paper signs: guests.json (Hospitable, every 6 h), live weather,
+  Christmas / New Year's / Easter editions (Easter = stay includes Easter Sunday; bunny hops).
+- Build one page per cabin (Windy and Brookwood content), widescreen 1920x1080.
+
+## Pi behaviour to build
+- Chromium kiosk full-screen at boot, page reloads itself (guest switch on check-in day, weather live).
+- CEC: tell the TV "switch to me" at power-on; pass the remote's arrows/OK to the page; return to
+  the Wi-Fi page after ~2 min without buttons.
+- Cooling: pause motion when the TV is off or overnight; drop fireflies/gliding layers if it runs hot.
+- Logs in RAM / read-only root so the cards last 24/7.
+- Raspberry Pi Connect signed in on every Pi for remote fixes from Orlando.
+
+## Setup steps (in Orlando, then take to the cabins)
+1. Raspberry Pi Imager: Pi Zero 2 W, Raspberry Pi OS Lite (64-bit), hostname, user `windy`,
+   Wi-Fi `BlueRidgeGuest` (same name/password in Orlando and at the cabins), SSH on, Pi Connect on.
+2. One install command (TV installer, to be written), pick the cabin.
+3. Test on any TV in Orlando, `sudo shutdown now`, label the case with its room.
+4. At the cabin: plug into HDMI 1 + power, Anynet+ on, turn the TV on.
+
+## Still open
+- Room names for the 6 TVs.
+- Bedroom TVs: full motion or a calmer night version?
+- Brookwood e-paper sign was off on Dec 13: needs turning on (and charging) for the holiday signs.
