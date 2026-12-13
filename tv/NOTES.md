@@ -2,7 +2,7 @@
 
 Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from.
 
-## FINAL design (approved Dec 13, 2026)
+## FINAL design (approved and locked Dec 13, 2026, 4:51 PM)
 The approved TV design is saved in this folder as `design/FINAL-tv-design.html`
 (same as https://claude.ai/artifact/FVxAjSEm5dCvYj6yq3pNuz on Dec 13). Build the TVs to match it exactly:
 weather + moon scene, Wi-Fi & check-out, Eat & drink (3 columns, Date night / Casual, icons, 92 px QRs),
