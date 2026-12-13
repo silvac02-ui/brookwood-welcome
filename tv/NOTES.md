@@ -24,9 +24,11 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
   starburst (arrow nudges gently), each account on its own line (@theviewattheblue Windy Valley,
   @theviewatthebluecreek Brookwood, @theviewat_theblue TikTok), "One $20 per reservation", and a cream card
   with the theviewattheblue.com QR + WELCOMEBACK10 = 10% off. Copy it exactly from the demo link above.
-- Eat & drink page (Dec 13): every restaurant gets a small Google Maps QR (126 px = about 3.7 in on the
-  smallest TV, a 65", scannable from the couch), 4 across x 2 rows.
-  Windy: the 7 from the Windy sign + Papa John's (2800 Scenic Dr, Blue Ridge).
+- Eat & drink page (Dec 13): every restaurant gets a small Google Maps QR, 4 across x 2 rows.
+  Windy: Grace Prime, The Falls, Harvest on Main (DATE NIGHT · make a reservation, gold);
+  Habanero's, Chester's, Southern Charm, Twisted Tomato (replaces The Pullman), Papa John's (CASUAL, green).
+  Each gets a small icon (wine glass, waterfall, leaf, pepper, beer, mug, pizza slice).
+  QR codes 100 px (about 3 in on a 65").
   Brookwood: the restaurants from the Brookwood sign (with Twisted Tomato) + the local pizza place in
   McCaysville: Kenny's Pizza & Subs, 64 Toccoa Ave (across from the McCaysville train stop).
 - Get outside page: two columns with the same icons as the e-paper sign. Trails (Fall Branch Falls host
