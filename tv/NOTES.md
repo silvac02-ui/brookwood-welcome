@@ -52,7 +52,7 @@ Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza
   - nobody checks in on their departure day -> show "Late checkout" ("no one arrives the day you leave")
   - both free -> "Early check-in or late checkout"; neither -> hide the item completely.
   Matches Hospitable's Early Check-in / Late Checkout upsells, which already block same-day turnovers.
-- House notes page: gold icon on every line (hot tub and pickleball icons from the e-paper sign; no-smoking,
+- House notes page: gold icon on every line ("Pickleball, hoops & putting" gets three icons: paddle + ball, hoop with basketball, putter + ball + flag; hot tub icon from the e-paper sign; no-smoking,
   trash, chat bubble, envelope). "Need anything?" shows Airbnb and Vrbo as small cream name tags (plain text, not the brand logos).
 - Share page: Instagram camera icon next to each Instagram account, music-note icon next to TikTok.
 - Smallest TV is 65": size all text and QR codes for that.
