@@ -2,6 +2,13 @@
 
 Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from.
 
+## FINAL design (approved Dec 13, 2026)
+The approved TV design is saved in this folder as `design/FINAL-tv-design.html`
+(same as https://claude.ai/artifact/FVxAjSEm5dCvYj6yq3pNuz on Dec 13). Build the TVs to match it exactly:
+weather + moon scene, Wi-Fi & check-out, Eat & drink (3 columns, Date night / Casual, icons, 92 px QRs),
+Get outside (icons), House notes (icons), Share & get $20 (arrow to big $20, Instagram/TikTok icons).
+Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza & Subs) and activities.
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
