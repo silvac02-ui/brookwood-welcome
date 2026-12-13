@@ -19,6 +19,11 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
   - Sky fades afternoon -> sunset -> stars, two gliding mountain layers, fireflies, solid (not frosted) panels.
   - Remote menu (arrows + OK): Wi-Fi & check-out, Eat & drink, Get outside, House notes,
     **Share & get $20** (the "Post it. Tag us. Get paid." card from the Share the Love designs, C · Pop Confetti).
+- Share & get $20 page (final, Dec 13): same dark green panel as the other pages, cream/gold text sized for the TV.
+  Gold "Post it. Tag us." + cream "Get paid.", a big gold arrow from "Get paid." to a large gold $20 THANK-YOU
+  starburst (arrow nudges gently), each account on its own line (@theviewattheblue Windy Valley,
+  @theviewatthebluecreek Brookwood, @theviewat_theblue TikTok), "One $20 per reservation", and a cream card
+  with the theviewattheblue.com QR + WELCOMEBACK10 = 10% off. Copy it exactly from the demo link above.
 - Same data as the e-paper signs: guests.json (Hospitable, every 6 h), live weather,
   Christmas / New Year's / Easter editions (Easter = stay includes Easter Sunday; bunny hops).
 - Weather + time of day (approved Dec 13): live Blue Ridge forecast (Open-Meteo, no key) sets the scene:
