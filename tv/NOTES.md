@@ -43,7 +43,8 @@ Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza
 - Book ahead page (new, Dec 13): menu item after Get outside (calendar icon). Same as the 1-day-after-booking
   Hospitable message: Firewood delivered ($75) and Early check-in/late checkout ("Message us to add it" pill);
   Blue Ridge Cabin Cuisine (706) 374-1298, Appalachian Trail Rides (706) 374-0362 (call QR codes),
-  Blue Ridge Scenic Railway (blueridgescenic.com QR), and each on its own line with its own icon + map QR:
+  Hibachi Now (replaced the Scenic Railway Dec 15; grill icon, hibachinow.com QR; their service list names
+  Atlanta but not Blue Ridge, so description says "Call to check the date!"), and each on its own line with its own icon + map QR:
   Ocoee whitewater rafting, Zipline Canopy Tours of Blue Ridge, Couples massage (Serenity in the Mountains /
   Tea Tree's Boutique Spa). 8 rows, 2 columns, 70 px QRs. "Message us to add it" pill has a chat-bubble icon
   and sits on its own line under Firewood and Early check-in. Fun one-line descriptions, gold icons.
