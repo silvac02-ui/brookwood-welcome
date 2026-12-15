@@ -6,7 +6,7 @@ Saved Dec 13, 2026. Nothing below is built yet; this is the plan to pick up from
 The approved TV design is saved in this folder as `design/FINAL-tv-design.html`
 (same as https://claude.ai/artifact/FVxAjSEm5dCvYj6yq3pNuz on Dec 13). Build the TVs to match it exactly:
 weather + moon scene, Wi-Fi & check-out, Eat & drink (3 columns, Date night / Casual, icons, 92 px QRs),
-Get outside (icons), Book ahead (QR codes), House notes (icons), Share & get $20 (arrow to big $20, Instagram/TikTok icons).
+Get outside (icons), Book ahead (QR codes), How-to & notes (fireplace / fire pit / basketball net), Share & get $20 (arrow to big $20, Instagram/TikTok icons).
 Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza & Subs) and activities.
 
 ## Hardware (ordered)
@@ -55,6 +55,14 @@ Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza
   Matches Hospitable's Early Check-in / Late Checkout upsells, which already block same-day turnovers.
 - House notes page: gold icon on every line ("Pickleball, hoops & putting" gets three icons: paddle + ball, hoop with basketball, putter + ball + flag; hot tub icon from the e-paper sign; no-smoking,
   trash, chat bubble, envelope). "Need anything?" shows Airbnb and Vrbo as small cream name tags (plain text, not the brand logos).
+- How-to & notes page (Dec 15, replaces the House notes tab, house icon): left column HOUSE NOTES
+  (hot tub, pickleball/hoops/putting, no smoking, trash, Need anything + email); right column HOW-TO cards:
+  1. Fireplace & pilot light (both cabins): "Knob to PILOT, push & hold, click the striker until it lights.
+     Hold 30 sec, then turn to ON. Gas fireplaces run Oct-Apr." QR -> .../brookwood-welcome/fireplace.html
+  2. Building a fire pit fire (both cabins): teepee of paper + kindling, logs leaned around, keep it small.
+     "VIDEO COMING SOON" - Christian will film it at the cabin; then add a QR to the video.
+  3. Removing the basketball net (WINDY ONLY, data-cabin="windy"): "VIDEO COMING SOON" - Christian will film it.
+  TODO when videos arrive: host them (e.g. a page in this repo like fireplace.html) and swap the pill for a QR.
 - Share page: Instagram camera icon next to each Instagram account, music-note icon next to TikTok.
 - Smallest TV is 65": size all text and QR codes for that.
 - Same data as the e-paper signs: guests.json (Hospitable, every 6 h), live weather,
