@@ -52,6 +52,11 @@
     "depart": "2027-01-27"
   },
   {
+    "name": "Joshua",
+    "arrive": "2027-01-29",
+    "depart": "2027-01-31"
+  },
+  {
     "name": "Heather",
     "arrive": "2027-02-17",
     "depart": "2027-02-20"
