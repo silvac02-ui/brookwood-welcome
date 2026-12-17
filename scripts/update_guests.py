@@ -33,7 +33,7 @@ husband son daughter sister brother friend friends best grandma grandpa aunt unc
 th st nd rd big surprise number one two three four five six seven eight nine ten sweet sixteen happy
 january february march april may june july august september october november december monday tuesday
 wednesday thursday friday saturday sunday group crew team bachelorette bachelor bride groom fiance fiancee
-wedding we're it's he's she's that's what's let's lol lmao haha hehe yay woo thx ty please pls too also very really so much love coming going this next week trip yall y'all everyone""".split())
+early late check checkin checkout in out lock box code wood firewood wedding we're it's he's she's that's what's let's lol lmao haha hehe yay woo thx ty please pls too also very really so much love coming going this next week trip yall y'all everyone""".split())
 
 
 def get(path, token, params=None):
@@ -57,6 +57,8 @@ def first_name(s):
 def find_honoree(text):
     """Pull a celebrated person's first name out of a reply like 'birthday for Sarah' or "Mike's 40th"."""
     pats = [
+        r"\bhappy\s+(?:\d+\s*(?:st|nd|rd|th)\s+)?(?:birthday|bday|b-day|anniversary)\s*,?\s+([A-Za-z]{2,15})\b",
+        r"\b(?:birthday|bday|b-day)\s+(?:girl|boy)?\s*(?:is\s+)?([A-Z][a-z]{1,14})\b",
         r"\b(?:for|celebrating|honor(?:ing)?|is|name is|named|it's|its)\s+(?:my\s+|our\s+|the\s+)?(?:\w+\s+)?([A-Za-z]{2,15})\b(?!')",
         r"\b([A-Za-z]{2,15})'s\s+(?:\d|birthday|bday|b-day|anniversary|bachelorette|bachelor)",
         r"\b(?:birthday|bday|b-day)\s+(?:girl|boy)?\s*(?:is\s+)?([A-Za-z]{2,15})\b",
@@ -119,8 +121,20 @@ def survey_reply(res_id, token):
             asked = m.get("created_at")
     if not asked:
         return None
-    replies = [m.get("body") or "" for m in msgs if m.get("sender_type") == "guest" and (m.get("created_at") or "") > asked]
-    return "\n".join(r for r in replies if r.strip()) or None
+    replies = [m for m in msgs if m.get("sender_type") == "guest" and (m.get("created_at") or "") > asked and (m.get("body") or "").strip()]
+    if not replies:
+        return None
+    # Only the guest's answer to the survey: their first reply, plus anything they sent within 30 minutes of it.
+    # (Later messages about check-in, firewood etc. must not be read as the birthday person's name.)
+    first = replies[0].get("created_at") or ""
+    def mins(a, b):
+        try:
+            fa = datetime.datetime.fromisoformat(a.replace("Z", "+00:00")); fb = datetime.datetime.fromisoformat(b.replace("Z", "+00:00"))
+            return (fb - fa).total_seconds() / 60
+        except Exception:
+            return 0
+    answer = [m.get("body") for m in replies if mins(first, m.get("created_at") or "") <= 30]
+    return "\n".join(answer)
 
 
 def main():
