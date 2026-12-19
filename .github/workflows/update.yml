@@ -3,10 +3,12 @@ name: Update welcome screen
 
 # Every 6 hours: read Brookwood and Windy Valley reservations from Hospitable (plus each guest's reply to the
 # trip occasion survey), refresh guests.json,
-# and republish the welcome page. Also runs when you edit files, or by hand from the Actions tab.
+# make each sign's e-paper picture (sign.png), and republish the welcome page. Also runs when you edit files, or by hand from the Actions tab.
 on:
   schedule:
     - cron: "17 */6 * * *"
+    # fresh e-paper pictures about 40 min before each Pi push (5:00, 10:05, 16:00 Eastern)
+    - cron: "20 9,14,20 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -40,6 +42,13 @@ jobs:
           git config user.email "welcome-bot@users.noreply.github.com"
           git add guests.json windy-welcome/guests.json
           git diff --cached --quiet || (git commit -m "Update guest list" && git push)
+
+      - name: Make the e-paper pictures (sign.png) so the Pi Zero doesn't need a browser
+        continue-on-error: true
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+          python3 scripts/render_signs.py
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

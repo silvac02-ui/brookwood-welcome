@@ -45,6 +45,21 @@ cabin's welcome page (live guest name from Hospitable + live weather), saves it 
 - Each send needs a new file id; same id = the screen skips it.
 - Screen PIN is the one set in VXT (Screen > Settings > Security > Change PIN), 6 digits here.
 
+## Lesson learned (Dec 19, 2026): the picture is made on GitHub, not on the Pi
+
+- After reflashing the Windy Pi Zero 2 W (64-bit Raspberry Pi OS, 415 MB usable memory),
+  Chromium hung: Playwright timed out after 3 minutes, and even plain `chromium --headless`
+  ran for an hour without a picture. The Brookwood Pi had worked on Dec 10 with an older
+  Chromium, so a new Chromium on a fresh install can break this at any time.
+- Fix: the GitHub Action (`scripts/render_signs.py`) now makes `sign.png` for both cabins
+  (Brookwood: `/brookwood-welcome/sign.png`, Windy: `/brookwood-welcome/windy-welcome/sign.png`)
+  in Eastern time, about 40 minutes before each Pi run (and every 6 h). The Pi just downloads
+  `<page>/sign.png` and pushes it. It only runs its own browser for a test name
+  (`windy-sign --force "Name"`) or if the download fails, and then gives up after 4 minutes.
+- To update a Pi that has the old updater: download the new `windy-sign.sh` over
+  `/opt/windy-sign/windy-sign.sh` (use the commit-SHA URL; raw.githubusercontent caches ~5 min).
+- If Chromium is stuck on a Pi: `sudo reboot` clears it.
+
 ## Handy commands (on the Pi)
 
 - `sudo windy-sign --force` - make and send a fresh picture now

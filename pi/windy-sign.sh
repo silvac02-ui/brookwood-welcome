@@ -17,10 +17,23 @@ if [ "$FORCE" = "--push-only" ] && [ -s "$WWW/content.json" ]; then
   log "sending the last picture again (no new screenshot)"
 else
   # 1. Screenshot the live page (guest name, dates, live weather) at 1440x2560
-  CHROME=$(command -v chromium || command -v chromium-browser)
   SHOT=$(mktemp --suffix=.png)
+  # Normal runs: download the picture GitHub already made (sign.png next to the page).
+  # The Pi Zero 2 W (512 MB) can hang running a browser, so it only renders itself for test names or as a backup.
+  if [ -z "$TEST_GUEST" ]; then
+    log "downloading the picture from GitHub"
+    curl -fsSL --max-time 60 -o "$SHOT" "${PAGE_URL%/}/sign.png?t=$(date +%s)" || : > "$SHOT"
+    if [ "$(head -c 4 "$SHOT" | od -An -c | tr -d ' ')" = "211PNG" ] && [ "$(stat -c %s "$SHOT")" -gt 50000 ]; then
+      log "picture downloaded"
+    else
+      log "download failed, making the picture here instead"; : > "$SHOT"
+    fi
+  fi
+  if [ ! -s "$SHOT" ]; then
+  CHROME=$(command -v chromium || command -v chromium-browser)
   log "making the picture (can take 1-2 minutes)"
-  "$DIR/venv/bin/python" -u "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)${TEST_GUEST:+&guest=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$TEST_GUEST")}" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | tail -5 | while read -r l; do log "$l"; done
+  timeout 240 "$DIR/venv/bin/python" -u "$DIR/render.py" "${PAGE_URL}?t=$(date +%s)${TEST_GUEST:+&guest=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$TEST_GUEST")}" "$SHOT" "$CHROME" 2>&1 | grep -v '^$' | tail -5 | while read -r l; do log "$l"; done
+  fi
   if [ ! -s "$SHOT" ]; then log "screenshot failed"; exit 1; fi
 
   # 2. Build the PNG + manifest (skips if nothing changed, to save battery)
