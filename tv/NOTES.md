@@ -9,6 +9,17 @@ weather + moon scene, Wi-Fi & check-out, Eat & drink (3 columns, Date night / Ca
 Get outside (icons), Book ahead (QR codes), How-to & notes (fireplace / fire pit / pickleball net), Share & get $20 (arrow to big $20, Instagram/TikTok icons).
 Brookwood: same design with its own restaurants (Twisted Tomato, + Kenny's Pizza & Subs) and activities.
 
+## Living rooms: Raspberry Pi 5 (1 GB) "max graphics" version (Dec 19, 2026)
+Christian bought 2 Raspberry Pi 5 1 GB boards (PiShop) for the living-room TV in each cabin; the other TVs stay on the Zero design.
+Design: `design/pi5-living-room-max.html` (built from FINAL-tv-design.html by `design/build_pi5_max.py`;
+preview https://claude.ai/artifact/SU4fyZKjb9YXfYfyzv7iTg). Same content and layout as FINAL, plus:
+frosted-glass panels, sun rays and a glowing sun, a third far ridge with drifting mist, glowing fireflies and moon,
+shooting stars, lightning in rain, soft out-of-focus snowflakes, a shimmer across the guest's name, blur-in page changes.
+Per cabin: Brookwood gets a sparkling creek along the bottom (brand "The View at the Blue · Brookwood", Kenny's Pizza
+instead of Papa John's, its own trails/things to do, "Hoops, creek & games", no pickleball-net card); Windy gets blowing leaves.
+Per occasion: birthday balloons float up behind the panels; Christmas/holidays get twinkling string lights along the top.
+Pi 5 needs the official 27W USB-C supply and a micro-HDMI to HDMI cable.
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
