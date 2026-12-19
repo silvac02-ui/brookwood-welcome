@@ -9,7 +9,8 @@
   {
     "name": "Dan",
     "arrive": "2026-12-23",
-    "depart": "2026-12-27"
+    "depart": "2026-12-27",
+    "occasion": "holiday"
   },
   {
     "name": "Leanne",
