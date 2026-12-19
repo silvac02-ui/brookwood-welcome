@@ -18,6 +18,12 @@ shooting stars, lightning in rain, soft out-of-focus snowflakes, a shimmer acros
 Per cabin: Brookwood gets a sparkling creek along the bottom (brand "The View at the Blue · Brookwood", Kenny's Pizza
 instead of Papa John's, its own trails/things to do, "Hoops, creek & games", no pickleball-net card); Windy gets blowing leaves.
 Per occasion: birthday balloons float up behind the panels; Christmas/holidays get twinkling string lights along the top.
+Fun extras (Dec 19, build_pi5_fun.py after build_pi5_max.py): birthdays get 16 rising balloons in mixed sizes, a balloon bunch tied
+to the welcome panel and falling confetti; New Year's gets gold/silver fireworks (canvas, behind the mountains) + confetti,
+"Happy New Year," / "cheers to 2027!"; 4th of July gets red/white/blue fireworks + red/white/blue bunting, "Happy 4th of July,".
+Snow: a cartoon snowman (top hat, red scarf) throws snowballs that splat. Rain: a kid in a yellow raincoat with a red umbrella
+hops puddle to puddle with splashes. Both stand in front of the trees, bottom left of center.
+TODO when building the live pages: add a July 4 occasion (stays that include Jul 4) alongside the existing xmas/ny ones.
 Pi 5 needs the official 27W USB-C supply and a micro-HDMI to HDMI cable.
 
 ## Hardware (ordered)
