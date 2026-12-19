@@ -26,6 +26,15 @@ hops puddle to puddle with splashes. Both stand in front of the trees, bottom le
 TODO when building the live pages: add a July 4 occasion (stays that include Jul 4) alongside the existing xmas/ny ones.
 Pi 5 needs the official 27W USB-C supply and a micro-HDMI to HDMI cable.
 
+## Occasions + weather characters on the Pi Zero 2 W TVs (Dec 19, 2026)
+FINAL-tv-design.html now includes light versions (build_zero_fun.py, from the Dec 15 design): 8 balloons + a 3-balloon bunch and
+28 confetti pieces for birthdays, twinkling string lights for Christmas (no glow), simple CSS firework bursts (5 spots, 18 dots each)
+for New Year's and the 4th of July with red/white/blue bunting, the snowman throwing snowballs in snow and the puddle-jumping kid in rain.
+Zero rules kept: transform/opacity animations only, no blur, no glow shadows, no canvas.
+NOTE FOR THE PI 5 (living rooms): use pi5-living-room-max.html instead, which has the full versions of all of these
+(canvas rocket fireworks, glowing bulbs, 16 balloons + 4-balloon bunch, 70 3D confetti, frosted glass, creek/leaves, etc.).
+If the Zero TVs stutter, first drop confetti, then the firework bursts.
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.

@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </style>
 <header class="top">
   <h1>Windy Valley TV welcome, Pi Zero 2 W max</h1>
-  <p>Click the screen, then use the arrow keys and Enter, just like the TV remote. Use the buttons to try each kind of weather and nighttime.</p>
+  <p>Click the screen, then use the arrow keys and Enter, just like the TV remote. Use the buttons to try each occasion, each kind of weather and nighttime.</p>
 </header>
 
 <style>
@@ -86,7 +86,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .fly{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe9a8;animation:fly 9s ease-in-out infinite}
 @keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(60px,-40px);opacity:1}}
 </style>
-<div class="picker" role="group" aria-label="Demo controls"><span>Weather:</span><button data-w="clear">Clear</button><button data-w="cloudy" aria-pressed="true">Cloudy</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button><span>Time:</span><button data-t="auto" aria-pressed="true">Day to night</button><button data-t="night">Night</button></div>
+<div class="picker" role="group" aria-label="Demo controls"><span>Occasion:</span><button data-o="none" aria-pressed="true">Welcome</button><button data-o="birthday">Birthday</button><button data-o="xmas">Christmas</button><button data-o="ny">New Year's</button><button data-o="july4">4th of July</button><span>Weather:</span><button data-w="clear">Clear</button><button data-w="cloudy" aria-pressed="true">Cloudy</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button><span>Time:</span><button data-t="auto" aria-pressed="true">Day to night</button><button data-t="night">Night</button></div>
 <main class="stage">
 <div class="frame" id="frame" tabindex="0" aria-label="TV welcome screen. Use arrow keys to move through the menu.">
 <div class="tv w-cloudy" id="tv">
@@ -98,7 +98,34 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   <div class="gray"></div>
   <svg class="layer l2" viewBox="0 0 3840 330" preserveAspectRatio="none" aria-hidden="true"><path d="M0 330V200l300-80 260 70 280-110 300 120 260-60 320 90 300-100 280 80 300-70 260 90 320-110 280 100 300-60 280 80v130z" fill="#3b6b4e"/><path class="caps" d="M300 120L426 154l-63 -9l-63 11l-63 -10L172 154zM840 80L925 114l-43 -9l-43 11l-43 -10L753 114zM1400 140L1507 170l-59 -9l-59 11l-59 -10L1270 170zM2020 130L2139 164l-55 -9l-55 11l-55 -10L1918 164zM2600 140L2698 174l-61 -9l-61 11l-61 -10L2454 174zM3180 120L3275 154l-49 -9l-49 11l-49 -10L3081 154zM3760 160L3865 190l-64 -9l-64 11l-64 -10L3610 190z" fill="#f4f6f8"/></svg>
   <svg class="layer l3" viewBox="0 0 3840 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 220V150l40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30 40-50 40 50 40-30 40 30 40-60 40 60 40-30 40 30V220z" fill="#163021"/></svg>
-  <div id="flies"></div>
+  <div id="fwz"></div><div id="flies"></div><div id="occ"></div><div class="snowman" aria-hidden="true"><svg viewBox="0 0 170 190" width="170" height="190">
+ <ellipse cx="80" cy="182" rx="78" ry="10" fill="#eef4f8"/>
+ <circle cx="80" cy="142" r="40" fill="#fbfdff" stroke="#c9d9e6" stroke-width="3"/>
+ <circle cx="80" cy="92" r="29" fill="#fbfdff" stroke="#c9d9e6" stroke-width="3"/>
+ <circle cx="80" cy="128" r="3.5" fill="#26313a"/><circle cx="80" cy="146" r="3.5" fill="#26313a"/><circle cx="80" cy="96" r="3" fill="#26313a"/>
+ <path d="M58 70q22 12 44 0l2 10q-24 12-48 0z" fill="#d63a2f"/><path d="M90 76l10 24-9 2-6-24z" fill="#b82f26"/>
+ <path d="M54 92L18 70M30 77l-10-1M30 77l-4-10" stroke="#6b4a2e" stroke-width="4" stroke-linecap="round" fill="none"/>
+ <g class="sm-arm"><path d="M106 90L138 70M128 76l8 1M128 76l2-9" stroke="#6b4a2e" stroke-width="4" stroke-linecap="round" fill="none"/><circle class="sm-hold" cx="140" cy="68" r="7" fill="#fff" stroke="#c9d9e6" stroke-width="2"/></g>
+ <circle cx="80" cy="50" r="22" fill="#fbfdff" stroke="#c9d9e6" stroke-width="3"/>
+ <circle cx="72" cy="45" r="3" fill="#26313a"/><circle cx="88" cy="45" r="3" fill="#26313a"/>
+ <path d="M80 51l20 5-20 3z" fill="#f08a2c"/>
+ <path d="M70 60q10 7 20 0" stroke="#26313a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <rect x="62" y="20" width="36" height="9" rx="2" fill="#26313a"/><rect x="68" y="-4" width="24" height="26" rx="3" fill="#26313a"/><rect x="68" y="14" width="24" height="5" fill="#d63a2f"/>
+</svg><i class="sb"><i></i></i><i class="splat"><i></i><i></i><i></i><i></i><i></i></i></div><div class="rainkid" aria-hidden="true">
+ <i class="pud" style="left:0"></i><i class="pud" style="left:130px"></i><i class="pud" style="left:260px"></i><i class="pud" style="left:390px"></i><i class="pud" style="left:520px"></i>
+ <div class="walker"><div class="hopper"><svg viewBox="0 0 130 170" width="130" height="170">
+  <path d="M10 52Q65-8 120 52q-9-7-18 0-9-7-18 0-9-7-19 0-9-7-18 0-9-7-18 0-9-7-19 0z" fill="#d63a2f"/>
+  <path d="M28 46Q42 16 65 8M65 8q14 10 19 40M65 8v44" stroke="#a82820" stroke-width="2" fill="none"/>
+  <path d="M65 52v56q0 9-8 9" stroke="#3a3a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M42 100q-6 34-4 44h44q2-10-4-44z" fill="#f2c233"/>
+  <path d="M60 104q-2 18 0 40" stroke="#d9a71f" stroke-width="2"/>
+  <circle cx="60" cy="86" r="19" fill="#f2c233"/><circle cx="60" cy="88" r="13" fill="#f3c9a3"/>
+  <circle cx="55" cy="87" r="2" fill="#2b2b2b"/><circle cx="65" cy="87" r="2" fill="#2b2b2b"/>
+  <path d="M55 94q5 4 10 0" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M76 112l-11 4" stroke="#f2c233" stroke-width="8" stroke-linecap="round"/>
+  <path d="M48 144v14M72 144v14" stroke="#2f4f8f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M40 156h16v8H38zM66 156h16l2 8H66z" fill="#d63a2f"/>
+ </svg></div><i class="splash"><i></i><i></i><i></i><i></i><i></i><i></i></i></div></div><div id="confetti"></div>
   <div class="rain" id="rain"></div>
   <div class="snow" id="snow"></div>
 
@@ -118,9 +145,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </style>
   <section class="hero glass">
     <div class="brand">Windy Valley · Blue Ridge</div>
-    <div class="hello">Welcome,</div>
+    <div class="hello" id="hello">Welcome,</div>
     <div class="name">Michael!</div>
-    <div class="dates">Dec 12 – 15, 2026 · make yourselves at home</div>
+    <div class="dates" id="gdates">Dec 12 – 15, 2026 · make yourselves at home</div>
   </section>
   <section class="wx glass" aria-label="Weather">
     <svg width="110" height="90" viewBox="0 0 110 90" aria-hidden="true" id="wxi"></svg>
@@ -222,8 +249,61 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   <div class="hint"><span class="key">▲ ▼</span> choose <span class="key">OK</span> open <span class="key">Home</span> Netflix &amp; TV</div>
 </div>
 </div>
+<style>
+/* ===== occasions + weather characters, Pi Zero 2 W light versions =====
+   Only transform/opacity animations: no blur, no glow, no canvas. The Raspberry Pi 5 living-room design
+   (pi5-living-room-max.html) has the full versions: canvas fireworks, glowing lights, more balloons, 3D confetti. */
+
+.snowman{position:absolute;left:560px;bottom:4px;width:170px;height:190px;display:none;z-index:5;transform:scale(.85);transform-origin:0 100%}
+.w-snow .snowman{display:block}
+.sm-arm{transform-origin:106px 90px;animation:throw 3.2s ease-in-out infinite}
+@keyframes throw{0%,20%{transform:rotate(0)}45%{transform:rotate(55deg)}52%{transform:rotate(-38deg)}70%,100%{transform:rotate(0)}}
+.sm-hold{animation:hold 3.2s linear infinite}
+@keyframes hold{0%,8%{opacity:0}12%,51%{opacity:1}52%,100%{opacity:0}}
+.sb{position:absolute;left:140px;top:44px;animation:sbx 3.2s linear infinite}
+.sb i{display:block;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #c9d9e6;animation:sby 3.2s infinite}
+@keyframes sbx{0%,51%{transform:translateX(0);opacity:0}52%{opacity:1}80%{transform:translateX(330px);opacity:1}81%,100%{transform:translateX(330px);opacity:0}}
+@keyframes sby{0%,52%{transform:translateY(0);animation-timing-function:ease-out}66%{transform:translateY(-110px);animation-timing-function:ease-in}80%,100%{transform:translateY(120px)}}
+.splat{position:absolute;left:478px;top:172px}
+.splat i{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;opacity:0;animation:splat 3.2s ease-out infinite}
+.splat i:nth-child(1){--x:-26px;--y:-18px}.splat i:nth-child(2){--x:22px;--y:-22px}.splat i:nth-child(3){--x:-12px;--y:-30px}
+.splat i:nth-child(4){--x:30px;--y:-6px}.splat i:nth-child(5){--x:-32px;--y:-4px}
+@keyframes splat{0%,79%{opacity:0;transform:none}81%{opacity:1}95%{opacity:0;transform:translate(var(--x),var(--y))}100%{opacity:0}}
+/* rain kid jumping puddles (rain only) */
+.rainkid{position:absolute;left:560px;bottom:2px;width:650px;height:190px;display:none;z-index:5;transform:scale(.85);transform-origin:0 100%}
+.w-rain .rainkid{display:block}
+.pud{position:absolute;bottom:0;margin-left:20px;width:96px;height:16px;border-radius:50%;background:rgba(120,160,190,.75);box-shadow:inset 0 2px 0 rgba(220,240,255,.6)}
+.walker{position:absolute;left:3px;bottom:6px;width:130px;height:180px;animation:walk 10s linear infinite}
+@keyframes walk{0%{transform:translateX(0) scaleX(1)}49.99%{transform:translateX(520px) scaleX(1)}50%{transform:translateX(520px) scaleX(-1)}100%{transform:translateX(0) scaleX(-1)}}
+.hopper{position:absolute;left:0;bottom:0;animation:hop 1.25s infinite}
+@keyframes hop{0%{transform:translateY(0) rotate(0);animation-timing-function:ease-out}50%{transform:translateY(-58px) rotate(-4deg);animation-timing-function:ease-in}100%{transform:translateY(0)}}
+.splash{position:absolute;left:62px;bottom:0}
+.splash i{position:absolute;width:8px;height:8px;border-radius:50%;background:#bfe0f2;opacity:0;animation:spl 1.25s ease-out infinite}
+.splash i:nth-child(1){--x:-46px;--y:-34px}.splash i:nth-child(2){--x:-26px;--y:-52px}.splash i:nth-child(3){--x:-8px;--y:-40px}
+.splash i:nth-child(4){--x:12px;--y:-54px}.splash i:nth-child(5){--x:30px;--y:-36px}.splash i:nth-child(6){--x:48px;--y:-22px}
+@keyframes spl{0%{opacity:1;transform:none}40%{opacity:.9}70%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
+
+#occ,#fwz,#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bal{position:absolute;bottom:430px;width:74px;height:92px;border-radius:50% 50% 48% 48%;animation:float linear infinite}
+.bal::before{content:'';position:absolute;left:24px;top:14px;width:16px;height:26px;border-radius:50%;background:rgba(255,255,255,.45);transform:rotate(25deg)}
+.bal::after{content:'';position:absolute;left:36px;top:92px;width:2px;height:110px;background:rgba(246,240,226,.7)}
+@keyframes float{0%{transform:translate(0,0)}50%{transform:translate(36px,-420px)}100%{transform:translate(-8px,-860px)}}
+.bunch{position:absolute;left:930px;top:-30px;width:180px;height:200px}
+.bunch .tb{position:absolute;width:64px;height:80px;border-radius:50% 50% 48% 48%;animation:bob2 4s ease-in-out infinite;transform-origin:50% 260%}
+.bunch svg{position:absolute;left:0;top:0}
+@keyframes bob2{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.lights,.bunt{position:absolute;left:0;top:0;width:1920px;height:130px}
+.bulb{position:absolute;width:20px;height:28px;border-radius:50% 50% 45% 45%;animation:twk 2.4s ease-in-out infinite}
+@keyframes twk{50%{opacity:.4}}
+#confetti i{position:absolute;top:-30px;width:12px;height:18px;animation:conf linear infinite}
+@keyframes conf{to{transform:translate(var(--dx),1160px) rotate(540deg)}}
+/* CSS fireworks: each burst is 18 dots flying out from a point and fading */
+.fb{position:absolute;width:0;height:0}
+.fb i{position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;opacity:0;animation:fbo 3.6s ease-out infinite;animation-delay:inherit}
+@keyframes fbo{0%{transform:rotate(var(--a)) translateX(0);opacity:0}4%{opacity:1}55%{transform:rotate(var(--a)) translateX(var(--r)) translateY(26px);opacity:0}100%{opacity:0}}
+</style>
 </main>
-<p class="note">Sample guest and dates. On the TVs the weather comes from the live Blue Ridge forecast and night starts at the real sunset; here you pick them with the buttons. Rain and snow are light streaks and flakes that only slide, so the Pi Zero 2 W keeps up. Tuned for the Pi Zero 2 W: the sky changes by fading three flat layers, two mountain layers glide, fireflies and stars only fade, and the panels are solid instead of frosted. Compared with the Pi 5 version it drops the blur, the glow, the mist and the third mountain layer.</p>
+<p class="note">Sample guest and dates. On the TVs the weather comes from the live Blue Ridge forecast and night starts at the real sunset; here you pick them with the buttons. Rain and snow are light streaks and flakes that only slide, so the Pi Zero 2 W keeps up. Tuned for the Pi Zero 2 W: the sky changes by fading three flat layers, two mountain layers glide, fireflies and stars only fade, and the panels are solid instead of frosted. Compared with the Pi 5 version it drops the blur, the glow, the mist and the third mountain layer. Occasions and weather characters (light versions for the Pi Zero): a few balloons and a balloon bunch with confetti for birthdays, twinkling lights for Christmas, simple firework bursts for New Year's and the 4th of July, a snowman throwing snowballs in snow and a kid with an umbrella jumping puddles in rain. The Raspberry Pi 5 living-room TVs use the fuller version of these, with real rocket fireworks, glowing lights and more balloons.</p>
 
 <script>
 {
@@ -255,6 +335,42 @@ document.querySelectorAll('.picker [data-w]').forEach(b=>b.onclick=()=>{wx=b.dat
 document.querySelectorAll('.picker [data-t]').forEach(b=>b.onclick=()=>{night=b.dataset.t==='night';setWx()});
 setWx();
 
+
+/* ===== occasions (Pi Zero light versions) ===== */
+let occ='none';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const OCC_TEXT={none:['Welcome,','make yourselves at home'],birthday:['Happy Birthday,','have the best birthday!'],xmas:['Merry Christmas,','happy holidays from all of us'],
+ ny:['Happy New Year,','cheers to 2027!'],july4:['Happy 4th of July,','enjoy the fireworks!']};
+const occHtml=o=>{
+ if(o==='birthday'){const C=['#d63a2f','#f2c464','#8fb8d8','#6c9a78','#e58f5f','#c86bb0'];let h='';
+  for(let i=0;i<8;i++)h+='<i class="bal" style="left:'+(rnd(1030,1800)|0)+'px;background:'+C[i%6]+';animation-duration:'+rnd(22,32).toFixed(1)+'s;animation-delay:-'+rnd(0,32).toFixed(1)+'s"></i>';
+  const B=[['#d63a2f',30,40],['#f2c464',86,18],['#8fb8d8',60,60]];
+  h+='<div class="bunch"><svg width="180" height="200">'+B.map(b=>'<path d="M'+(b[1]+32)+' '+(b[2]+80)+'Q'+(b[1]+20)+' 140 60 200" stroke="#f6f0e2" stroke-width="2" fill="none" opacity=".8"/>').join('')+'</svg>'
+   +B.map((b,i)=>'<i class="tb" style="left:'+b[1]+'px;top:'+b[2]+'px;background:'+b[0]+';animation-delay:-'+(i*1.3)+'s"></i>').join('')+'</div>';return h}
+ if(o==='xmas'){const C=['#e2483c','#f2c464','#4fa86a','#6fa8e8'];let w='M0 18',b='';
+  for(let k=0;k<12;k++){const x0=k*160;w+=' Q'+(x0+80)+' 78 '+(x0+160)+' 18'}
+  for(let k=0;k<12;k++)for(let j=1;j<=4;j++){const t=j/5,x=k*160+160*t,y=18+2*(1-t)*t*60;
+   b+='<i class="bulb" style="left:'+(x-10|0)+'px;top:'+(y+2|0)+'px;background:'+C[(k*4+j)%4]+';animation-delay:-'+rnd(0,2.4).toFixed(2)+'s"></i>'}
+  return '<div class="lights"><svg width="1920" height="120" style="position:absolute;left:0;top:0"><path d="'+w+'" fill="none" stroke="#1d2b22" stroke-width="3"/></svg>'+b+'</div>'}
+ if(o==='july4'){const C=['#d63a2f','#f6f0e2','#2f5fa8'];let w='M0 14',f='';
+  for(let k=0;k<10;k++){const x0=k*192;w+=' Q'+(x0+96)+' 70 '+(x0+192)+' 14'}
+  for(let k=0;k<10;k++)for(let j=1;j<=5;j++){const t=j/6,x=k*192+192*t,y=14+2*(1-t)*t*56;
+   f+='<polygon points="'+(x-14)+','+y+' '+(x+14)+','+y+' '+x+','+(y+30)+'" fill="'+C[(j-1)%3]+'"/>'}
+  return '<svg class="bunt" width="1920" height="130"><path d="'+w+'" fill="none" stroke="#1d2b22" stroke-width="3"/>'+f+'</svg>'}
+ return ''};
+const fireworksZ=o=>{const P={ny:['#ffd76a','#fff4c2','#f6f0e2'],july4:['#ff4a3d','#ffffff','#4d8dff']}[o];
+ if(!P)return '';const spots=[[1120,190],[1300,400],[1660,430],[1260,90],[1860,250]];
+ return spots.map((p,k)=>{let d='';const c=P[k%P.length],r=(130+rnd(0,60))|0;
+  for(let i=0;i<18;i++)d+='<i style="--a:'+(i*20)+'deg;--r:'+r+'px;background:'+(i%2?c:P[(k+1)%P.length])+'"></i>';
+  return '<div class="fb" style="left:'+p[0]+'px;top:'+p[1]+'px;animation-delay:'+(k*0.72)+'s">'+d+'</div>'}).join('')};
+const confettiZ=on=>{if(!on)return '';const C=['#d63a2f','#f2c464','#8fb8d8','#6c9a78','#c86bb0','#f6f0e2'];let h='';
+ for(let i=0;i<28;i++)h+='<i style="left:'+(rnd(0,1920)|0)+'px;--dx:'+(rnd(-140,140)|0)+'px;background:'+C[i%6]+';animation-duration:'+rnd(8,13).toFixed(1)+'s;animation-delay:-'+rnd(0,13).toFixed(1)+'s"></i>';return h};
+const setOcc=o=>{occ=o;const t=OCC_TEXT[o];document.getElementById('hello').textContent=t[0];
+ document.getElementById('gdates').textContent='Dec 12 – 15, 2026 · '+t[1];
+ document.getElementById('occ').innerHTML=occHtml(o);document.getElementById('fwz').innerHTML=fireworksZ(o);
+ document.getElementById('confetti').innerHTML=confettiZ(o==='birthday'||o==='ny');
+ document.querySelectorAll('.picker [data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o))};
+document.querySelectorAll('.picker [data-o]').forEach(b=>b.onclick=()=>{setOcc(b.dataset.o);if(b.dataset.o==='ny'||b.dataset.o==='july4'){night=true;setWx()}});
 /* Early check-in / late checkout only shows when the cabin is free that day.
    On the TVs these come from guests.json: does anyone check out on this guest's arrival day,
    or check in on their departure day? Demo sample: nobody leaves Dec 12, someone arrives Dec 15. */
