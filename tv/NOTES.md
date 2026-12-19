@@ -42,10 +42,17 @@ If the Zero TVs stutter, first drop confetti, then the firework bursts.
 - Power: 5V 2.5A micro-USB wall supply (official 12.5W is safest). TV USB only if the port says 1A,
   and then make the Pi read-only so power cuts can't hurt the card.
 
-## Where they go
-- 3 TVs per cabin: 3 at Windy Valley, 3 at Brookwood.
-- Room names still to confirm (hostnames like `windy-tv-gameroom`). Fallback: `windy-tv1..3`, `brookwood-tv1..3`.
-- Each TV: Pi on HDMI 1, TV set to start on HDMI 1, Anynet+ (HDMI-CEC) on.
+## Where they go (decided Dec 19, 2026)
+- Install at the cabins starting Jan 2, 2027 (Christian connects HDMI on site).
+- **Living room, each cabin: Raspberry Pi 5 (1 GB)** running `design/pi5-living-room-max.html` (full graphics).
+  Needs the official 27W USB-C supply + micro-HDMI to HDMI cable.
+- **Bedrooms: Raspberry Pi Zero 2 W(H)** running `design/FINAL-tv-design.html` (light graphics).
+  Needs a 5V 2.5A micro-USB supply + mini-HDMI to HDMI adapter (in the Zero kits).
+- Hostnames: `windy-tv-living`, `windy-tv-bed1`, `windy-tv-bed2`..., `brookwood-tv-living`, `brookwood-tv-bed1`...
+  (Zeros left over after the bedrooms are spares.)
+- Each TV: Pi on HDMI 1, TV set to start on HDMI 1, Anynet+ (HDMI-CEC) on so the remote's arrows/OK reach the Pi.
+- Both designs are approved and saved; when we set up, build the live pages from them (guest name/occasion/dates from
+  guests.json, live Blue Ridge weather, real sunset for night, July 4 occasion still to add).
 
 ## Design (approved)
 - Use the "Pi Zero 2 W max" design: https://claude.ai/artifact/FVxAjSEm5dCvYj6yq3pNuz
