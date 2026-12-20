@@ -68,3 +68,6 @@ cabin's welcome page (live guest name from Hospitable + live weather), saves it 
 - `journalctl -u windy-sign --since today --no-pager | tail -20` - what the scheduled runs did
 - `sudo journalctl -u windy-sign-web -n 15 --no-pager` - what the screen downloaded/reported
 - Settings live in `/etc/windy-sign.conf` (IP, MAC, PIN, page)
+
+## Weather rule
+Both e-paper signs (and all TVs) always show today plus the next 3 days of weather (Open-Meteo, forecast_days=4). The GitHub picture maker waits for it ("weather loaded" in the Action log).

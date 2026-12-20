@@ -57,6 +57,12 @@ A weekly scheduled task (Mondays) researches the next ~3 weeks of events and upd
 Build order: build_week.py (base-dec15.html -> zero-max.html) -> build_zero_fun.py (Zero) and
 build_pi5_max.py -> build_pi5_fun.py -> build_pi5_scene.py (Pi 5).
 
+## Weather: always 3 days ahead on every screen (Christian, Dec 20, 2026)
+Rule: every TV (Pi 5 and Zero) and both e-paper signs show today's weather PLUS the next 3 days
+(day, icon, high / low, chance of rain or snow). Same source everywhere: Open-Meteo daily forecast, forecast_days=4,
+Windy 34.9125,-84.3388 / Brookwood 34.864,-84.324. E-paper already did this (#wx rows); TVs got #wx3 under today (build_week.py).
+Keep this when changing any design.
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.

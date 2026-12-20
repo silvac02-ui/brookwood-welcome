@@ -66,5 +66,38 @@ fetch('https://silvac02-ui.github.io/brookwood-welcome/tv/events.json?t='+Date.n
 setInterval(renderWeek,3600e3);
 '''.replace('__ICONS__', json.dumps(ICONS)).replace('__EVENTS__', json.dumps(ev))
 s = s.replace("/* Early check-in / late checkout only shows", JS + "/* Early check-in / late checkout only shows", 1)
+
+# ---------- 3-day forecast under today's weather (matches the e-paper signs) ----------
+s = s.replace('<small id="wxw">Blue Ridge, today</small></div>\n  </section>',
+              '<small id="wxw">Blue Ridge, today</small></div>\n    <div id="wx3" aria-label="Next 3 days"></div>\n  </section>', 1)
+assert 'id="wx3"' in s
+WXCSS = r"""<style>
+/* ===== next 3 days, under today's weather ===== */
+.wx{flex-wrap:wrap;row-gap:10px}
+.wx>svg{flex:none}.wx>div:not(#wx3){flex:1;min-width:0}
+#wx3{flex-basis:100%;border-top:1px solid rgba(246,240,226,.22);padding-top:8px}
+#wx3 .d{display:grid;grid-template-columns:70px 52px 1fr auto;align-items:center;gap:10px;font:600 23px Inter,sans-serif;padding:3px 0}
+#wx3 .d svg{width:52px;height:42px}
+#wx3 .d .lo{opacity:.65;font-weight:500}
+#wx3 .d .pp{font-size:19px;color:#9cc3dc;font-weight:700;min-width:58px;text-align:right}
+#wx3 .d .pp.sn{color:#e8f1fa}
+</style>
+"""
+s = s.replace('</main>', WXCSS + '</main>', 1)
+WXJS = r"""
+/* ===== next 3 days (Open-Meteo, same source as the e-paper signs; sample days if it can't be reached) ===== */
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=34.9125&longitude=-84.3388&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=4';
+const wkind=(c,sn)=>(c>=71&&c<=77)||c===85||c===86||sn>0?'snow':c<=1?'clear':c<=48?'cloudy':'rain';
+const DD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let NEXT3=(()=>{const t=new Date(),S=[['cloudy',47,29,10],['clear',51,30,0],['rain',49,38,60]];
+ return S.map((x,i)=>{const d=new Date(t);d.setDate(t.getDate()+i+1);return {day:DD[d.getDay()],k:x[0],hi:x[1],lo:x[2],p:x[3]}})})();
+const renderNext3=()=>{document.getElementById('wx3').innerHTML=NEXT3.map(d=>'<div class="d"><span>'+d.day+'</span><svg viewBox="0 0 110 90">'+W[d.k][2]+'</svg><span>'+d.hi+'° <span class="lo">/ '+d.lo+'°</span></span><span class="pp'+(d.k==='snow'?' sn':'')+'">'+(d.k==='snow'?'❄ ':'💧 ')+d.p+'%</span></div>').join('')};
+renderNext3();
+fetch(WX_URL).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j.daily;if(!d||!d.time||d.time.length<4)return;
+ NEXT3=[1,2,3].map(i=>{const [y,m,dd]=d.time[i].split('-').map(Number);return {day:DD[new Date(y,m-1,dd).getDay()],k:wkind(d.weather_code[i],(d.snowfall_sum||[])[i]||0),
+  hi:Math.round(d.temperature_2m_max[i]),lo:Math.round(d.temperature_2m_min[i]),p:(d.precipitation_probability_max||[])[i]||0}});renderNext3()}).catch(()=>{});
+"""
+s = s.replace("/* Early check-in / late checkout only shows", WXJS + "/* Early check-in / late checkout only shows", 1)
+
 open("/home/claude/tvdemo/zero-max.html", "w").write(s)
 print("ok")
