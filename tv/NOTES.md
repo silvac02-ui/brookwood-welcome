@@ -41,7 +41,8 @@ Inspired by an ambient Christmas-village video Christian liked. Higgsfield video
 (`design/scenes/cabin-winter-night.webp`, log cabin in snow at night with porch lights) is animated in the browser by
 `build_pi5_scene.py`: slow camera drift, canvas snow at three depths with wind, twinkling porch/tree bulbs
 (positions in cabin-winter-night-bulbs.json), flickering lanterns, glowing windows, chimney smoke, moon glow.
-Idle mode: with no remote button for 90 s the screen shows only the scene + welcome + weather and
+Shown ONLY on snowy days (forecast = snow; Christian, Dec 19); every other day uses the drawn mountains.
+Idle mode (snow days): with no remote button for 90 s the screen shows only the scene + welcome + weather and
 "Press any button for Wi-Fi, food & things to do"; any button brings the menu back.
 Next: a set of scenes (spring, summer, fall colors, Brookwood creek, downtown Blue Ridge) picked by date/weather;
 bedroom Zeros can use the same stills with the light CSS snow only.

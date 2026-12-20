@@ -71,19 +71,15 @@ CSS = r'''<style>
 .idle .menu,.idle .view,.idle .hint{opacity:0;transform:translateY(30px);pointer-events:none}
 .idle .wake{opacity:1;transform:none;animation:breathe 4s ease-in-out infinite 1s}
 @keyframes breathe{50%{opacity:.7}}
-.idle .snowman,.idle .rainkid{left:90px}
+.idle .snowman{left:1580px}
 .bg-paint .bal{bottom:-230px;animation-name:floatT}
 @keyframes floatT{0%{transform:translate(0,0)}50%{transform:translate(40px,-650px)}100%{transform:translate(-10px,-1340px)}}
 </style>
 '''
 s = s.replace('</main>', CSS + '</main>', 1)
-s = s.replace('<span>Occasion:</span>',
-              '<span>Background:</span><button data-bg="paint" aria-pressed="true">Painted cabin</button><button data-bg="drawn">Drawn mountains</button>'
-              '<span>Occasion:</span>', 1)
-
 JS = r'''
 /* ===== painted scene: snow at three depths on a canvas ===== */
-var bg='paint',idle=true,idleTimer=0;
+var bg='drawn',idle=false,idleTimer=0,sceneReady=false;
 const sc=document.getElementById('snowc'),sx=sc.getContext('2d');let flakes=[],snowOn=false,wind=0,wt=0;
 for(let i=0;i<320;i++){const d=i<200?0:i<290?1:2;flakes.push({x:Math.random()*1920,y:Math.random()*1080,d,
  r:[1.4,2.6,5.5][d]*rnd(.7,1.3),v:[.6,1.3,2.6][d]*rnd(.8,1.2),ph:Math.random()*6.28})}
@@ -96,20 +92,25 @@ const snowTick=()=>{if(!snowOn)return;wt+=.004;wind=Math.sin(wt)*.6+Math.sin(wt*
  requestAnimationFrame(snowTick)};
 const setBg=b=>{bg=b;const on=b==='paint';tv.classList.toggle('bg-paint',on);
  if(on&&!snowOn){snowOn=true;requestAnimationFrame(snowTick)}if(!on){snowOn=false;setIdle(false)}else setIdle(true);
- document.querySelectorAll('.picker [data-bg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bg===b))};
+};
 const setIdle=v=>{idle=v&&bg==='paint';tv.classList.toggle('idle',idle);clearTimeout(idleTimer);
  if(!idle&&bg==='paint')idleTimer=setTimeout(()=>setIdle(true),90000)};
-document.querySelectorAll('.picker [data-bg]').forEach(x=>x.onclick=()=>setBg(x.dataset.bg));
+/* the painted snowy cabin is only for snowy days; every other day uses the drawn mountains */
+function syncBg(){if(!sceneReady)return;const want=wx==='snow'?'paint':'drawn';if(want!==bg)setBg(want)}
+sceneReady=true;
 frame.addEventListener('keydown',e=>{if(bg!=='paint')return;if(idle){setIdle(false);e.preventDefault();e.stopImmediatePropagation()}else setIdle(false)},true);
 tv.addEventListener('click',()=>{if(idle)setIdle(false);else if(bg==='paint')setIdle(false)});
 '''
 # keep bg-paint / idle classes when the weather code rewrites the class list
+s = s.replace("const setWx=()=>{tv.className=", "const setWx=()=>{if(typeof syncBg==='function')syncBg();tv.className=", 1)
+assert "syncBg();tv.className" in s
 s = s.replace("+(tv.dataset.occ?' o-'+tv.dataset.occ:'')", "+(tv.dataset.occ?' o-'+tv.dataset.occ:'')+(typeof bg!=='undefined'&&bg==='paint'?' bg-paint':'')+(typeof idle!=='undefined'&&idle?' idle':'')", 1)
 assert "' bg-paint'" in s
-s = s.replace("setCab('windy');applyOcc();setWx();", JS + "setCab('windy');applyOcc();setBg('paint');setWx();", 1)
-assert "setBg('paint')" in s
+s = s.replace("setCab('windy');applyOcc();setWx();", JS + "setCab('windy');applyOcc();setWx();", 1)
+assert "sceneReady=true" in s
 s = s.replace("Pick a cabin to see today's guests, try each occasion, and each kind of weather and nighttime.",
-              "The painted cabin shows on its own until someone presses a remote button: click the TV (or press a key) to bring up the menu; "
-              "after 90 seconds without a button it goes back to the scene. Pick a cabin, a background, an occasion, the weather and nighttime.")
+              "On snowy days the painted snowy cabin replaces the mountains (press Snow to see it): it shows on its own until someone presses "
+              "a remote button (click the TV or press a key), and goes back to the scene after 90 seconds without a button. "
+              "Pick a cabin, an occasion, the weather and nighttime.")
 open(p, "w").write(s)
 print("ok", len(s))

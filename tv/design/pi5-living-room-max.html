@@ -28,7 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </style>
 <header class="top">
   <h1>Living-room TV welcome, Raspberry Pi 5 max</h1>
-  <p>Click the screen, then use the arrow keys and Enter, just like the TV remote. The painted cabin shows on its own until someone presses a remote button: click the TV (or press a key) to bring up the menu; after 90 seconds without a button it goes back to the scene. Pick a cabin, a background, an occasion, the weather and nighttime.</p>
+  <p>Click the screen, then use the arrow keys and Enter, just like the TV remote. On snowy days the painted snowy cabin replaces the mountains (press Snow to see it): it shows on its own until someone presses a remote button (click the TV or press a key), and goes back to the scene after 90 seconds without a button. Pick a cabin, an occasion, the weather and nighttime.</p>
 </header>
 
 <style>
@@ -86,7 +86,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .fly{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe9a8;animation:fly 9s ease-in-out infinite}
 @keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(60px,-40px);opacity:1}}
 </style>
-<div class="picker" role="group" aria-label="Demo controls"><span>Cabin:</span><button data-c="windy" aria-pressed="true">Windy Valley</button><button data-c="brook">Brookwood</button><span>Background:</span><button data-bg="paint" aria-pressed="true">Painted cabin</button><button data-bg="drawn">Drawn mountains</button><span>Occasion:</span><button data-o="guest" aria-pressed="true">Today's guests</button><button data-o="birthday">Birthday</button><button data-o="xmas">Christmas</button><button data-o="ny">New Year's</button><button data-o="july4">4th of July</button><span>Weather:</span><button data-w="clear">Clear</button><button data-w="cloudy" aria-pressed="true">Cloudy</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button><span>Time:</span><button data-t="auto" aria-pressed="true">Day to night</button><button data-t="night">Night</button></div>
+<div class="picker" role="group" aria-label="Demo controls"><span>Cabin:</span><button data-c="windy" aria-pressed="true">Windy Valley</button><button data-c="brook">Brookwood</button><span>Occasion:</span><button data-o="guest" aria-pressed="true">Today's guests</button><button data-o="birthday">Birthday</button><button data-o="xmas">Christmas</button><button data-o="ny">New Year's</button><button data-o="july4">4th of July</button><span>Weather:</span><button data-w="clear">Clear</button><button data-w="cloudy" aria-pressed="true">Cloudy</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button><span>Time:</span><button data-t="auto" aria-pressed="true">Day to night</button><button data-t="night">Night</button></div>
 <main class="stage">
 <div class="frame" id="frame" tabindex="0" aria-label="TV welcome screen. Use arrow keys to move through the menu.">
 <div class="tv w-cloudy" id="tv">
@@ -401,7 +401,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .idle .menu,.idle .view,.idle .hint{opacity:0;transform:translateY(30px);pointer-events:none}
 .idle .wake{opacity:1;transform:none;animation:breathe 4s ease-in-out infinite 1s}
 @keyframes breathe{50%{opacity:.7}}
-.idle .snowman,.idle .rainkid{left:90px}
+.idle .snowman{left:1580px}
 .bg-paint .bal{bottom:-230px;animation-name:floatT}
 @keyframes floatT{0%{transform:translate(0,0)}50%{transform:translate(40px,-650px)}100%{transform:translate(-10px,-1340px)}}
 </style>
@@ -432,7 +432,7 @@ let r='';for(let i=0;i<70;i++)r+='<i style="left:'+(Math.random()*2010|0)+'px;an
 document.getElementById('rain').innerHTML=r;
 let n='';for(let i=0;i<60;i++){const z=5+Math.random()*8|0;n+='<i style="left:'+(Math.random()*1920|0)+'px;width:'+z+'px;height:'+z+'px;opacity:'+(.55+Math.random()*.45).toFixed(2)+';animation-delay:-'+(Math.random()*14).toFixed(1)+'s;animation-duration:'+(10+Math.random()*7).toFixed(1)+'s"></i>'}
 document.getElementById('snow').innerHTML=n;
-const setWx=()=>{tv.className='tv c-'+(typeof cab==='undefined'?'windy':cab)+' w-'+wx+(night?' t-night':'')+(tv.dataset.occ?' o-'+tv.dataset.occ:'')+(typeof bg!=='undefined'&&bg==='paint'?' bg-paint':'')+(typeof idle!=='undefined'&&idle?' idle':'');const d=W[wx];document.getElementById('wxt').textContent=d[0];document.getElementById('wxd').textContent=(night?d[1].replace('Sunny','Clear skies'):d[1]);document.getElementById('wxw').textContent='Blue Ridge, '+(night?'tonight':'today');document.getElementById('wxi').innerHTML=(night&&(wx==='clear'||wx==='cloudy'))?MOON+(wx==='cloudy'?'<g class="cloudi">'+CL+'</g>':''):d[2];
+const setWx=()=>{if(typeof syncBg==='function')syncBg();tv.className='tv c-'+(typeof cab==='undefined'?'windy':cab)+' w-'+wx+(night?' t-night':'')+(tv.dataset.occ?' o-'+tv.dataset.occ:'')+(typeof bg!=='undefined'&&bg==='paint'?' bg-paint':'')+(typeof idle!=='undefined'&&idle?' idle':'');const d=W[wx];document.getElementById('wxt').textContent=d[0];document.getElementById('wxd').textContent=(night?d[1].replace('Sunny','Clear skies'):d[1]);document.getElementById('wxw').textContent='Blue Ridge, '+(night?'tonight':'today');document.getElementById('wxi').innerHTML=(night&&(wx==='clear'||wx==='cloudy'))?MOON+(wx==='cloudy'?'<g class="cloudi">'+CL+'</g>':''):d[2];
  document.querySelectorAll('.picker [data-w]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===wx));document.querySelectorAll('.picker [data-t]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.t==='night')===night))};
 document.querySelectorAll('.picker [data-w]').forEach(b=>b.onclick=()=>{wx=b.dataset.w;setWx()});
 document.querySelectorAll('.picker [data-t]').forEach(b=>b.onclick=()=>{night=b.dataset.t==='night';setWx()});
@@ -516,7 +516,7 @@ document.querySelectorAll('.picker [data-o]').forEach(b=>b.onclick=()=>{occOverr
 document.querySelectorAll('.picker [data-c]').forEach(b=>b.onclick=()=>{setCab(b.dataset.c);applyOcc();setWx()});
 
 /* ===== painted scene: snow at three depths on a canvas ===== */
-var bg='paint',idle=true,idleTimer=0;
+var bg='drawn',idle=false,idleTimer=0,sceneReady=false;
 const sc=document.getElementById('snowc'),sx=sc.getContext('2d');let flakes=[],snowOn=false,wind=0,wt=0;
 for(let i=0;i<320;i++){const d=i<200?0:i<290?1:2;flakes.push({x:Math.random()*1920,y:Math.random()*1080,d,
  r:[1.4,2.6,5.5][d]*rnd(.7,1.3),v:[.6,1.3,2.6][d]*rnd(.8,1.2),ph:Math.random()*6.28})}
@@ -529,13 +529,15 @@ const snowTick=()=>{if(!snowOn)return;wt+=.004;wind=Math.sin(wt)*.6+Math.sin(wt*
  requestAnimationFrame(snowTick)};
 const setBg=b=>{bg=b;const on=b==='paint';tv.classList.toggle('bg-paint',on);
  if(on&&!snowOn){snowOn=true;requestAnimationFrame(snowTick)}if(!on){snowOn=false;setIdle(false)}else setIdle(true);
- document.querySelectorAll('.picker [data-bg]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bg===b))};
+};
 const setIdle=v=>{idle=v&&bg==='paint';tv.classList.toggle('idle',idle);clearTimeout(idleTimer);
  if(!idle&&bg==='paint')idleTimer=setTimeout(()=>setIdle(true),90000)};
-document.querySelectorAll('.picker [data-bg]').forEach(x=>x.onclick=()=>setBg(x.dataset.bg));
+/* the painted snowy cabin is only for snowy days; every other day uses the drawn mountains */
+function syncBg(){if(!sceneReady)return;const want=wx==='snow'?'paint':'drawn';if(want!==bg)setBg(want)}
+sceneReady=true;
 frame.addEventListener('keydown',e=>{if(bg!=='paint')return;if(idle){setIdle(false);e.preventDefault();e.stopImmediatePropagation()}else setIdle(false)},true);
 tv.addEventListener('click',()=>{if(idle)setIdle(false);else if(bg==='paint')setIdle(false)});
-setCab('windy');applyOcc();setBg('paint');setWx();
+setCab('windy');applyOcc();setWx();
 /* Early check-in / late checkout only shows when the cabin is free that day.
    On the TVs these come from guests.json: does anyone check out on this guest's arrival day,
    or check in on their departure day? Demo sample: nobody leaves Dec 12, someone arrives Dec 15. */
