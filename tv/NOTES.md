@@ -35,6 +35,17 @@ NOTE FOR THE PI 5 (living rooms): use pi5-living-room-max.html instead, which ha
 (canvas rocket fireworks, glowing bulbs, 16 balloons + 4-balloon bunch, 70 3D confetti, frosted glass, creek/leaves, etc.).
 If the Zero TVs stutter, first drop confetti, then the firework bursts.
 
+## Painted scene background for the Pi 5 living rooms (Dec 19, 2026)
+Inspired by an ambient Christmas-village video Christian liked. Higgsfield video generation needs the Plus plan
+(Basic was refused; a 5 s clip quoted 35 credits), so instead: one painted still made in Higgsfield
+(`design/scenes/cabin-winter-night.webp`, log cabin in snow at night with porch lights) is animated in the browser by
+`build_pi5_scene.py`: slow camera drift, canvas snow at three depths with wind, twinkling porch/tree bulbs
+(positions in cabin-winter-night-bulbs.json), flickering lanterns, glowing windows, chimney smoke, moon glow.
+Idle mode: with no remote button for 90 s the screen shows only the scene + welcome + weather and
+"Press any button for Wi-Fi, food & things to do"; any button brings the menu back.
+Next: a set of scenes (spring, summer, fall colors, Brookwood creek, downtown Blue Ridge) picked by date/weather;
+bedroom Zeros can use the same stills with the light CSS snow only.
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.

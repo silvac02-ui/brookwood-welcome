@@ -107,7 +107,7 @@ const OCC_TEXT={birthday:['Happy Birthday,','have the best birthday!'],xmas:['Me
  ny:['Happy New Year,','cheers to 2027!'],july4:['Happy 4th of July,','enjoy the fireworks!']};
 const occHtml2=o=>{
  if(o==='birthday'){const C=['#d63a2f','#f2c464','#8fb8d8','#6c9a78','#e58f5f','#c86bb0','#f6f0e2'];let h='';
-  for(let i=0;i<16;i++){const z=rnd(.7,1.3).toFixed(2);h+='<i class="bal" style="--z:'+z+';left:'+(rnd(1020,1840)|0)+'px;background:'+C[i%7]+';animation-duration:'+rnd(20,34).toFixed(1)+'s;animation-delay:-'+rnd(0,34).toFixed(1)+'s"></i>'}
+  for(let i=0;i<16;i++){const z=rnd(.7,1.3).toFixed(2);h+='<i class="bal" style="--z:'+z+';left:'+(i%5<2?rnd(640,790):rnd(1640,1850)|0).toFixed(0)+'px;background:'+C[i%7]+';animation-duration:'+rnd(20,34).toFixed(1)+'s;animation-delay:-'+rnd(0,34).toFixed(1)+'s"></i>'}
   const B=[['#d63a2f',30,40],['#f2c464',86,18],['#8fb8d8',60,60],['#c86bb0',112,58]];
   h+='<div class="bunch"><svg width="180" height="200">'+B.map(b=>'<path d="M'+(b[1]+32)+' '+(b[2]+80)+'Q'+(b[1]+20)+' 140 60 200" stroke="#f6f0e2" stroke-width="2" fill="none" opacity=".8"/>').join('')+'</svg>'
    +B.map((b,i)=>'<i class="tb" style="left:'+b[1]+'px;top:'+b[2]+'px;background:'+b[0]+';animation-delay:-'+(i*1.1)+'s"></i>').join('')+'</div>';
