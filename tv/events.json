@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-20",
+  "note": "Events for the TV 'This week in Blue Ridge' page. The TV shows items whose dates overlap the next 7 days. Refreshed every Monday by a scheduled task.",
+  "calendar_url": "https://www.blueridgemountains.com/events/",
+  "items": [
+    {"title": "Holiday Express Santa train", "start": "2026-12-20", "end": "2026-12-24", "when": "10 AM, noon & 2 PM", "where": "Scenic Railway depot, 241 Depot St", "note": "Book ahead, it sells out", "icon": "train"},
+    {"title": "The Best Christmas Pageant Ever", "start": "2026-12-20", "end": "2026-12-20", "when": "2 PM, final show", "where": "Blue Ridge Community Theater", "icon": "theater"},
+    {"title": "Holiday Market & Gingerbread Village", "start": "2026-12-20", "end": "2026-12-22", "when": "Daytime", "where": "The Art Center, 420 W Main St", "icon": "gift"},
+    {"title": "Christmas in Lights", "start": "2026-12-20", "end": "2026-12-31", "when": "6–9 PM nightly, closed Christmas Day", "where": "Ga. Mountain Fairgrounds, Hiawassee · 1 hr", "icon": "lights"},
+    {"title": "Blue Ridge on Ice", "start": "2026-12-20", "end": "2027-01-03", "when": "Daily · $15, kids $12", "where": "Farmers Market, 787 Summit St", "icon": "skate"},
+    {"title": "Live music at Bear Claw Vineyards", "start": "2026-12-18", "end": "2027-12-31", "days": [5, 6, 0], "when": "Fri–Sun, free", "where": "Bear Claw Vineyards", "icon": "music"},
+    {"title": "Noon Year's Eve party", "start": "2026-12-31", "end": "2026-12-31", "when": "11:30 AM–12:30 PM, all ages", "where": "Fannin County Library", "icon": "party"},
+    {"title": "Black Bear Plunge", "start": "2027-01-01", "end": "2027-01-01", "when": "11 AM · First Day Hike 8:30 AM", "where": "Fort Mountain State Park · 1 hr", "icon": "plunge"}
+  ]
+}

@@ -47,6 +47,16 @@ Idle mode (snow days): with no remote button for 90 s the screen shows only the 
 Next: a set of scenes (spring, summer, fall colors, Brookwood creek, downtown Blue Ridge) picked by date/weather;
 bedroom Zeros can use the same stills with the light CSS snow only.
 
+## "This week" menu item: events in Blue Ridge (Dec 20, 2026)
+New 4th menu item on both designs ("This week" → page "This week in Blue Ridge"), between Get outside and Book ahead.
+Shows up to 6 events whose dates overlap the next 7 days, with a gold date tag (Today / Now · till Dec 24 / Wed, Dec 31),
+an icon, time and place, plus a QR to the full Blue Ridge events calendar (blueridgemountains.com/events).
+Data: `tv/events.json` (fields title, start, end, optional days [0=Sun..6=Sat], when, where, icon:
+train/theater/gift/lights/skate/music/party/plunge). The TV loads it live from GitHub Pages; a copy is baked in as backup.
+A weekly scheduled task (Mondays) researches the next ~3 weeks of events and updates events.json.
+Build order: build_week.py (base-dec15.html -> zero-max.html) -> build_zero_fun.py (Zero) and
+build_pi5_max.py -> build_pi5_fun.py -> build_pi5_scene.py (Pi 5).
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
