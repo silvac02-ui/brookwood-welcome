@@ -86,7 +86,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .fly{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffe9a8;animation:fly 9s ease-in-out infinite}
 @keyframes fly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(60px,-40px);opacity:1}}
 </style>
-<div class="picker" role="group" aria-label="Demo controls"><span>Occasion:</span><button data-o="none" aria-pressed="true">Welcome</button><button data-o="birthday">Birthday</button><button data-o="xmas">Christmas</button><button data-o="ny">New Year's</button><button data-o="july4">4th of July</button><span>Weather:</span><button data-w="clear">Clear</button><button data-w="cloudy" aria-pressed="true">Cloudy</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button><span>Time:</span><button data-t="auto" aria-pressed="true">Day to night</button><button data-t="night">Night</button></div>
+<div class="picker" role="group" aria-label="Demo controls"><span>Occasion:</span><select id="occsel" aria-label="Occasion"><option value="none" selected>Welcome (no occasion)</option><option value="birthday">Birthday</option><option value="ny">New Year's</option><option value="mlk">MLK Day</option><option value="valentine">Valentine's Day</option><option value="presidents">Presidents' Day</option><option value="stpat">St. Patrick's Day</option><option value="easter">Easter</option><option value="mothers">Mother's Day</option><option value="memorial">Memorial Day</option><option value="fathers">Father's Day</option><option value="juneteenth">Juneteenth</option><option value="july4">4th of July</option><option value="labor">Labor Day</option><option value="fallday">Columbus / Indigenous Peoples’ Day</option><option value="halloween">Halloween</option><option value="veterans">Veterans Day</option><option value="thanks">Thanksgiving</option><option value="xmas">Christmas</option></select><span>Weather:</span><button data-w="clear">Clear</button><button data-w="cloudy" aria-pressed="true">Cloudy</button><button data-w="rain">Rain</button><button data-w="snow">Snow</button><span>Time:</span><button data-t="auto" aria-pressed="true">Day to night</button><button data-t="night">Night</button></div>
 <main class="stage">
 <div class="frame" id="frame" tabindex="0" aria-label="TV welcome screen. Use arrow keys to move through the menu.">
 <div class="tv w-cloudy" id="tv">
@@ -125,7 +125,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
   <path d="M76 112l-11 4" stroke="#f2c233" stroke-width="8" stroke-linecap="round"/>
   <path d="M48 144v14M72 144v14" stroke="#2f4f8f" stroke-width="7" stroke-linecap="round"/>
   <path d="M40 156h16v8H38zM66 156h16l2 8H66z" fill="#d63a2f"/>
- </svg></div><i class="splash"><i></i><i></i><i></i><i></i><i></i><i></i></i></div></div><div id="confetti"></div>
+ </svg></div><i class="splash"><i></i><i></i><i></i><i></i><i></i><i></i></i></div></div><div id="holf"></div><div id="confetti"></div>
   <div class="rain" id="rain"></div>
   <div class="snow" id="snow"></div>
 
@@ -225,7 +225,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
     <div class="pane on">
       <h2>Wi-Fi &amp; check-out</h2>
       <div class="wifi"><div class="qr"><svg width="100%" height="100%" viewBox="0 0 37 37" shape-rendering="geometricPrecision"><path fill="#1f3d2b" shape-rendering="crispEdges" d="M0 0h7v1h-7zM9 0h1v1h-1zM16 0h3v1h-3zM20 0h1v1h-1zM22 0h7v1h-7zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h2v1h-2zM16 1h4v1h-4zM23 1h1v1h-1zM25 1h2v1h-2zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM13 2h1v1h-1zM15 2h4v1h-4zM21 2h4v1h-4zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM11 3h2v1h-2zM15 3h2v1h-2zM18 3h1v1h-1zM20 3h1v1h-1zM22 3h4v1h-4zM27 3h1v1h-1zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h3v1h-3zM14 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h2v1h-2zM18 5h1v1h-1zM20 5h1v1h-1zM23 5h2v1h-2zM26 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM21 7h4v1h-4zM28 7h1v1h-1zM4 8h4v1h-4zM9 8h3v1h-3zM13 8h1v1h-1zM15 8h2v1h-2zM18 8h4v1h-4zM24 8h1v1h-1zM26 8h3v1h-3zM30 8h2v1h-2zM35 8h1v1h-1zM2 9h3v1h-3zM7 9h1v1h-1zM10 9h3v1h-3zM16 9h2v1h-2zM20 9h3v1h-3zM25 9h1v1h-1zM27 9h3v1h-3zM32 9h2v1h-2zM36 9h1v1h-1zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h2v1h-2zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM25 10h3v1h-3zM29 10h3v1h-3zM34 10h1v1h-1zM0 11h3v1h-3zM4 11h2v1h-2zM8 11h1v1h-1zM10 11h3v1h-3zM14 11h2v1h-2zM22 11h2v1h-2zM26 11h2v1h-2zM34 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h5v1h-5zM12 12h3v1h-3zM16 12h2v1h-2zM23 12h3v1h-3zM28 12h1v1h-1zM30 12h1v1h-1zM33 12h4v1h-4zM0 13h2v1h-2zM3 13h3v1h-3zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM19 13h3v1h-3zM24 13h1v1h-1zM28 13h2v1h-2zM32 13h2v1h-2zM35 13h2v1h-2zM1 14h1v1h-1zM5 14h3v1h-3zM9 14h1v1h-1zM11 14h5v1h-5zM17 14h1v1h-1zM23 14h2v1h-2zM27 14h1v1h-1zM30 14h2v1h-2zM2 15h2v1h-2zM9 15h1v1h-1zM11 15h1v1h-1zM16 15h3v1h-3zM21 15h2v1h-2zM26 15h1v1h-1zM28 15h2v1h-2zM31 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM10 16h2v1h-2zM14 16h3v1h-3zM18 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM27 16h5v1h-5zM0 17h1v1h-1zM4 17h2v1h-2zM7 17h4v1h-4zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h3v1h-3zM20 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h2v1h-2zM32 17h1v1h-1zM35 17h2v1h-2zM1 18h3v1h-3zM5 18h6v1h-6zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h4v1h-4zM22 18h2v1h-2zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM32 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h3v1h-3zM17 19h3v1h-3zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM33 19h2v1h-2zM36 19h1v1h-1zM0 20h3v1h-3zM4 20h3v1h-3zM10 20h2v1h-2zM14 20h1v1h-1zM16 20h2v1h-2zM19 20h3v1h-3zM24 20h2v1h-2zM28 20h7v1h-7zM0 21h2v1h-2zM3 21h2v1h-2zM8 21h2v1h-2zM17 21h1v1h-1zM22 21h3v1h-3zM26 21h2v1h-2zM29 21h1v1h-1zM32 21h2v1h-2zM1 22h1v1h-1zM4 22h3v1h-3zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h4v1h-4zM23 22h1v1h-1zM25 22h1v1h-1zM27 22h3v1h-3zM32 22h1v1h-1zM0 23h4v1h-4zM8 23h3v1h-3zM12 23h1v1h-1zM14 23h3v1h-3zM19 23h3v1h-3zM23 23h1v1h-1zM26 23h2v1h-2zM29 23h3v1h-3zM34 23h3v1h-3zM2 24h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h2v1h-2zM16 24h2v1h-2zM19 24h2v1h-2zM22 24h3v1h-3zM26 24h1v1h-1zM29 24h3v1h-3zM33 24h2v1h-2zM36 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM4 25h2v1h-2zM9 25h2v1h-2zM13 25h3v1h-3zM19 25h1v1h-1zM21 25h1v1h-1zM25 25h1v1h-1zM27 25h3v1h-3zM32 25h1v1h-1zM2 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM15 26h2v1h-2zM18 26h2v1h-2zM21 26h2v1h-2zM27 26h4v1h-4zM3 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM11 27h4v1h-4zM18 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h3v1h-3zM34 27h1v1h-1zM36 27h1v1h-1zM0 28h2v1h-2zM3 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h2v1h-2zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h2v1h-2zM23 28h1v1h-1zM25 28h1v1h-1zM28 28h9v1h-9zM8 29h2v1h-2zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h4v1h-4zM23 29h1v1h-1zM25 29h4v1h-4zM32 29h1v1h-1zM34 29h2v1h-2zM0 30h7v1h-7zM8 30h2v1h-2zM12 30h3v1h-3zM16 30h2v1h-2zM20 30h1v1h-1zM23 30h2v1h-2zM26 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM13 31h2v1h-2zM16 31h1v1h-1zM18 31h2v1h-2zM21 31h1v1h-1zM23 31h1v1h-1zM27 31h2v1h-2zM32 31h1v1h-1zM34 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h4v1h-4zM14 32h1v1h-1zM16 32h1v1h-1zM18 32h4v1h-4zM23 32h2v1h-2zM28 32h5v1h-5zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM15 33h2v1h-2zM18 33h1v1h-1zM24 33h3v1h-3zM29 33h3v1h-3zM34 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h1v1h-1zM11 34h4v1h-4zM16 34h3v1h-3zM20 34h1v1h-1zM22 34h5v1h-5zM28 34h1v1h-1zM31 34h1v1h-1zM33 34h1v1h-1zM35 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h1v1h-1zM13 35h6v1h-6zM20 35h3v1h-3zM27 35h1v1h-1zM31 35h1v1h-1zM34 35h2v1h-2zM0 36h7v1h-7zM9 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM18 36h2v1h-2zM22 36h3v1h-3zM27 36h1v1h-1zM29 36h2v1h-2zM32 36h1v1h-1zM35 36h2v1h-2z"/><rect x="14.06" y="14.06" width="8.88" height="8.88" rx="1.95" fill="#f6f0e2" stroke="#1f3d2b" stroke-width="0.53"/><g fill="none" stroke="#1f3d2b" stroke-width="0.80" stroke-linecap="round"><path d="M15.30 19.00 A3.20 3.20 0 0 1 21.70 19.00"/><path d="M16.37 19.67 A2.13 2.13 0 0 1 20.63 19.67"/><path d="M17.43 20.33 A1.07 1.07 0 0 1 19.57 20.33"/></g><circle cx="18.50" cy="20.81" r="0.53" fill="#1f3d2b"/></svg></div>
-        <div><div class="it">BlueRidgeGuest<span>Wi-Fi network · scan the code to join</span></div><div class="it">Firestarter<span>Password</span></div><div class="it">10:00 AM<span>Check-out · cleaners arrive right at 10</span></div></div></div>
+        <div><div class="it">BlueRidgeGuest<span>Wi-Fi network · scan the code to join</span></div><div class="it">Firestarter<span>Password</span></div><div class="it">10:00 AM<span>Check-out · cleaners arrive right at 10</span></div></div><div class="txq"><svg class="rq" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Map QR code"><rect width="41" height="41" fill="#f6f0e2"/><path d="M2 2h7v1h-7zM10 2h3v1h-3zM14 2h3v1h-3zM18 2h4v1h-4zM23 2h1v1h-1zM25 2h1v1h-1zM30 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h7v1h-7zM22 3h1v1h-1zM24 3h2v1h-2zM28 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM16 4h1v1h-1zM20 4h1v1h-1zM27 4h1v1h-1zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h2v1h-2zM16 5h1v1h-1zM18 5h2v1h-2zM21 5h1v1h-1zM25 5h3v1h-3zM30 5h1v1h-1zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h3v1h-3zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM26 6h1v1h-1zM29 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM12 7h6v1h-6zM21 7h2v1h-2zM24 7h1v1h-1zM26 7h3v1h-3zM30 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM10 9h2v1h-2zM13 9h3v1h-3zM17 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h1v1h-1zM13 10h3v1h-3zM17 10h2v1h-2zM22 10h2v1h-2zM30 10h1v1h-1zM32 10h1v1h-1zM35 10h1v1h-1zM37 10h2v1h-2zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM16 11h6v1h-6zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM33 11h1v1h-1zM35 11h1v1h-1zM37 11h2v1h-2zM4 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h4v1h-4zM28 12h1v1h-1zM30 12h1v1h-1zM33 12h4v1h-4zM7 13h1v1h-1zM9 13h2v1h-2zM12 13h2v1h-2zM15 13h3v1h-3zM21 13h1v1h-1zM27 13h1v1h-1zM33 13h1v1h-1zM35 13h3v1h-3zM3 14h3v1h-3zM8 14h1v1h-1zM19 14h1v1h-1zM21 14h2v1h-2zM24 14h1v1h-1zM27 14h1v1h-1zM29 14h2v1h-2zM32 14h6v1h-6zM4 15h1v1h-1zM10 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM17 15h2v1h-2zM21 15h1v1h-1zM23 15h4v1h-4zM29 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM37 15h2v1h-2zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h2v1h-2zM16 16h1v1h-1zM18 16h6v1h-6zM27 16h1v1h-1zM30 16h3v1h-3zM35 16h1v1h-1zM37 16h1v1h-1zM2 17h1v1h-1zM6 17h2v1h-2zM12 17h3v1h-3zM16 17h5v1h-5zM23 17h1v1h-1zM26 17h1v1h-1zM38 17h1v1h-1zM3 18h1v1h-1zM6 18h7v1h-7zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h3v1h-3zM22 18h4v1h-4zM27 18h1v1h-1zM30 18h1v1h-1zM35 18h1v1h-1zM37 18h1v1h-1zM3 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM13 19h4v1h-4zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM28 19h2v1h-2zM32 19h1v1h-1zM36 19h1v1h-1zM2 20h1v1h-1zM4 20h2v1h-2zM8 20h1v1h-1zM11 20h1v1h-1zM13 20h2v1h-2zM16 20h4v1h-4zM29 20h2v1h-2zM32 20h1v1h-1zM37 20h2v1h-2zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h6v1h-6zM19 21h2v1h-2zM25 21h1v1h-1zM28 21h4v1h-4zM34 21h2v1h-2zM38 21h1v1h-1zM3 22h7v1h-7zM12 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM29 22h1v1h-1zM34 22h1v1h-1zM2 23h2v1h-2zM6 23h2v1h-2zM9 23h3v1h-3zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h4v1h-4zM25 23h2v1h-2zM28 23h1v1h-1zM31 23h1v1h-1zM3 24h9v1h-9zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h3v1h-3zM33 24h1v1h-1zM37 24h1v1h-1zM4 25h2v1h-2zM10 25h5v1h-5zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h3v1h-3zM24 25h1v1h-1zM27 25h2v1h-2zM30 25h1v1h-1zM33 25h5v1h-5zM2 26h3v1h-3zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h3v1h-3zM20 26h1v1h-1zM22 26h1v1h-1zM26 26h4v1h-4zM32 26h1v1h-1zM34 26h2v1h-2zM37 26h2v1h-2zM5 27h2v1h-2zM9 27h2v1h-2zM12 27h5v1h-5zM18 27h4v1h-4zM26 27h2v1h-2zM29 27h4v1h-4zM34 27h1v1h-1zM3 28h1v1h-1zM8 28h5v1h-5zM15 28h4v1h-4zM21 28h2v1h-2zM31 28h1v1h-1zM33 28h2v1h-2zM37 28h1v1h-1zM2 29h1v1h-1zM4 29h3v1h-3zM9 29h1v1h-1zM11 29h1v1h-1zM14 29h3v1h-3zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h2v1h-2zM26 29h1v1h-1zM31 29h1v1h-1zM33 29h2v1h-2zM37 29h2v1h-2zM4 30h2v1h-2zM8 30h6v1h-6zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h2v1h-2zM23 30h1v1h-1zM25 30h1v1h-1zM30 30h5v1h-5zM36 30h1v1h-1zM38 30h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM17 31h3v1h-3zM22 31h1v1h-1zM24 31h2v1h-2zM27 31h1v1h-1zM29 31h2v1h-2zM34 31h2v1h-2zM38 31h1v1h-1zM2 32h7v1h-7zM10 32h1v1h-1zM14 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM22 32h2v1h-2zM27 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h3v1h-3zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h2v1h-2zM13 33h1v1h-1zM18 33h1v1h-1zM21 33h2v1h-2zM25 33h1v1h-1zM30 33h1v1h-1zM34 33h1v1h-1zM37 33h1v1h-1zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM11 34h3v1h-3zM15 34h2v1h-2zM20 34h2v1h-2zM23 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h6v1h-6zM38 34h1v1h-1zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h2v1h-2zM14 35h4v1h-4zM20 35h8v1h-8zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h3v1h-3zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM10 36h2v1h-2zM14 36h2v1h-2zM18 36h2v1h-2zM25 36h2v1h-2zM28 36h2v1h-2zM32 36h1v1h-1zM34 36h2v1h-2zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h1v1h-1zM14 37h3v1h-3zM18 37h1v1h-1zM20 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM26 37h2v1h-2zM33 37h4v1h-4zM2 38h7v1h-7zM10 38h1v1h-1zM13 38h2v1h-2zM16 38h4v1h-4zM22 38h1v1h-1zM24 38h1v1h-1zM26 38h3v1h-3zM32 38h1v1h-1zM34 38h5v1h-5z" fill="#1f3d2b"/></svg><b>Need anything?</b><span>Scan to text us</span></div></div>
     </div>
     <div class="pane">
       <h2 class="vh">Eat &amp; drink</h2>
@@ -281,6 +281,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 #wx3 .d .pp.sn{color:#e8f1fa}
 </style>
 <style>
+.txq{margin-left:auto;width:190px;text-align:center;align-self:center}
+.txq svg{width:190px;height:190px;background:#f6f0e2;border-radius:18px;padding:12px;box-sizing:border-box;display:block;margin-bottom:10px}
+.txq b{display:block;font:800 26px Bitter,serif;color:var(--gold)}
+.txq span{display:block;font:500 19px Inter,sans-serif;opacity:.85}
+.wifi{width:100%}
+</style>
+<style>
 /* ===== occasions + weather characters, Pi Zero 2 W light versions =====
    Only transform/opacity animations: no blur, no glow, no canvas. The Raspberry Pi 5 living-room design
    (pi5-living-room-max.html) has the full versions: canvas fireworks, glowing lights, more balloons, 3D confetti. */
@@ -314,7 +321,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .splash i:nth-child(4){--x:12px;--y:-54px}.splash i:nth-child(5){--x:30px;--y:-36px}.splash i:nth-child(6){--x:48px;--y:-22px}
 @keyframes spl{0%{opacity:1;transform:none}40%{opacity:.9}70%,100%{opacity:0;transform:translate(var(--x),var(--y))}}
 
-#occ,#fwz,#confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#occ,#fwz,#confetti,#holf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .bal{position:absolute;bottom:430px;width:74px;height:92px;border-radius:50% 50% 48% 48%;animation:float linear infinite}
 .bal::before{content:'';position:absolute;left:24px;top:14px;width:16px;height:26px;border-radius:50%;background:rgba(255,255,255,.45);transform:rotate(25deg)}
 .bal::after{content:'';position:absolute;left:36px;top:92px;width:2px;height:110px;background:rgba(246,240,226,.7)}
@@ -332,6 +339,61 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .fb{position:absolute;width:0;height:0}
 .fb i{position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;opacity:0;animation:fbo 3.6s ease-out infinite;animation-delay:inherit}
 @keyframes fbo{0%{transform:rotate(var(--a)) translateX(0);opacity:0}4%{opacity:1}55%{transform:rotate(var(--a)) translateX(var(--r)) translateY(26px);opacity:0}100%{opacity:0}}
+</style>
+<style>
+/* ===== holidays ===== */
+#holf{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#occ svg,#holf svg{overflow:visible}
+.rise{position:absolute;bottom:-140px;animation:riseU linear infinite}
+@keyframes riseU{0%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(50px,-640px) rotate(8deg)}100%{transform:translate(-20px,-1300px) rotate(-6deg)}}
+.fall{position:absolute;top:-80px;animation:fallD linear infinite}
+@keyframes fallD{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx,80px),1200px) rotate(var(--rot,540deg))}}
+.cross{position:absolute;left:0;animation:crossX linear infinite}
+@keyframes crossX{0%{transform:translateX(-260px)}100%{transform:translateX(2200px)}}
+.cross.rtl{animation-name:crossXr}
+@keyframes crossXr{0%{transform:translateX(2200px) scaleX(-1)}100%{transform:translateX(-260px) scaleX(-1)}}
+.flap{animation:flap .5s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes flap{to{transform:scaleY(.35)}}
+.bob{animation:bobY 3s ease-in-out infinite alternate}
+@keyframes bobY{to{transform:translateY(-22px)}}
+.sway{transform-origin:50% 100%;animation:swayR 3.4s ease-in-out infinite alternate}
+@keyframes swayR{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.tw{animation:twk2 2.6s ease-in-out infinite}
+@keyframes twk2{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+/* Easter bunny hopping across the bottom */
+.walk{position:absolute;bottom:4px;left:0;animation:walkX linear infinite}
+@keyframes walkX{0%{transform:translateX(-200px)}100%{transform:translateX(2150px)}}
+.hopb{animation:hopB .9s infinite}
+@keyframes hopB{0%{transform:translateY(0) scale(1.06,.92);animation-timing-function:ease-out}20%{transform:translateY(0) scale(1)}55%{transform:translateY(-80px) rotate(-6deg);animation-timing-function:ease-in}100%{transform:translateY(0) scale(1.06,.92)}}
+.wad{transform-origin:50% 100%;animation:wad .6s ease-in-out infinite alternate}
+@keyframes wad{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg) translateY(-4px)}}
+.egg{position:absolute;bottom:6px;transform-origin:50% 100%;animation:swayR 2.6s ease-in-out infinite alternate}
+/* fish jumping out of the pond (Father's Day) */
+.fishj{position:absolute;left:640px;bottom:30px;animation:fjx 4s linear infinite}
+.fishj>svg{animation:fjy 4s infinite}
+@keyframes fjx{0%,30%{transform:translateX(0);opacity:0}31%{opacity:1}69%{opacity:1}70%,100%{transform:translateX(240px);opacity:0}}
+@keyframes fjy{0%,30%{transform:translateY(0) rotate(-50deg);animation-timing-function:ease-out}50%{transform:translateY(-200px) rotate(0);animation-timing-function:ease-in}70%,100%{transform:translateY(0) rotate(60deg)}}
+.ring{position:absolute;bottom:22px;width:90px;height:20px;border:3px solid rgba(220,240,255,.8);border-radius:50%;opacity:0;animation:ring 4s ease-out infinite}
+@keyframes ring{0%,29%{opacity:0;transform:scale(.3)}31%{opacity:1}45%{opacity:0;transform:scale(1.5)}69%{opacity:0;transform:scale(.3)}71%{opacity:1}85%,100%{opacity:0;transform:scale(1.5)}}
+/* flowers growing (Mother's Day) */
+.flw{position:absolute;bottom:0;transform-origin:50% 100%;animation:grow 2.4s ease-out both,swayR 3.6s ease-in-out 2.4s infinite alternate}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.bfly{position:absolute;animation:bfly 18s ease-in-out infinite}
+.bfly .w{transform-origin:50% 50%;animation:bw .25s ease-in-out infinite alternate}
+@keyframes bw{to{transform:scaleX(.25)}}
+@keyframes bfly{0%{transform:translate(0,0)}25%{transform:translate(240px,-160px)}50%{transform:translate(460px,-40px)}75%{transform:translate(220px,-260px)}100%{transform:translate(0,0)}}
+/* waving flag: vertical strips move in a wave */
+.flag{position:absolute}
+.flag .st{position:absolute;top:0;height:100%;overflow:hidden;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+/* hammock (Labor Day) */
+.ham{transform-origin:50% 0;animation:hamS 3.2s ease-in-out infinite alternate}
+@keyframes hamS{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.zz{position:absolute;font:800 30px Inter,sans-serif;color:var(--cr);opacity:0;animation:zz 4s ease-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(40px,-120px) scale(1.3)}}
+.glowp{filter:drop-shadow(0 0 14px rgba(255,150,40,.9))}
+.rainbow{position:absolute;left:1000px;top:150px;opacity:.85}
+.sleigh{top:70px}
 </style>
 </main>
 <p class="note">Sample guest and dates. On the TVs the weather comes from the live Blue Ridge forecast and night starts at the real sunset; here you pick them with the buttons. Rain and snow are light streaks and flakes that only slide, so the Pi Zero 2 W keeps up. Tuned for the Pi Zero 2 W: the sky changes by fading three flat layers, two mountain layers glide, fireflies and stars only fade, and the panels are solid instead of frosted. Compared with the Pi 5 version it drops the blur, the glow, the mist and the third mountain layer. Occasions and weather characters (light versions for the Pi Zero): a few balloons and a balloon bunch with confetti for birthdays, twinkling lights for Christmas, simple firework bursts for New Year's and the 4th of July, a snowman throwing snowballs in snow and a kid with an umbrella jumping puddles in rain. The Raspberry Pi 5 living-room TVs use the fuller version of these, with real rocket fireworks, glowing lights and more balloons.</p>
@@ -420,7 +482,7 @@ const occHtml=o=>{
   for(let k=0;k<10;k++)for(let j=1;j<=5;j++){const t=j/6,x=k*192+192*t,y=14+2*(1-t)*t*56;
    f+='<polygon points="'+(x-14)+','+y+' '+(x+14)+','+y+' '+x+','+(y+30)+'" fill="'+C[(j-1)%3]+'"/>'}
   return '<svg class="bunt" width="1920" height="130"><path d="'+w+'" fill="none" stroke="#1d2b22" stroke-width="3"/>'+f+'</svg>'}
- return ''};
+ return window.holBack?holBack(o):''};
 const fireworksZ=o=>{const P={ny:['#ffd76a','#fff4c2','#f6f0e2'],july4:['#ff4a3d','#ffffff','#4d8dff']}[o];
  if(!P)return '';const spots=[[1120,190],[1300,400],[1660,430],[1260,90],[1860,250]];
  return spots.map((p,k)=>{let d='';const c=P[k%P.length],r=(130+rnd(0,60))|0;
@@ -431,9 +493,112 @@ const confettiZ=on=>{if(!on)return '';const C=['#d63a2f','#f2c464','#8fb8d8','#6
 const setOcc=o=>{occ=o;const t=OCC_TEXT[o];document.getElementById('hello').textContent=t[0];
  document.getElementById('gdates').textContent='Dec 12 – 15, 2026 · '+t[1];
  document.getElementById('occ').innerHTML=occHtml(o);document.getElementById('fwz').innerHTML=fireworksZ(o);
- document.getElementById('confetti').innerHTML=confettiZ(o==='birthday'||o==='ny');
+ document.getElementById('confetti').innerHTML=confettiZ(o==='birthday'||o==='ny');if(window.holFront)holFront(o);
  document.querySelectorAll('.picker [data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===o))};
-document.querySelectorAll('.picker [data-o]').forEach(b=>b.onclick=()=>{setOcc(b.dataset.o);if(b.dataset.o==='ny'||b.dataset.o==='july4'){night=true;setWx()}});
+{
+/* ===== holidays: greetings + characters ===== */
+const HOL_TEXT={"valentine": ["Happy Valentine\u2019s Day,", "love is in the mountain air"], "mlk": ["Welcome,", "honoring Dr. Martin Luther King Jr. today"], "presidents": ["Happy Presidents\u2019 Day,", "enjoy the long weekend"], "stpat": ["Happy St. Pat\u2019s Day,", "feeling lucky in the mountains"], "easter": ["Happy Easter,", "hop on out and find the eggs!"], "mothers": ["Happy Mother\u2019s Day,", "to every mom in the house"], "memorial": ["Welcome,", "remembering those who gave all \u00b7 Memorial Day"], "juneteenth": ["Happy Juneteenth,", "celebrating freedom"], "fathers": ["Happy Father\u2019s Day,", "to every dad in the house"], "labor": ["Happy Labor Day,", "kick back, you earned it"], "fallday": ["Happy long weekend,", "enjoy the fall colors"], "halloween": ["Happy Halloween,", "spooky season in the mountains"], "veterans": ["Welcome,", "thank you to all who served \u00b7 Veterans Day"], "thanks": ["Happy Thanksgiving,", "so grateful you\u2019re here"]};Object.assign(OCC_TEXT,HOL_TEXT);
+const LITE=true;const NN=n=>LITE?Math.ceil(n/2.5):n;
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const svgw=(w,h,body,vb)=>'<svg width="'+w+'" height="'+h+'" viewBox="'+(vb||('0 0 '+w+' '+h))+'">'+body+'</svg>';
+const HEART=c=>svgw(54,50,'<path d="M27 48C10 34 2 25 2 15 2 7 8 2 15 2c5 0 9 3 12 7 3-4 7-7 12-7 7 0 13 5 13 13 0 10-8 19-25 33z" fill="'+c+'"/><path d="M13 10q-5 3-4 9" stroke="#fff" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/>');
+const SHAM=c=>svgw(46,50,'<g fill="'+c+'"><circle cx="23" cy="12" r="10"/><circle cx="12" cy="26" r="10"/><circle cx="34" cy="26" r="10"/></g><path d="M23 26q2 14 8 22" stroke="'+c+'" stroke-width="4" fill="none" stroke-linecap="round"/>');
+const LEAF=c=>svgw(40,40,'<path d="M20 2C30 10 36 18 34 28c-6-2-10 0-14 10-4-10-8-12-14-10C4 18 10 10 20 2z" fill="'+c+'"/><path d="M20 8v30" stroke="rgba(0,0,0,.25)" stroke-width="2"/>');
+const STAR=(c,s)=>svgw(s,s,'<path d="M50 4l13 30 33 3-25 22 8 33-29-18-29 18 8-33L4 37l33-3z" fill="'+c+'"/>','0 0 100 100');
+const BURST=(c,s)=>svgw(s,s,'<path d="M50 0l9 28 29-9-18 24 25 17-30 3 3 30-18-24-18 24 3-30-30-3 25-17-18-24 29 9z" fill="'+c+'"/><path d="M50 30l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#fff"/>','0 0 100 100');
+const POPPY=s=>svgw(s,s*1.6,'<path d="M50 60v95" stroke="#3f6b35" stroke-width="5"/><g fill="#d6332b"><circle cx="34" cy="40" r="22"/><circle cx="66" cy="40" r="22"/><circle cx="50" cy="24" r="22"/><circle cx="50" cy="54" r="20"/></g><circle cx="50" cy="40" r="10" fill="#1d1d1d"/>','0 0 100 160');
+const EGG=(c1,c2)=>svgw(46,58,'<ellipse cx="23" cy="31" rx="20" ry="26" fill="'+c1+'"/><path d="M4 26l6-5 6 5 7-5 7 5 7-5 5 4M4 38l6 5 6-5 7 5 7-5 7 5 5-4" stroke="'+c2+'" stroke-width="3.5" fill="none" stroke-linejoin="round"/>');
+const BUNNY=svgw(130,120,'<ellipse cx="66" cy="78" rx="38" ry="30" fill="#fbf7f2"/><circle cx="28" cy="74" r="10" fill="#fff"/>'
+ +'<circle cx="98" cy="54" r="22" fill="#fbf7f2"/><path d="M90 36c-6-22-2-34 5-34s8 14 2 35M104 36c2-22 10-32 16-30s2 16-8 34" fill="#fbf7f2"/>'
+ +'<path d="M93 34c-3-14-1-24 3-24M108 34c3-14 8-21 11-20" stroke="#f3b6c4" stroke-width="5" stroke-linecap="round" fill="none"/>'
+ +'<circle cx="106" cy="52" r="3.5" fill="#2b2b2b"/><circle cx="119" cy="60" r="4" fill="#f08aa0"/><path d="M50 102q14 6 30 0M86 100q8 6 18 0" stroke="#e4ddd2" stroke-width="7" stroke-linecap="round"/>');
+const BASKET=svgw(70,56,'<path d="M8 24h54l-6 30H14z" fill="#b8844a"/><path d="M10 34h50M12 44h46" stroke="#8a5f32" stroke-width="3"/><path d="M14 24q21-30 42 0" stroke="#8a5f32" stroke-width="4" fill="none"/>'
+ +'<ellipse cx="24" cy="21" rx="7" ry="9" fill="#9ad3f5"/><ellipse cx="36" cy="19" rx="7" ry="9" fill="#f7c6e0"/><ellipse cx="47" cy="21" rx="7" ry="9" fill="#fde68a"/>');
+const TURKEY=svgw(150,140,'<g transform="translate(70 70)">'+[...Array(7)].map((_,i)=>'<ellipse cx="0" cy="-42" rx="15" ry="42" fill="'+['#c0392b','#e67e22','#f1c40f','#8e5a2b','#e67e22','#c0392b','#f1c40f'][i]+'" transform="rotate('+(-75+i*25)+')"/>').join('')+'</g>'
+ +'<ellipse cx="70" cy="86" rx="34" ry="30" fill="#7a4a24"/><circle cx="96" cy="58" r="15" fill="#8e5a2b"/><circle cx="101" cy="55" r="3.5" fill="#fff"/><circle cx="102" cy="55" r="1.8" fill="#222"/>'
+ +'<path d="M110 60l12 4-12 4z" fill="#f1a43c"/><path d="M106 66q4 12-2 16" stroke="#d63a2f" stroke-width="6" stroke-linecap="round" fill="none"/>'
+ +'<path d="M60 114v20M80 114v20M54 134h12M74 134h12" stroke="#f1a43c" stroke-width="5" stroke-linecap="round"/>');
+const FISH=svgw(90,44,'<ellipse cx="40" cy="22" rx="30" ry="15" fill="#5aa0c8"/><path d="M66 22l22-14v28z" fill="#3f86b0"/><circle cx="22" cy="18" r="4" fill="#fff"/><circle cx="21" cy="18" r="2" fill="#123"/><path d="M34 12q8 10 0 20" stroke="#cfe6f3" stroke-width="3" fill="none"/>');
+const DOVE=svgw(110,70,'<path d="M10 40q30-6 56 0 16-6 30-22-2 18-16 30 6 10 0 18-16-12-40-10-22 0-30-16z" fill="#fff"/><circle cx="88" cy="24" r="3" fill="#333"/><path d="M98 22l10 2-10 4z" fill="#f2c464"/>'
+ +'<g class="flap"><path d="M40 38q-6-30 16-36 4 20-6 36z" fill="#eef3f8"/></g><path d="M18 22q10 2 10 12" stroke="#3f6b35" stroke-width="2" fill="none"/>');
+const BAT=svgw(90,44,'<g class="flap"><path d="M45 18q-14-16-30-8-6 2-14 14 10-4 14 4 6-8 12 0 6-6 10 2 4-10 8-12M45 18q14-16 30-8 6 2 14 14-10-4-14 4-6-8-12 0-6-6-10 2-4-10-8-12" fill="#1c1626"/></g><ellipse cx="45" cy="22" rx="8" ry="10" fill="#1c1626"/><circle cx="42" cy="19" r="1.6" fill="#f2c464"/><circle cx="48" cy="19" r="1.6" fill="#f2c464"/>');
+const GHOST=svgw(110,130,'<path d="M10 120V55a45 45 0 0 1 90 0v65l-15-12-15 12-15-12-15 12-15-12z" fill="#f6f4ff" opacity=".95"/><ellipse cx="40" cy="55" rx="8" ry="11" fill="#222"/><ellipse cx="70" cy="55" rx="8" ry="11" fill="#222"/><ellipse cx="55" cy="82" rx="10" ry="7" fill="#222"/>');
+const PUMPKIN=s=>svgw(s,s*.86,'<path d="M50 14q4-12 12-12" stroke="#3f6b35" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#e8781e"><ellipse cx="30" cy="52" rx="26" ry="32"/><ellipse cx="70" cy="52" rx="26" ry="32"/><ellipse cx="50" cy="52" rx="26" ry="34"/></g>'
+ +'<g fill="#ffd34d" class="tw"><path d="M28 40l10 8H22zM72 40l6 8H62zM28 64q22 14 44 0l-6 10-6-6-6 8-6-8-6 8-6-8z"/></g>','0 0 100 86');
+const SLEIGH=svgw(420,90,'<g fill="#1a2233">'+[0,70,140].map(x=>'<path d="M'+x+' 50q10-14 28-14l14-10-4 12q12 4 12 14l-8 16h-4l2-12h-20l-6 12h-4l4-14q-14-2-14-4z"/><path d="M'+(x+38)+' 26l-6-14M'+(x+42)+' 26l2-16" stroke="#1a2233" stroke-width="3"/>').join('')
+ +'<path d="M230 30h120q14 0 14 20v6H240q-14 0-14-12z"/><path d="M226 66h150q10 0 14-8" stroke="#1a2233" stroke-width="4" fill="none"/><circle cx="300" cy="22" r="14"/><path d="M200 44h30" stroke="#1a2233" stroke-width="2"/></g>'
+ +'<circle cx="306" cy="12" r="5" fill="#d63a2f"/>');
+const FLAG=(w,h)=>{const st=13,n=12;let s='';for(let i=0;i<n;i++){const x=i*w/n;
+  let body='';for(let k=0;k<st;k++)body+='<rect x="0" y="'+(k*h/st)+'" width="'+w+'" height="'+(h/st+.5)+'" fill="'+(k%2?'#f6f0e2':'#c8312a')+'"/>';
+  body+='<rect x="0" y="0" width="'+(w*.4)+'" height="'+(h*7/13)+'" fill="#2a3f7a"/>';for(let r=0;r<4;r++)for(let c=0;c<5;c++)body+='<circle cx="'+(w*.4/5*(c+.5))+'" cy="'+(h*7/13/4*(r+.5))+'" r="'+(h/40)+'" fill="#fff"/>';
+  s+='<div class="st" style="left:'+x+'px;width:'+(w/n+1)+'px;animation-delay:-'+(i*.16).toFixed(2)+'s"><svg width="'+w+'" height="'+h+'" style="margin-left:-'+x+'px">'+body+'</svg></div>'}
+ return '<div class="flag" style="left:1120px;top:170px;width:'+w+'px;height:'+h+'px">'+s+'</div><div style="position:absolute;left:1112px;top:150px;width:8px;height:420px;background:#c9c2b2;border-radius:4px"></div><div style="position:absolute;left:1106px;top:140px;width:20px;height:20px;border-radius:50%;background:#f2c464"></div>'};
+const rainUp=(mk,n,cols,x0,x1)=>{let h='';for(let i=0;i<NN(n);i++)h+='<i class="rise" style="left:'+(R(x0,x1)|0)+'px;animation-duration:'+R(16,26).toFixed(1)+'s;animation-delay:-'+R(0,26).toFixed(1)+'s">'+mk(pick(cols))+'</i>';return h};
+const rainDown=(mk,n,cols)=>{let h='';for(let i=0;i<NN(n);i++)h+='<i class="fall" style="left:'+(R(0,1900)|0)+'px;--dx:'+(R(-160,160)|0)+'px;--rot:'+(R(180,720)|0)+'deg;animation-duration:'+R(9,16).toFixed(1)+'s;animation-delay:-'+R(0,16).toFixed(1)+'s">'+mk(pick(cols))+'</i>';return h};
+const skyStars=(cols,n)=>{let h='';for(let i=0;i<NN(n);i++)h+='<i class="tw" style="position:absolute;left:'+(R(1010,1460)|0)+'px;top:'+(R(40,480)|0)+'px;animation-delay:-'+R(0,2.6).toFixed(1)+'s">'+STAR(pick(cols),R(22,46)|0)+'</i>';return h};
+const crossers=(svg,n,y0,y1,dur,rtl)=>{let h='';for(let i=0;i<NN(n);i++)h+='<div class="cross'+(rtl?' rtl':'')+'" style="top:'+(R(y0,y1)|0)+'px;animation-duration:'+R(dur*.8,dur*1.2).toFixed(1)+'s;animation-delay:-'+R(0,dur).toFixed(1)+'s">'+svg+'</div>';return h};
+const HOL={
+ valentine:{back:()=>rainUp(HEART,16,['#e2485c','#f27fa0','#ffb3c6','#c8314a'],620,1880),front:()=>''},
+ mlk:{back:()=>crossers(DOVE,4,40,420,30,false),front:()=>''},
+ presidents:{back:()=>FLAG(300,180)+skyStars(['#f6f0e2','#f2c464'],8),front:()=>''},
+ stpat:{back:()=>svgw(520,280,'<g fill="none" stroke-width="22">'+['#e74c3c','#f39c12','#f1c40f','#2ecc71','#3498db','#8e44ad'].map((c,i)=>'<path d="M'+(20+i*22)+' 270a'+(240-i*22)+' '+(240-i*22)+' 0 0 1 '+(480-i*44)+' 0" stroke="'+c+'"/>').join('')+'</g>').replace('<svg','<svg class="rainbow"'),
+   front:()=>rainDown(SHAM,20,['#2e9e4f','#3fbf62','#1f7a3a'])+'<div style="position:absolute;left:600px;bottom:4px">'+svgw(150,110,'<ellipse cx="75" cy="40" rx="60" ry="16" fill="#f2c464"/><circle cx="50" cy="32" r="10" fill="#ffd966"/><circle cx="80" cy="28" r="10" fill="#ffd966"/><circle cx="100" cy="36" r="9" fill="#ffd966"/><path d="M15 44h120l-12 56q-48 16-96 0z" fill="#1d1d1d"/><path d="M10 44h130" stroke="#333" stroke-width="10" stroke-linecap="round"/>')+'</div>'},
+ easter:{back:()=>{let w='M0 16',b='';const C=['#9ad3f5','#f7c6e0','#fde68a','#c8f0c0','#d9c6f5'];for(let k=0;k<10;k++){const x0=k*192;w+=' Q'+(x0+96)+' 66 '+(x0+192)+' 16'}
+   for(let k=0;k<10;k++)for(let j=1;j<=4;j++){const t=j/5,x=k*192+192*t,y=16+2*(1-t)*t*50;b+='<i class="sway" style="position:absolute;left:'+(x-15|0)+'px;top:'+(y|0)+'px">'+EGG(C[(k*4+j)%5],'#fff').replace('width="46" height="58"','width="30" height="38"')+'</i>'}
+   return '<svg style="position:absolute;left:0;top:0" width="1920" height="100"><path d="'+w+'" fill="none" stroke="#f6f0e2" stroke-width="3"/></svg>'+b},
+  front:()=>{const C=[['#9ad3f5','#fff'],['#f7c6e0','#e2485c'],['#fde68a','#e67e22'],['#c8f0c0','#2e9e4f'],['#d9c6f5','#8e44ad']];let e='';
+   [600,690,800,930,1040,1230,1300,1170].slice(0,LITE?5:8).forEach((x,i)=>{const c=C[i%5];e+='<i class="egg" style="left:'+x+'px;animation-delay:-'+(i*.4)+'s">'+EGG(c[0],c[1])+'</i>'});
+   return e+'<i class="egg" style="left:1130px;bottom:2px">'+BASKET+'</i><div class="walk" style="animation-duration:15s"><div class="hopb">'+BUNNY+'</div></div>'+(LITE?'':'<div class="walk" style="animation-duration:15s;animation-delay:-7.5s"><div class="hopb" style="animation-delay:-.3s;transform-origin:50% 100%">'+BUNNY.replace('width="130" height="120"','width="96" height="88"')+'</div></div>')}},
+ mothers:{back:()=>{let h='';const C=['#f7a8c4','#fde68a','#c7b6f5','#9ad3f5'];for(let i=0;i<NN(5);i++){const c=pick(C);h+='<div class="bfly" style="left:'+(R(1010,1300)|0)+'px;top:'+(R(150,460)|0)+'px;animation-delay:-'+R(0,18).toFixed(1)+'s;animation-duration:'+R(14,22).toFixed(1)+'s"><svg width="44" height="36" viewBox="0 0 44 36"><g class="w"><path d="M22 18C10 0 0 4 2 14s14 6 20 4zM22 18C34 0 44 4 42 14s-14 6-20 4zM22 18c-12 4-16 14-10 16s10-8 10-16zM22 18c12 4 16 14 10 16s-10-8-10-16z" fill="'+c+'"/></g><path d="M22 8v22" stroke="#3a2b1f" stroke-width="3" stroke-linecap="round"/></svg></div>'}return h},
+  front:()=>{let h='';const C=['#f27fa0','#fde68a','#c7b6f5','#f6f0e2','#f7a35c','#e2485c'];for(let i=0;i<(LITE?8:16);i++){const x=560+i*(LITE?150:80)+R(-14,14),hh=R(70,130)|0,c=pick(C);
+   h+='<div class="flw" style="left:'+(x|0)+'px;animation-delay:'+(i*.08).toFixed(2)+'s,'+(2.4+i*.1).toFixed(2)+'s">'+svgw(50,hh,'<path d="M25 '+hh+'V30" stroke="#3f8a3a" stroke-width="4"/><path d="M25 '+(hh-24)+'q-16-4-18-16 14 0 18 16z" fill="#4fa86a"/><g fill="'+c+'"><circle cx="25" cy="12" r="10"/><circle cx="13" cy="24" r="10"/><circle cx="37" cy="24" r="10"/><circle cx="18" cy="38" r="10"/><circle cx="32" cy="38" r="10"/></g><circle cx="25" cy="27" r="7" fill="#f2c464"/>','0 -4 50 '+(hh+4))+'</div>'}return h}},
+ memorial:{back:()=>FLAG(300,180),front:()=>{let h='';for(let i=0;i<(LITE?7:14);i++)h+='<div class="sway" style="position:absolute;bottom:0;left:'+(560+i*(LITE?160:84)+R(-10,10)|0)+'px;animation-delay:-'+R(0,3).toFixed(1)+'s">'+POPPY(R(44,62)|0)+'</div>';return h}},
+ fathers:{back:()=>'',front:()=>'<div style="position:absolute;left:560px;bottom:0">'+svgw(420,60,'<ellipse cx="210" cy="40" rx="200" ry="22" fill="#3f7ea8"/><ellipse cx="210" cy="36" rx="180" ry="14" fill="#5aa0c8"/>')+'</div>'
+   +'<div class="fishj">'+FISH+'</div><i class="ring" style="left:640px"></i><i class="ring" style="left:880px;animation-delay:0s"></i>'
+   +'<div class="fishj" style="left:880px;animation-delay:-2s;animation-direction:reverse"><div style="transform:scaleX(-1)">'+FISH+'</div></div>'},
+ juneteenth:{back:()=>{let h='';for(let i=0;i<NN(8);i++)h+='<i class="tw" style="position:absolute;left:'+(R(1010,1440)|0)+'px;top:'+(R(40,470)|0)+'px;animation-delay:-'+R(0,2.6).toFixed(1)+'s">'+BURST(pick(['#f6f0e2','#d63a2f','#4d79c7']),R(40,80)|0)+'</i>';return h},
+   front:()=>rainDown(c=>svgw(12,18,'<rect width="12" height="18" rx="2" fill="'+c+'"/>'),26,['#d63a2f','#f6f0e2','#2f5fa8'])},
+ labor:{back:()=>'',front:()=>'<div style="position:absolute;left:560px;bottom:0">'+svgw(420,190,'<path d="M30 190V40M390 190V40" stroke="#6b4a2e" stroke-width="14" stroke-linecap="round"/><circle cx="30" cy="38" r="40" fill="#3f8a3a"/><circle cx="390" cy="38" r="40" fill="#3f8a3a"/>')+'</div>'
+   +'<div class="ham" style="position:absolute;left:600px;top:930px;width:340px;height:120px">'+svgw(340,120,'<path d="M0 0q170 150 340 0" stroke="#e8d2a8" stroke-width="6" fill="none"/><path d="M8 6q162 140 324 0l-8 14q-154 122-308 0z" fill="#d63a2f" opacity=".9"/><path d="M40 30q130 100 260 0" stroke="#f6f0e2" stroke-width="5" fill="none"/>'
+    +'<g transform="translate(120 40)"><ellipse cx="50" cy="30" rx="48" ry="20" fill="#8e5a2b"/><circle cx="104" cy="16" r="20" fill="#8e5a2b"/><circle cx="96" cy="0" r="7" fill="#8e5a2b"/><circle cx="114" cy="0" r="7" fill="#8e5a2b"/><path d="M98 16h14" stroke="#222" stroke-width="3" stroke-linecap="round"/><rect x="94" y="10" width="22" height="8" rx="4" fill="#222"/></g>')+'</div>'
+   +'<i class="zz" style="left:860px;top:900px">z</i><i class="zz" style="left:880px;top:890px;animation-delay:1.3s">z</i><i class="zz" style="left:900px;top:880px;animation-delay:2.6s">Z</i>'},
+ fallday:{back:()=>'',front:()=>rainDown(LEAF,24,['#d9653f','#f2c464','#b5482c','#e8a33d','#8a9a3c'])},
+ halloween:{back:()=>crossers(BAT,6,40,460,14,false)+crossers(BAT,3,60,380,18,true)+'<div class="bob" style="position:absolute;left:1190px;top:250px">'+GHOST+'</div>',
+   front:()=>[600,700,820].map((x,i)=>'<div class="glowp" style="position:absolute;left:'+x+'px;bottom:2px">'+PUMPKIN([90,70,100][i])+'</div>').join('')},
+ veterans:{back:()=>FLAG(300,180)+skyStars(['#f6f0e2','#f2c464','#c8312a'],8),front:()=>''},
+ thanks:{back:()=>'',front:()=>rainDown(LEAF,LITE?14:22,['#d9653f','#f2c464','#b5482c','#e8a33d'])+'<div class="walk" style="animation-duration:26s"><div class="wad">'+TURKEY+'</div></div>'},
+ xmas:{back:()=>'',front:()=>''},
+};
+/* Santa's sleigh crosses the sky at Christmas, behind the panels */
+/* anything that falls (shamrocks, leaves, confetti) goes behind the panels so it never crosses a QR code */
+const FALLS=/<i class="fall"[\s\S]*?<\/svg><\/i>/g;
+window.holBack=o=>{if(o==='xmas')return '<div class="cross sleigh" style="animation-duration:28s">'+SLEIGH+'</div>';const h=HOL[o];return h?h.back()+(h.front().match(FALLS)||[]).join(''):''};
+window.holFront=o=>{const el=document.getElementById('holf');const h=HOL[o];el.innerHTML=h?h.front().replace(FALLS,''):''};
+/* which holiday is it? (live TVs): the holiday's own day plus the days that lead into it */
+window.holidayFor=d=>{const y=d.getFullYear(),m=d.getMonth(),day=d.getDate(),dow=d.getDay();
+ const nth=(mo,wd,n)=>{const f=new Date(y,mo,1).getDay();return 1+((wd-f+7)%7)+7*(n-1)},last=(mo,wd)=>{const l=new Date(y,mo+1,0);return l.getDate()-((l.getDay()-wd+7)%7)};
+ const easter=(()=>{const a=y%19,b=Math.floor(y/100),c=y%100,dd=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-dd-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,mm=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*mm+114)/31),da=((h+l-7*mm+114)%31)+1;return new Date(y,mo-1,da)})();
+ const inR=(mo,d1,d2)=>m===mo&&day>=d1&&day<=d2;const t=new Date(y,m,day);
+ if((m===11&&day>=30)||(m===0&&day===1))return 'ny';
+ if(inR(0,nth(0,1,3)-2,nth(0,1,3)))return 'mlk';
+ if(inR(1,12,14))return 'valentine';
+ if(inR(1,nth(1,1,3)-2,nth(1,1,3)))return 'presidents';
+ if(inR(2,15,17))return 'stpat';
+ const ed=(t-easter)/864e5;if(ed>=-2&&ed<=0)return 'easter';
+ if(inR(4,nth(4,0,2)-1,nth(4,0,2)))return 'mothers';
+ if(inR(4,last(4,1)-2,last(4,1)))return 'memorial';
+ if(inR(5,nth(5,0,3)-1,nth(5,0,3)))return 'fathers';
+ if(inR(5,17,19))return 'juneteenth';
+ if(inR(6,2,5))return 'july4';
+ if(inR(8,nth(8,1,1)-2,nth(8,1,1)))return 'labor';
+ if(inR(9,nth(9,1,2)-2,nth(9,1,2)))return 'fallday';
+ if(inR(9,25,31))return 'halloween';
+ if(inR(10,9,11))return 'veterans';
+ if(inR(10,nth(10,4,4)-1,nth(10,4,4)+3))return 'thanks';
+ if(inR(11,18,26))return 'xmas';
+ return null};
+}
+document.getElementById('occsel').onchange=e=>{const o=e.target.value;setOcc(o);if(o==='ny'||o==='july4'||o==='halloween'){night=true;setWx()}};
 /* Early check-in / late checkout only shows when the cabin is free that day.
    On the TVs these come from guests.json: does anyone check out on this guest's arrival day,
    or check in on their departure day? Demo sample: nobody leaves Dec 12, someone arrives Dec 15. */

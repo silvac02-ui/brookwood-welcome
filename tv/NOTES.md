@@ -63,6 +63,24 @@ Rule: every TV (Pi 5 and Zero) and both e-paper signs show today's weather PLUS 
 Windy 34.9125,-84.3388 / Brookwood 34.864,-84.324. E-paper already did this (#wx rows); TVs got #wx3 under today (build_week.py).
 Keep this when changing any design.
 
+## Holidays on every TV (Dec 20, 2026), build_holidays.py (runs last, on both designs)
+Greeting + animated character/scene for: New Year's, MLK Day (doves, respectful), Valentine's (rising hearts),
+Presidents' Day (waving flag + stars), St. Patrick's (rainbow, shamrocks, pot of gold), Easter (hopping bunnies,
+egg garland, eggs + basket), Mother's Day (flowers growing + butterflies), Memorial Day (flag + poppies, respectful),
+Father's Day (fish jumping from a pond), Juneteenth (star bursts + confetti), 4th of July (fireworks + bunting),
+Labor Day (bear napping in a swinging hammock), Columbus / Indigenous Peoples' Day (neutral "long weekend" + falling
+leaves), Halloween (bats, friendly ghost, glowing jack-o'-lanterns), Veterans Day (flag + stars, respectful),
+Thanksgiving (waddling turkey + leaves), Christmas (lights + Santa's sleigh crossing the sky).
+When: holidayFor(date) — the holiday plus the days leading in (long weekends Sat-Mon, Easter Fri-Sun,
+Thanksgiving Wed-Sun, Halloween Oct 25-31, Christmas Dec 18-26, New Year Dec 30-Jan 1, July 4 Jul 2-5).
+A guest's own occasion (birthday/anniversary) wins over a holiday. Falling things stay behind the panels
+so they never cross a QR code. Zero gets the same with fewer pieces (LITE).
+
+## "Need anything? Scan to text us" QR (Dec 20, 2026)
+On the Wi-Fi & check-out page of every TV. The QR opens a text to Christian's phone with a starter message;
+the number itself is never shown on the TV. Note: the number is inside the QR, so anyone who scans it
+(and the public GitHub page source) can see it. Swap for a Google Voice number later if wanted.
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.

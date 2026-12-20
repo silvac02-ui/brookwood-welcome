@@ -99,5 +99,19 @@ fetch(WX_URL).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j.daily;if(!d||!d.
 """
 s = s.replace("/* Early check-in / late checkout only shows", WXJS + "/* Early check-in / late checkout only shows", 1)
 
+# ---------- "Text us" QR on the Wi-Fi page: opens a text to the host, the number is never shown on the TV ----------
+TXT = "SMSTO:+14077024088:Hi! We're staying at the cabin and could use a hand with: "
+old = '<div class="it">10:00 AM<span>Check-out · cleaners arrive right at 10</span></div></div></div>'
+assert old in s
+s = s.replace(old, old[:-len('</div>')] + '<div class="txq">' + qrsvg(TXT) + '<b>Need anything?</b><span>Scan to text us</span></div></div>', 1)
+s = s.replace('</main>', """<style>
+.txq{margin-left:auto;width:190px;text-align:center;align-self:center}
+.txq svg{width:190px;height:190px;background:#f6f0e2;border-radius:18px;padding:12px;box-sizing:border-box;display:block;margin-bottom:10px}
+.txq b{display:block;font:800 26px Bitter,serif;color:var(--gold)}
+.txq span{display:block;font:500 19px Inter,sans-serif;opacity:.85}
+.wifi{width:100%}
+</style>
+</main>""", 1)
+
 open("/home/claude/tvdemo/zero-max.html", "w").write(s)
 print("ok")
