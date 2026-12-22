@@ -31,6 +31,9 @@ with sync_playwright() as p:
             print(out.relative_to(root), 'weather did not load in 30s; using page without it')
         pg.wait_for_timeout(2000)
         pg.screenshot(path=str(out))
+        # when this picture was made, so the Pi can tell a picture made before the 10:00 guest switch
+        import json, datetime, zoneinfo
+        (out.parent / 'sign-info.json').write_text(json.dumps({'made': datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York')).isoformat(timespec='seconds')}))
         ok = ok and out.stat().st_size > 50000
         ctx.close()
     b.close()

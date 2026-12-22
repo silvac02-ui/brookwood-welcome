@@ -21,7 +21,17 @@ else
   # Normal runs: download the picture GitHub already made (sign.png next to the page).
   # The Pi Zero 2 W (512 MB) can hang running a browser, so it only renders itself for test names or as a backup.
   if [ -z "$TEST_GUEST" ]; then
-    log "downloading the picture from GitHub"
+    # The guest switches at 10:00 AM. Only use a picture GitHub made after the most recent 10:00 AM;
+    # if it's older (GitHub runs late sometimes), wait 10 minutes and check again, for up to 2 hours.
+    if [ "$(date +%H%M)" -ge 1000 ]; then NEED=$(date -d 'today 10:00' +%s); else NEED=$(date -d 'yesterday 10:00' +%s); fi
+    for try in $(seq 1 13); do
+      MADE=$(curl -fsSL --max-time 30 "${PAGE_URL%/}/sign-info.json?t=$(date +%s)" | sed -n 's/.*"made": *"\([^"]*\)".*/\1/p')
+      MADE_S=$(date -d "$MADE" +%s 2>/dev/null || echo 0)
+      [ "$MADE_S" -ge "$NEED" ] && break
+      log "GitHub's picture is from ${MADE:-unknown}, before the 10:00 guest switch; checking again in 10 minutes"
+      sleep 600
+    done
+    log "downloading the picture from GitHub (made ${MADE:-unknown})"
     curl -fsSL --max-time 60 -o "$SHOT" "${PAGE_URL%/}/sign.png?t=$(date +%s)" || : > "$SHOT"
     if [ "$(head -c 4 "$SHOT" | od -An -c | tr -d ' ')" = "211PNG" ] && [ "$(stat -c %s "$SHOT")" -gt 50000 ]; then
       log "picture downloaded"

@@ -9,6 +9,8 @@ on:
     - cron: "17 */6 * * *"
     # fresh e-paper pictures about 40 min before each Pi push (5:00, 10:05, 16:00 Eastern)
     - cron: "20 9,14,20 * * *"
+    # right after the 10:00 AM guest switch (15:02 UTC = 10:02 EST, 14:02 UTC = 10:02 EDT)
+    - cron: "2 14,15 * * *"
   workflow_dispatch:
   push:
     branches: [main]
