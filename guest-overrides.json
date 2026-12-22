@@ -1,0 +1,16 @@
+[
+  {
+    "site": "windy-welcome/guests.json",
+    "name": "Amber",
+    "arrive_was": "2026-12-17",
+    "depart": "2026-12-22",
+    "why": "left early (Christian, Dec 22)"
+  },
+  {
+    "site": "windy-welcome/guests.json",
+    "name": "Dan",
+    "arrive_was": "2026-12-23",
+    "arrive": "2026-12-22",
+    "why": "show the next guest early (Christian, Dec 22)"
+  }
+]

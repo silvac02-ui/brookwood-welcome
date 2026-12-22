@@ -172,6 +172,21 @@ def main():
             if page >= (data.get("meta") or {}).get("last_page", 1):
                 break
             page += 1
+        # Host changes the booking system doesn't know about (a guest left early, the next guest can show early):
+        # guest-overrides.json -> [{"site": "windy-welcome/guests.json", "name": "Amber", "arrive_was": "2026-12-17",
+        #                           "depart": "2026-12-22"}, ...]  (set "arrive" and/or "depart" for that stay)
+        try:
+            for o in json.load(open("guest-overrides.json")):
+                if o.get("site") != out:
+                    continue
+                for g in guests:
+                    if g["name"] == o.get("name") and g["arrive"] == o.get("arrive_was", g["arrive"]):
+                        for k in ("arrive", "depart"):
+                            if o.get(k):
+                                g[k] = o[k]
+                        print(f"  override: {g['name']} now {g['arrive']} to {g['depart']}")
+        except FileNotFoundError:
+            pass
         guests = sorted([g for g in guests if g["depart"] >= today.isoformat()], key=lambda g: g["arrive"])
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
         with open(out, "w") as f:
