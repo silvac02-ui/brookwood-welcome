@@ -102,6 +102,18 @@ Live pages: use the current guest's depart date at 10:00 AM instead of the demo'
   holidays from holidayFor(), events from tv/events.json, 3-day weather from Open-Meteo per cabin, night from real sunset,
   painted cabin on snow days (Pi 5), Zero light versions in bedrooms.
 
+## The 6 TV Pi cards (flashed Dec 23, 2026; username `windy` on all, Wi-Fi BlueRidgeGuest, SSH + Pi Connect on)
+| Hostname | Board | Cabin | Room | Design |
+|---|---|---|---|---|
+| windy-tv-Livingroom | Pi 5 | Windy Valley | Living room | pi5-living-room-max (full) |
+| windy-tv-whitebedroom | Pi Zero 2 W | Windy Valley | White bedroom | FINAL-tv-design (light) |
+| windy-tv-master | Pi Zero 2 W | Windy Valley | Master bedroom | FINAL-tv-design (light) |
+| Brookwood-tv-Livingroom | Pi 5 | Brookwood | Living room | pi5-living-room-max (full) |
+| Brookwood-tv-master | Pi Zero 2 W | Brookwood | Master bedroom | FINAL-tv-design (light) |
+| Brookwood-tv-2ndbed | Pi Zero 2 W | Brookwood | 2nd bedroom | FINAL-tv-design (light) |
+Installer rule: cabin = hostname starts with windy/brookwood (ignore case); full design if "living" in the name (ignore case).
+Pi 5 cards: Raspberry Pi OS (64-bit) with desktop. Zero cards: Raspberry Pi OS Lite (64-bit).
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
