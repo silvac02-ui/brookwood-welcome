@@ -119,6 +119,8 @@ Pi 5 cards: Raspberry Pi OS (64-bit) with desktop. Zero cards: Raspberry Pi OS L
 `design/pi5-3d-test.html` (artifact "Living-room TV 3D test (Raspberry Pi 5)"): real 3D with three.js (WebGL) —
 mountains gliding past in fog, 7,000-flake 3D snow, 3D fireworks bursting toward the screen — each switchable,
 with a live fps / memory / triangle readout and a frosted-glass panel on top. Decision (Christian, Dec 23): NO 3D mountains (didn't look good) — keep the drawn ridges; keep 3D snow + 3D fireworks.
+MUST KEEP when merging 3D: all the bottom characters (Easter bunnies + eggs, snowman throwing snowballs, puddle-jumping kid,
+turkey, hammock bear, fish, pumpkins, poppies/flowers, etc.). 3D snow/fireworks go BEHIND the characters and panels.
 Plan: run it full screen on the first
 Pi 5 at 1080p. Keep what holds 50-60 fps and merge it into pi5-living-room-max.html; if a combo drops under 40 fps,
 lower snow count / terrain detail first, then frosted glass. (Uses three.js from cdnjs; live TVs should load a local copy.)
