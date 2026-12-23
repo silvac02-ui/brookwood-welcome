@@ -109,6 +109,7 @@ Live pages: use the current guest's depart date at 10:00 AM instead of the demo'
 | windy-tv-whitebedroom | Pi Zero 2 W | Windy Valley | White bedroom | FINAL-tv-design (light) |
 | windy-tv-master | Pi Zero 2 W | Windy Valley | Master bedroom | FINAL-tv-design (light) |
 | Brookwood-tv-Livingroom | Pi 5 | Brookwood | Living room | pi5-living-room-max (full) |
+| Brookwood-tv-basementliving (card not made yet) | Pi 5 (bought Dec 23, PiShop) | Brookwood | Basement living room | pi5-living-room-max (full) |
 | Brookwood-tv-master | Pi Zero 2 W | Brookwood | Master bedroom | FINAL-tv-design (light) |
 | Brookwood-tv-2ndbed | Pi Zero 2 W | Brookwood | 2nd bedroom | FINAL-tv-design (light) |
 Installer rule: cabin = hostname starts with windy/brookwood (ignore case); full design if "living" in the name (ignore case).
