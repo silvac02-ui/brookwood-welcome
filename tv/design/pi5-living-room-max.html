@@ -604,6 +604,9 @@ const coTick=()=>{if(!CO_ACTIVE)return;tv.classList.add('co-mode');const nm=(doc
  const today=now.toDateString()===coDepart.toDateString();document.getElementById('coday').innerHTML='Check-out '+(today?'today':'tomorrow')+' by <b>10:00 AM</b>'};
 setInterval(coTick,1000);setTimeout(coTick,50);
 if(CO_ACTIVE)setTimeout(()=>{if(typeof pick==='function')pick(0)},0);
+/* in check-out mode, go back to "Before you go" after 2 minutes without a remote button */
+let coLastKey=Date.now();['keydown','click'].forEach(ev=>document.addEventListener(ev,()=>{coLastKey=Date.now()},true));
+setInterval(()=>{if(CO_ACTIVE&&Date.now()-coLastKey>120000&&typeof pick==='function'&&typeof cur!=='undefined'&&cur!==0)pick(0)},5000);
 document.querySelectorAll('.picker [data-co]').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.co==='1')===CO_DEMO);
  b.onclick=()=>{const u=new URL(location.href);if(b.dataset.co==='1')u.searchParams.set('checkout','1');else u.searchParams.delete('checkout');location.href=u.toString()}});
 

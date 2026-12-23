@@ -90,8 +90,17 @@ From 10:00 AM the day before check-out until check-out (10:00 AM), every TV swit
   3 Windy: Load and run the dishwasher / Brookwood: Load the dishwasher 4 Turn off the fireplaces, leave the pilot light on
   5 Lock the door. Same steps as the Hospitable check-out messages ("Brookwood check-out", "Windy Check-out instructions").
 - "Come back soon! Text us to book again" QR (text to Christian with a starter message).
-- All other menu pages stay reachable. Demo: ?checkout=1 (picker "Check-out view: Night before").
+- Comes up by itself (guests don't pick it). If a guest browses the menu, it returns to "Before you go" after
+  2 minutes without a remote button. All other menu pages stay reachable. Demo: ?checkout=1 (picker "Check-out view: Night before").
 Live pages: use the current guest's depart date at 10:00 AM instead of the demo's "next 10:00 AM".
+
+## Setup plan (Christian, Dec 23, 2026)
+- The Raspberry Pis (2 x Pi 5 for the living rooms + the Pi Zero 2 Ws for the bedrooms) arrive in Orlando by ~Dec 25.
+- Program ALL of them in Orlando first (OS, Wi-Fi BlueRidgeGuest, hostnames, live TV pages, kiosk start on boot,
+  HDMI-CEC remote), using these saved designs and settings. Then install at the cabins from Jan 2 (plug into HDMI 1).
+- Live pages to build from the designs: guest name/occasion/dates + check-out mode from guests.json (+ guest-overrides.json),
+  holidays from holidayFor(), events from tv/events.json, 3-day weather from Open-Meteo per cabin, night from real sunset,
+  painted cabin on snow days (Pi 5), Zero light versions in bedrooms.
 
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
