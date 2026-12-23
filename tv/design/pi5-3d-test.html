@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Living-room TV 3D test (Raspberry Pi 5)</title>
-<meta name="claude:search" content="A test page for the cabin living-room TVs on a Raspberry Pi 5: real 3D mountains gliding past in fog, 3D falling snow and 3D fireworks bursting toward the screen, each with an on/off switch and a live frames-per-second and memory readout, to see what runs smoothly before adding it to the welcome screen.">
+<meta name="claude:search" content="A test page for the cabin living-room TVs on a Raspberry Pi 5: 3D falling snow and 3D fireworks bursting toward the screen, each with an on/off switch and a live frames-per-second and memory readout, to see what runs smoothly before adding it to the welcome screen.">
 <style>
 :root{--g:#f2c464;--cr:#f6f0e2}
 *{box-sizing:border-box}
@@ -27,21 +27,20 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="c"></canvas>
+<div id="stage"><svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M0 760 160 660 330 720 520 600 700 690 880 610 1080 700 1260 590 1460 680 1640 620 1920 700V1080H0z" fill="#6f8f86" opacity=".85"/><path d="M0 840 220 740 420 810 640 720 860 800 1080 730 1300 820 1520 740 1720 800 1920 760V1080H0z" fill="#3f6b52"/><path d="M0 930 120 880 260 920 400 860 560 930 720 870 880 940 1040 880 1200 950 1360 890 1520 950 1680 890 1920 940V1080H0z" fill="#1f3d2b"/></svg><canvas id="c"></canvas>
  <div class="hero"><small>Windy Valley · Blue Ridge</small><h1>Welcome,</h1><h2>Michael!</h2><p>Dec 12 – 15, 2026 · make yourselves at home</p></div>
 </div>
 <div class="panel" role="group" aria-label="3D test controls">
  <div id="stats">-- fps</div>
- <button data-k="mtn" aria-pressed="true">3D mountains gliding past</button>
  <button data-k="snow" aria-pressed="true">3D snow</button>
- <button data-k="fw" aria-pressed="false">3D fireworks</button>
+ <button data-k="fw" aria-pressed="true">3D fireworks</button>
  <button data-k="glass" aria-pressed="true">Frosted glass panel</button>
  <button data-k="night" aria-pressed="false">Night</button>
 </div>
-<p class="note">Test for the Raspberry Pi 5 living-room TVs. Open full screen on the Pi and watch the frames per second: 50–60 is smooth, under 40 means that effect is too heavy. Turn effects on and off to see what each one costs.</p>
+<p class="note">Test for the Raspberry Pi 5 living-room TVs. Open full screen on the Pi and watch the frames per second: 50–60 is smooth, under 40 means that effect is too heavy. Turn effects on and off to see what each one costs. (The 3D mountains were dropped; the drawn ridges stay.)</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const on={mtn:true,snow:true,fw:false,glass:true,night:false};
+const on={mtn:false,snow:true,fw:true,glass:true,night:false};  // no 3D mountains: Christian didn't like them (Dec 23); the drawn ridges stay
 const cv=document.getElementById('c'),stage=document.getElementById('stage'),hero=document.querySelector('.hero');
 const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false,powerPreference:'high-performance'});
 R.setPixelRatio(1);
