@@ -113,5 +113,87 @@ s = s.replace('</main>', """<style>
 </style>
 </main>""", 1)
 
+# ---------- Check-out mode: from 10:00 AM the day before check-out until check-out ----------
+# The welcome panel says thank you with a live countdown, and "Before you go" (the cabin's check-out list) opens first.
+DOOR = '<path d="M14 3h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-5"/><path d="M4 21V4a1 1 0 0 1 1.3-1l8 2.4a1 1 0 0 1 .7 1V21"/><path d="M10.5 12.5v.01"/>'
+s = s.replace('<nav class="menu glass" id="menu" aria-label="Guest menu">\n    <button class="sel" data-p="0">',
+              '<nav class="menu glass" id="menu" aria-label="Guest menu">\n    <button class="cobtn" data-p="co">'
+              '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+              + DOOR + '</svg>Check-out</button>\n    <button class="sel" data-p="0">', 1)
+assert 'class="cobtn"' in s
+ico = lambda d: ('<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f2c464" stroke-width="2" stroke-linecap="round" '
+                 'stroke-linejoin="round" aria-hidden="true">' + d + '</svg>')
+STEPS = [
+ (ico('<path d="M6 7h12l-1 13H7z"/><path d="M9 7V5h6v2M4 7h16"/>'), 'Bag all the trash', 'Bags are provided · no loose trash, not even cans', None),
+ (ico('<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 9h12M9 5v2M9 12v3"/>'), 'Empty the refrigerator', 'Please take or toss all food and drinks', None),
+ (ico('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="12" cy="14" r="4"/>'), 'Load and run the dishwasher', 'Just press start on your way out', 'windy'),
+ (ico('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="12" cy="14" r="4"/>'), 'Load the dishwasher', 'With all the used dishes', 'brook'),
+ (ico('<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/>'), 'Turn off the fireplaces', 'Leave the pilot light on', None),
+ (ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'), 'Lock the door', 'Then you\u2019re all set. Safe travels!', None),
+]
+lis = ''
+n = 0
+for icon, b, t, cab in STEPS:
+    if cab != 'brook':
+        n += 1
+    lis += (f'<li{" data-cabin=" + chr(34) + cab + chr(34) if cab else ""}><i class="n">{n}</i>{icon}<div><b>{b}</b><span>{t}</span></div></li>')
+BACK = "SMSTO:+14077024088:Hi! We loved our stay and would like to come back. What dates are open?"
+co_pane = ('<div class="pane cop"><h2>Before you go</h2><div class="cok"><ol class="col">' + lis + '</ol>'
+           '<div class="txq">' + qrsvg(BACK) + '<b>Come back soon!</b><span>Text us to book again</span></div></div></div>\n    ')
+s = s.replace('<div class="pane on">\n      <h2>Wi-Fi &amp; check-out</h2>', co_pane + '<div class="pane on">\n      <h2>Wi-Fi &amp; check-out</h2>', 1)
+assert 'class="pane cop"' in s
+s = s.replace('<div class="dates">Dec 12 – 15, 2026 · make yourselves at home</div>',
+              '<div class="dates">Dec 12 – 15, 2026 · make yourselves at home</div>'
+              '<div class="cohero"><div class="coh1">Thank you for staying, <em id="coname">Michael</em>!</div>'
+              '<div class="coh2" id="coday">Check-out tomorrow by <b>10:00 AM</b></div>'
+              '<div class="coh3">Check-out in <b id="cocount">--:--:--</b> · cleaners arrive right at 10</div></div>', 1)
+assert 'class="cohero"' in s
+s = s.replace('<button data-t="night">Night</button></div>',
+              '<button data-t="night">Night</button><span>Check-out view:</span><button data-co="0">Off</button><button data-co="1">Night before</button></div>', 1)
+s = s.replace('</main>', """<style>
+/* ===== check-out mode ===== */
+.cobtn,.cop,.cohero{display:none}
+.co-mode .cobtn{display:flex}.co-mode .cohero{display:block}
+.co-mode .hello,.co-mode .name,.co-mode .dates{display:none}
+.pane.cop.on{display:block}
+.tv:not(.c-brook) [data-cabin=brook]{display:none!important}
+.cohero{margin-top:18px;opacity:0;animation:rise 1.1s ease-out .3s forwards}
+.coh1{font:600 54px/1.1 Bitter,serif;color:var(--cr)}
+.coh1 em{font-style:normal;color:var(--gold)}
+.coh2{font:800 54px/1.15 Bitter,serif;white-space:nowrap;margin-top:16px;color:var(--cr)}
+.coh2 b{color:var(--gold)}
+.coh3{font:600 30px Inter,sans-serif;margin-top:14px;opacity:.9}
+.coh3 b{font:800 40px Inter,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cok{display:flex;gap:40px;align-items:flex-start}
+.col{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 34px}
+.co-mode .menu button{padding:2px 22px;font-size:25px}
+.co-mode .menu{gap:1px}
+.col li{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid rgba(246,240,226,.16)}
+.col .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1f3d2b;font:800 22px/40px Inter,sans-serif;text-align:center;font-style:normal}
+.col svg{flex:none}
+.col b{display:block;font:700 25px/1.2 Inter,sans-serif;color:var(--cr)}
+.col span{display:block;font:500 18px/1.3 Inter,sans-serif;opacity:.8;margin-top:2px}
+</style>
+</main>""", 1)
+COJS = r"""
+/* ===== check-out mode (from 10:00 AM the day before check-out). Live TVs use the current guest's depart date;
+   the demo pretends check-out is the next 10:00 AM. ===== */
+const CO_DEMO=/[?&]checkout=1/.test(location.search);
+const coDepart=(()=>{const d=new Date();if(d.getHours()>=10)d.setDate(d.getDate()+1);d.setHours(10,0,0,0);return d})();  // the next 10:00 AM
+const coOn=()=>{const now=new Date(),start=new Date(coDepart);start.setDate(start.getDate()-1);return CO_DEMO&&now>=start&&now<coDepart};
+const CO_ACTIVE=coOn();
+if(CO_ACTIVE){tv.classList.add('co-mode')}else{document.querySelector('.cobtn').remove();document.querySelector('.pane.cop').remove()}
+const coTick=()=>{if(!CO_ACTIVE)return;tv.classList.add('co-mode');const nm=(document.querySelector('.name')||{}).textContent||'';
+ document.getElementById('coname').textContent=nm.replace(/!$/,'');
+ const now=new Date(),ms=Math.max(0,coDepart-now),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),sec=Math.floor(ms%6e4/1e3),p=x=>String(x).padStart(2,'0');
+ document.getElementById('cocount').textContent=h+':'+p(m)+':'+p(sec);
+ const today=now.toDateString()===coDepart.toDateString();document.getElementById('coday').innerHTML='Check-out '+(today?'today':'tomorrow')+' by <b>10:00 AM</b>'};
+setInterval(coTick,1000);setTimeout(coTick,50);
+if(CO_ACTIVE)setTimeout(()=>{if(typeof pick==='function')pick(0)},0);
+document.querySelectorAll('.picker [data-co]').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.co==='1')===CO_DEMO);
+ b.onclick=()=>{const u=new URL(location.href);if(b.dataset.co==='1')u.searchParams.set('checkout','1');else u.searchParams.delete('checkout');location.href=u.toString()}});
+"""
+s = s.replace("/* Early check-in / late checkout only shows", COJS + "/* Early check-in / late checkout only shows", 1)
+
 open("/home/claude/tvdemo/zero-max.html", "w").write(s)
 print("ok")

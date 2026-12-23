@@ -81,6 +81,18 @@ On the Wi-Fi & check-out page of every TV. The QR opens a text to Christian's ph
 the number itself is never shown on the TV. Note: the number is inside the QR, so anyone who scans it
 (and the public GitHub page source) can see it. Swap for a Google Voice number later if wanted.
 
+## Check-out screen (Christian, Dec 23, 2026)
+From 10:00 AM the day before check-out until check-out (10:00 AM), every TV switches to check-out mode:
+- Welcome panel: "Thank you for staying, [name]!", "Check-out tomorrow/today by 10:00 AM" and a live countdown
+  ("Check-out in 23:41:10 · cleaners arrive right at 10"). Occasion effects keep running.
+- A "Check-out" item appears at the top of the menu and its page "Before you go" opens first:
+  1 Bag all the trash (bags provided, no loose trash, not even cans) 2 Empty the refrigerator
+  3 Windy: Load and run the dishwasher / Brookwood: Load the dishwasher 4 Turn off the fireplaces, leave the pilot light on
+  5 Lock the door. Same steps as the Hospitable check-out messages ("Brookwood check-out", "Windy Check-out instructions").
+- "Come back soon! Text us to book again" QR (text to Christian with a starter message).
+- All other menu pages stay reachable. Demo: ?checkout=1 (picker "Check-out view: Night before").
+Live pages: use the current guest's depart date at 10:00 AM instead of the demo's "next 10:00 AM".
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
