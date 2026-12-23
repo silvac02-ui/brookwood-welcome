@@ -115,6 +115,13 @@ Live pages: use the current guest's depart date at 10:00 AM instead of the demo'
 Installer rule: cabin = hostname starts with windy/brookwood (ignore case); full design if "living" in the name (ignore case).
 Pi 5 cards: Raspberry Pi OS (64-bit) with desktop. Zero cards: Raspberry Pi OS Lite (64-bit).
 
+## 3D test for the Pi 5 living rooms (Dec 23, 2026)
+`design/pi5-3d-test.html` (artifact "Living-room TV 3D test (Raspberry Pi 5)"): real 3D with three.js (WebGL) —
+mountains gliding past in fog, 7,000-flake 3D snow, 3D fireworks bursting toward the screen — each switchable,
+with a live fps / memory / triangle readout and a frosted-glass panel on top. Plan: run it full screen on the first
+Pi 5 at 1080p. Keep what holds 50-60 fps and merge it into pi5-living-room-max.html; if a combo drops under 40 fps,
+lower snow count / terrain detail first, then frosted glass. (Uses three.js from cdnjs; live TVs should load a local copy.)
+
 ## Hardware (ordered)
 - 6 x Raspberry Pi Zero 2 WH kits (Lucairrye / Seeed, order #1019): board with header, heatsink,
   mini-HDMI to HDMI adapter, OTG cable. No power supply in the kit.
