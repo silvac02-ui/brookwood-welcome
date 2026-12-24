@@ -1,5 +1,5 @@
-"""Lighter graphics for the Pi 5 (1 GB) living-room page, after Chromium ran out of memory (Dec 24, 2026).
-Runs LAST. build_live.py calls lighter() for full.html; or run this file to update tv/live/full.html in place.
+"""Lighter graphics for the TV pages: Pi 5 (1 GB) living rooms and Pi Zero 2 W (512 MB) bedrooms, after Chromium ran out of memory (Dec 24, 2026).
+Runs LAST. build_live.py calls these; or run this file to update tv/live/full.html and light.html in place.
 Safe to run twice."""
 import os, re
 
@@ -64,8 +64,52 @@ def lighter(s):
     assert s.count('</main>') == 1
     return s.replace('</main>', CSS + '</main>')
 
+# ===== bedrooms: Pi Zero 2 W (512 MB) =====
+MARK_Z = 'lighter graphics (Pi Zero 2 W, 512 MB)'
+CSS_Z = '''<style>
+/* ===== lighter graphics (Pi Zero 2 W, 512 MB). Must stay the last style block ===== */
+.glass{background:rgba(24,48,35,.86)}
+/* the sky holds still: day or night comes from the real sunset */
+.dusk,.night,.stars,.moon{animation:none;opacity:0}
+.dusk{display:none}
+.sun,.stars i,.layer,.clouds,.cloudi,.sh-arrow{animation:none;will-change:auto}
+.fly{display:none}
+.hello,.name,.dates{animation:none;opacity:1}
+.pane{visibility:hidden;transition:none}.pane.on{visibility:visible}
+.menu button{transition:none}
+.bulb{animation:none}
+.bulb:nth-of-type(12n){animation:twk 6s ease-in-out infinite}
+.rain i:nth-child(n+19),.snow i:nth-child(n+17){display:none}
+.bal:nth-of-type(n+5),#confetti i:nth-child(n+11),.fb:nth-child(n+3),.rise:nth-child(n+7),.fall:nth-child(n+7){display:none}
+.bunch .tb,.egg,.flag .st{animation:none}
+.flw{animation:grow 2.4s ease-out both}
+.glowp{filter:none}
+/* Brookwood hides the Windy-only lines; the check-out line stays inside its panel */
+.c-brook [data-cabin=windy]{display:none!important}
+.coh2{font-size:46px}
+</style>
+'''
+
+def lighter_bedroom(s):
+    if MARK_Z in s:
+        return s
+    def once(a, b):
+        nonlocal s
+        assert s.count(a) == 1, (s.count(a), a)
+        s = s.replace(a, b)
+    # liveOcc lives inside the page's own block; the guest script after it needs it (without this: no holiday, sample dates)
+    once("getMonth()===11?'xmas':'none')};\n", "getMonth()===11?'xmas':'none')};\nwindow.liveOcc=liveOcc;\n")
+    # New Year's / July 4 / Halloween force night only in the demo; the real TV follows the real sunset
+    once("if(o==='ny'||o==='july4'||o==='halloween'){night=true;setWx()}", "if(!window.LIVE&&(o==='ny'||o==='july4'||o==='halloween')){night=true;setWx()}")
+    once("let o=liveOcc();if(o==='anniversary')o='valentine';", "let o=window.liveOcc();const anniv=o==='anniversary';if(anniv)o='valentine';")
+    once(" const d=q('#gdates');if(d&&L.dates)", " if(anniv){q('#hello').textContent='Happy Anniversary,';q('#gdates').textContent='x \\u00b7 here\\u2019s to many more'}\n const d=q('#gdates');if(d&&L.dates)")
+    assert s.count('</main>') == 1
+    return s.replace('</main>', CSS_Z + '</main>')
+
 if __name__ == '__main__':
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'live', 'full.html')
-    s = open(p, encoding='utf-8', newline='').read()
-    open(p, 'w', encoding='utf-8', newline='').write(lighter(s))
+    live = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'live')
+    for name, fn in (('full.html', lighter), ('light.html', lighter_bedroom)):
+        p = os.path.join(live, name)
+        s = open(p, encoding='utf-8', newline='').read()
+        open(p, 'w', encoding='utf-8', newline='').write(fn(s))
     print('ok')

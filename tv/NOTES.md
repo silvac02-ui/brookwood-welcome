@@ -230,3 +230,7 @@ confirmed in its log). `design/build_lighter.py` now runs last on tv/live/full.h
 frosted glass, still sky / clouds / mountains / water, steady string lights with every 8th bulb fading, solid guest name,
 half-size snow and fireworks canvases, fewer moving pieces. All holiday characters stay. Applies to BOTH cabins' living rooms.
 tv-install.sh also asks for 1080p output at login (wlr-randr); not yet tested on a Pi.
+Bedrooms (Zero 2 W, 512 MB): `lighter_bedroom()` in the same file does the same for tv/live/light.html, and fixes the guest script
+(liveOcc was out of reach, so the page stopped before the holiday greeting and real dates), daytime on New Year's / July 4 /
+Halloween, the anniversary greeting, and Windy's dishwasher step showing at Brookwood. Test one Zero for a full day first.
+STILL TO DO: the bedroom page's Eat & drink / Get outside lists are Windy's at both cabins; Brookwood needs its own.

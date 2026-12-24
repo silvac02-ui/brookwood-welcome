@@ -470,6 +470,28 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .rainbow{position:absolute;left:1000px;top:150px;opacity:.85}
 .sleigh{top:70px}
 </style>
+<style>
+/* ===== lighter graphics (Pi Zero 2 W, 512 MB). Must stay the last style block ===== */
+.glass{background:rgba(24,48,35,.86)}
+/* the sky holds still: day or night comes from the real sunset */
+.dusk,.night,.stars,.moon{animation:none;opacity:0}
+.dusk{display:none}
+.sun,.stars i,.layer,.clouds,.cloudi,.sh-arrow{animation:none;will-change:auto}
+.fly{display:none}
+.hello,.name,.dates{animation:none;opacity:1}
+.pane{visibility:hidden;transition:none}.pane.on{visibility:visible}
+.menu button{transition:none}
+.bulb{animation:none}
+.bulb:nth-of-type(12n){animation:twk 6s ease-in-out infinite}
+.rain i:nth-child(n+19),.snow i:nth-child(n+17){display:none}
+.bal:nth-of-type(n+5),#confetti i:nth-child(n+11),.fb:nth-child(n+3),.rise:nth-child(n+7),.fall:nth-child(n+7){display:none}
+.bunch .tb,.egg,.flag .st{animation:none}
+.flw{animation:grow 2.4s ease-out both}
+.glowp{filter:none}
+/* Brookwood hides the Windy-only lines; the check-out line stays inside its panel */
+.c-brook [data-cabin=windy]{display:none!important}
+.coh2{font-size:46px}
+</style>
 </main>
 <p class="note">Sample guest and dates. On the TVs the weather comes from the live Blue Ridge forecast and night starts at the real sunset; here you pick them with the buttons. Rain and snow are light streaks and flakes that only slide, so the Pi Zero 2 W keeps up. Tuned for the Pi Zero 2 W: the sky changes by fading three flat layers, two mountain layers glide, fireflies and stars only fade, and the panels are solid instead of frosted. Compared with the Pi 5 version it drops the blur, the glow, the mist and the third mountain layer. Occasions and weather characters (light versions for the Pi Zero): a few balloons and a balloon bunch with confetti for birthdays, twinkling lights for Christmas, simple firework bursts for New Year's and the 4th of July, a snowman throwing snowballs in snow and a kid with an umbrella jumping puddles in rain. The Raspberry Pi 5 living-room TVs use the fuller version of these, with real rocket fireworks, glowing lights and more balloons.</p>
 
@@ -562,6 +584,7 @@ let occ='none';
 /* the occasion: the guest's own (birthday, anniversary) first, then the holiday, else a plain welcome */
 const liveOcc=()=>{const L=window.LIVE||{},o=L.guestOcc||'';const h=window.holidayFor?holidayFor(new Date()):null;
  if(/birth/.test(o))return 'birthday';if(/anniv/.test(o))return 'anniversary';return h||(/holiday|christmas|xmas/.test(o)&&new Date().getMonth()===11?'xmas':'none')};
+window.liveOcc=liveOcc;
 
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const OCC_TEXT={none:['Welcome,','make yourselves at home'],birthday:['Happy Birthday,','have the best birthday!'],xmas:['Merry Christmas,','happy holidays from all of us'],
@@ -698,7 +721,7 @@ window.holidayFor=d=>{const y=d.getFullYear(),m=d.getMonth(),day=d.getDate(),dow
  if(inR(11,18,26))return 'xmas';
  return null};
 }
-document.getElementById('occsel').onchange=e=>{const o=e.target.value;setOcc(o);if(o==='ny'||o==='july4'||o==='halloween'){night=true;setWx()}};
+document.getElementById('occsel').onchange=e=>{const o=e.target.value;setOcc(o);if(!window.LIVE&&(o==='ny'||o==='july4'||o==='halloween')){night=true;setWx()}};
 /* Early check-in / late checkout only shows when the cabin is free that day.
    On the TVs these come from guests.json: does anyone check out on this guest's arrival day,
    or check in on their departure day? Demo sample: nobody leaves Dec 12, someone arrives Dec 15. */
@@ -717,8 +740,9 @@ frame.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight
 <script>
 if(window.LIVE){const L=LIVE;const q=x=>document.querySelector(x);
  if(q('.brand'))q('.brand').textContent=L.brand;if(q('.name'))q('.name').textContent=(L.name||'friends')+'!';
- const sel=q('#occsel');let o=liveOcc();if(o==='anniversary')o='valentine';
+ const sel=q('#occsel');let o=window.liveOcc();const anniv=o==='anniversary';if(anniv)o='valentine';
  if(sel){sel.value=o;sel.dispatchEvent(new Event('change'))}
+ if(anniv){q('#hello').textContent='Happy Anniversary,';q('#gdates').textContent='x \u00b7 here\u2019s to many more'}
  const d=q('#gdates');if(d&&L.dates)d.textContent=L.dates+' \u00b7 '+(d.textContent.split(' \u00b7 ')[1]||'make yourselves at home');
  document.querySelector('.tv').classList.add(L.cab==='brook'?'c-brook':'c-windy')}
 </script>

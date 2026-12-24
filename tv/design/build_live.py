@@ -6,7 +6,7 @@ Before the page's own scripts run, a loader reads the cabin's guests.json and th
 (synchronously, so everything starts with real data) into window.LIVE. The page reloads itself at 10:01 AM,
 at sunrise and sunset, and every 2 hours, so guests, check-out mode, holidays, weather and night stay current."""
 import re
-from build_lighter import lighter
+from build_lighter import lighter, lighter_bedroom
 
 LOADER = r'''<script>
 /* ===== LIVE: real guest + weather before anything else runs ===== */
@@ -112,7 +112,7 @@ if(window.LIVE){const L=LIVE;const q=x=>document.querySelector(x);
  document.querySelector('.tv').classList.add(L.cab==='brook'?'c-brook':'c-windy')}
 </script>
 </body>''', 1)
-    return s
+    return lighter_bedroom(s)
 
 if __name__ == '__main__':
     import os
