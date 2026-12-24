@@ -223,6 +223,12 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   "Merry Christmas, Andy!", live weather + 3 days, night, creek. CEC sees the TV on /dev/cec1 (physical address 2.0.0.0);
   remote not tested yet (no remote). Temps 57-62 C, throttled 0x0 after a first boot that showed under-voltage (0x50000).
   TODO: replace the Active Cooler (fan plug broken); test remote at the cabin; run the 3D test page on this Pi.
+- Dec 24, 2026 — windy-tv-Livingroom (Pi 5, new Active Cooler working) installed in Orlando with pi/tv-install.sh (be4d89e), then
+  re-run with commit 3433e9d (1080p + lighter graphics). Live screen confirmed on the TV: "Merry Christmas, Dan!", Dec 22-27,
+  live weather + 3 days, lights, day sky. Temp 56 C, throttled 0x0. Remote not tested yet.
+  Lesson: after the first reboot the laptop could not find the Pi (not by name, not in an ARP sweep) although the TV page was live.
+  Restarting the router fixed it. If SSH fails but the TV works, restart the router, check the laptop is on BlueRidgeGuest, retry by name.
+  TODO: Brookwood-tv-Livingroom still needs the 3433e9d re-run (1080p) after its passive case is on.
 
 ## Lighter graphics for the living rooms (Dec 24, 2026)
 Brookwood-tv-Livingroom showed "Aw, Snap! Error code: 9" (page force-killed; most likely the 1 GB Pi ran out of memory, not yet
