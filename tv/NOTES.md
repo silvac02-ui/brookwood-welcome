@@ -234,3 +234,8 @@ Bedrooms (Zero 2 W, 512 MB): `lighter_bedroom()` in the same file does the same 
 (liveOcc was out of reach, so the page stopped before the holiday greeting and real dates), daytime on New Year's / July 4 /
 Halloween, the anniversary greeting, and Windy's dishwasher step showing at Brookwood. Test one Zero for a full day first.
 STILL TO DO: the bedroom page's Eat & drink / Get outside lists are Windy's at both cabins; Brookwood needs its own.
+
+## Offer and contact changes (Christian, Dec 24, 2026)
+- Share offer is now **$10**, not $20, on every TV ("Share & get $10", "We'll send you $10!", "One $10 per reservation", $10 starburst).
+- The "Need anything? Scan to text us" QR now texts the local contact Christian named that day (number only inside the QR). "Come back soon!" (check-out) still texts Christian.
+- Done by updates() in design/build_lighter.py on the live pages; the older design files still show the old values.
