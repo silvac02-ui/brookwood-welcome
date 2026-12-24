@@ -230,6 +230,10 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   Restarting the router fixed it. If SSH fails but the TV works, restart the router, check the laptop is on BlueRidgeGuest, retry by name.
   TODO: Brookwood-tv-Livingroom still needs the 3433e9d re-run (1080p) after its passive case is on.
 
+- Dec 24, 2026 — Brookwood-tv-master (Zero 2 W): card turned out to have the DESKTOP OS. First install started Chromium on the desktop
+  and the Pi's chromium launcher stopped on "not recommended ... less than 1GB of RAM / Cancel / Launch anyway". Installer fixed: under
+  1 GB RAM it turns the desktop off (multi-user target), uses the cage kiosk, and starts /usr/lib/chromium/chromium directly.
+
 ## Lighter graphics for the living rooms (Dec 24, 2026)
 Brookwood-tv-Livingroom showed "Aw, Snap! Error code: 9" (page force-killed; most likely the 1 GB Pi ran out of memory, not yet
 confirmed in its log). `design/build_lighter.py` now runs last on tv/live/full.html (build_live.py calls it): solid panels instead of

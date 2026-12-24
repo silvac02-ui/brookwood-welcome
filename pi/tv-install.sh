@@ -18,8 +18,18 @@ apt-get update -qq
 CHROME=chromium; apt-cache show chromium >/dev/null 2>&1 || CHROME=chromium-browser
 apt-get install -y -qq "$CHROME" v4l-utils python3-evdev >/dev/null
 DESKTOP=no; [ -e /usr/bin/labwc ] || [ -e /usr/bin/wayfire ] && DESKTOP=yes
+# Under 1 GB of RAM (Pi Zero 2 W): never run the desktop, even if the card has it. The desktop eats memory and
+# Raspberry Pi's chromium launcher stops on an "under 1GB of RAM" question that a TV can't answer.
+MEMKB="$(awk '/MemTotal/{print $2}' /proc/meminfo)"
+if [ "$MEMKB" -lt 900000 ] && [ "$DESKTOP" = yes ]; then
+  echo "== Small Pi (${MEMKB} kB): turning the desktop off, the welcome screen runs on its own"
+  DESKTOP=no; systemctl set-default multi-user.target >/dev/null 2>&1 || true
+  sed -i '/cabin-tv/d' "$H/.config/labwc/autostart" 2>/dev/null || true
+fi
 [ "$DESKTOP" = no ] && apt-get install -y -qq cage seatd >/dev/null
 CBIN="$(command -v chromium || command -v chromium-browser)"
+# skip the launcher's RAM question: start the real browser directly
+[ "$MEMKB" -lt 900000 ] && for b in /usr/lib/chromium/chromium /usr/lib/chromium-browser/chromium-browser; do [ -x "$b" ] && CBIN="$b" && break; done
 FLAGS="--kiosk --noerrdialogs --disable-infobars --incognito --password-store=basic --no-first-run --disable-session-crashed-bubble --disable-features=Translate --autoplay-policy=no-user-gesture-required --check-for-update-interval=31536000"
 [ "$PAGE" = light ] && FLAGS="$FLAGS --disable-smooth-scrolling --renderer-process-limit=1"
 
