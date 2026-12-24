@@ -239,7 +239,9 @@ tv-install.sh also asks for 1080p output at login (wlr-randr); not yet tested on
 Bedrooms (Zero 2 W, 512 MB): `lighter_bedroom()` in the same file does the same for tv/live/light.html, and fixes the guest script
 (liveOcc was out of reach, so the page stopped before the holiday greeting and real dates), daytime on New Year's / July 4 /
 Halloween, the anniversary greeting, and Windy's dishwasher step showing at Brookwood. Test one Zero for a full day first.
-STILL TO DO: the bedroom page's Eat & drink / Get outside lists are Windy's at both cabins; Brookwood needs its own.
+DONE Dec 24: the bedroom page's Eat & drink / Get outside lists now match the living room's per cabin (bedroom_lists() in
+build_lighter.py copies both panes from full.html). Brookwood: Kenny's Pizza, Fightingtown Creek Park, Long Creek Falls, Blue Ridge
+Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition: Bigfoot!
 
 ## Offer and contact changes (Christian, Dec 24, 2026)
 - Share offer is now **$10**, not $20, on every TV ("Share & get $10", "We'll send you $10!", "One $10 per reservation", $10 starburst).

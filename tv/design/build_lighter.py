@@ -118,10 +118,32 @@ def updates(s):
     start = s.rindex('<div class="txq">', 0, end)
     return s[:start] + HELP + s[end:]
 
+# ===== bedroom lists per cabin (Dec 24, 2026) =====
+# The bedroom page had Windy's Eat & drink / Get outside lists at both cabins. Copy those two panes from the
+# living-room page, which marks each cabin's own places with data-cabin (Papa John's / Kenny's, Mineral Springs /
+# Fightingtown Creek, Curtis Switch / Long Creek Falls, Bigfoot / Rail Bikes); the page hides the other cabin's items.
+def _lists(s):
+    a = s.index('<h2 class="vh">Eat &amp; drink</h2>')
+    a = s.rindex('<div class="pane">', 0, a)
+    b = s.index('<h2>Get outside</h2>', a)
+    b = s.index('<div class="pane', b + 1)
+    return a, b
+
+def bedroom_lists(light, full):
+    if "Kenny's Pizza" in light:
+        return light
+    fa, fb = _lists(full)
+    la, lb = _lists(light)
+    return light[:la] + full[fa:fb] + light[lb:]
+
 if __name__ == '__main__':
     live = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'live')
+    done = {}
     for name, fn in (('full.html', lighter), ('light.html', lighter_bedroom)):
         p = os.path.join(live, name)
-        s = open(p, encoding='utf-8', newline='').read()
-        open(p, 'w', encoding='utf-8', newline='').write(updates(fn(s)))
+        s = updates(fn(open(p, encoding='utf-8', newline='').read()))
+        if name == 'light.html':
+            s = bedroom_lists(s, done['full.html'])
+        done[name] = s
+        open(p, 'w', encoding='utf-8', newline='').write(s)
     print('ok')
