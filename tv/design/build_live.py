@@ -6,6 +6,7 @@ Before the page's own scripts run, a loader reads the cabin's guests.json and th
 (synchronously, so everything starts with real data) into window.LIVE. The page reloads itself at 10:01 AM,
 at sunrise and sunset, and every 2 hours, so guests, check-out mode, holidays, weather and night stay current."""
 import re
+from build_lighter import lighter
 
 LOADER = r'''<script>
 /* ===== LIVE: real guest + weather before anything else runs ===== */
@@ -96,7 +97,7 @@ def full(s):
                   "GUESTS[L.cab]=Object.assign({},GUESTS[L.cab],{brand:L.brand,name:(L.name||'friends')+'!',dates:(L.dates||'')+' \u00b7 make yourselves at home',occ:o==='anniversary'?'valentine':o});"
                   "if(o==='anniversary')OCC_TEXT.valentine=OCC_TEXT.anniversary;occOverride=null;setCab(L.cab)}else{setCab('windy')}applyOcc();setWx();", 1)
     assert 'liveOcc()' in s
-    return s
+    return lighter(s)      # 1 GB Pi 5: keep the graphics light
 
 def light(s):
     s = common(s)

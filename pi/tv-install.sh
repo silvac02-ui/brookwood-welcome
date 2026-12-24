@@ -31,6 +31,8 @@ if [ "$DESKTOP" = yes ]; then
   raspi-config nonint do_boot_behaviour B4 2>/dev/null || true
   install -d -o "$U" -g "$U" "$H/.config/labwc"
   AS="$H/.config/labwc/autostart"; touch "$AS"; sed -i '/cabin-tv/d' "$AS"
+  # 1080p, not 4K: a quarter of the pixels, so the 1 GB Pi doesn't run out of memory
+  echo "for o in HDMI-A-1 HDMI-A-2; do wlr-randr --output \$o --mode 1920x1080 2>/dev/null; done  # cabin-tv" >> "$AS"
   echo "$CBIN $FLAGS --ozone-platform=wayland '$URL' &  # cabin-tv" >> "$AS"; chown "$U:$U" "$AS"
   if [ -f "$H/.config/wayfire.ini" ]; then sed -i '/cabin-tv/d' "$H/.config/wayfire.ini"
     grep -q '^\[autostart\]' "$H/.config/wayfire.ini" || printf '\n[autostart]\n' >> "$H/.config/wayfire.ini"

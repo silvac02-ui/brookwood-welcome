@@ -223,3 +223,10 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   "Merry Christmas, Andy!", live weather + 3 days, night, creek. CEC sees the TV on /dev/cec1 (physical address 2.0.0.0);
   remote not tested yet (no remote). Temps 57-62 C, throttled 0x0 after a first boot that showed under-voltage (0x50000).
   TODO: replace the Active Cooler (fan plug broken); test remote at the cabin; run the 3D test page on this Pi.
+
+## Lighter graphics for the living rooms (Dec 24, 2026)
+Brookwood-tv-Livingroom showed "Aw, Snap! Error code: 9" (page force-killed; most likely the 1 GB Pi ran out of memory, not yet
+confirmed in its log). `design/build_lighter.py` now runs last on tv/live/full.html (build_live.py calls it): solid panels instead of
+frosted glass, still sky / clouds / mountains / water, steady string lights with every 8th bulb fading, solid guest name,
+half-size snow and fireworks canvases, fewer moving pieces. All holiday characters stay. Applies to BOTH cabins' living rooms.
+tv-install.sh also asks for 1080p output at login (wlr-randr); not yet tested on a Pi.
