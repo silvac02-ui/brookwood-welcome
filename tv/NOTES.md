@@ -233,9 +233,10 @@ tv-install.sh also asks for 1080p output at login (wlr-randr); not yet tested on
 Bedrooms (Zero 2 W, 512 MB): `lighter_bedroom()` in the same file does the same for tv/live/light.html, and fixes the guest script
 (liveOcc was out of reach, so the page stopped before the holiday greeting and real dates), daytime on New Year's / July 4 /
 Halloween, the anniversary greeting, and Windy's dishwasher step showing at Brookwood. Test one Zero for a full day first.
-STILL TO DO: the bedroom page's Eat & drink / Get outside lists are Windy's at both cabins; Brookwood needs its own.
+Done the same day: the bedroom page now has each cabin's own Eat & drink / Get outside / How-to lists, copied from the living-room page.
 
 ## Offer and contact changes (Christian, Dec 24, 2026)
 - Share offer is now **$10**, not $20, on every TV ("Share & get $10", "We'll send you $10!", "One $10 per reservation", $10 starburst).
 - "Need anything?" now says "Scan to text Jessica, cabin manager"; one QR per cabin, and the starter text names the cabin. "Come back soon!" (check-out) still texts Christian.
 - Done by updates() in design/build_lighter.py on the live pages; the older design files still show the old values.
+- TVs: one cabin has Samsung, the other Vizio (Christian, Dec 24). The Vizio in Orlando had CEC on but never listed the Pi; 7 MX3 Pro USB remotes ordered.

@@ -118,10 +118,23 @@ def updates(s):
     start = s.rindex('<div class="txq">', 0, end)
     return s[:start] + HELP + s[end:]
 
+# ===== bedrooms get each cabin's own lists: copied from the living-room page (Eat & drink, Get outside, How-to & notes) =====
+def _panes(s):
+    st = [m.start() for m in re.finditer(r'<div class="pane[ "]', s)]
+    return list(zip(st, st[1:] + [s.index('</section>', st[-1])]))
+
+def cabin_lists(light, full):
+    pl, pf = _panes(light), _panes(full)
+    assert len(pl) == len(pf) == 8
+    for k in (6, 3, 2):                       # last first, so earlier positions stay valid
+        light = light[:pl[k][0]] + full[pf[k][0]:pf[k][1]] + light[pl[k][1]:]
+    return light
+
 if __name__ == '__main__':
     live = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'live')
-    for name, fn in (('full.html', lighter), ('light.html', lighter_bedroom)):
-        p = os.path.join(live, name)
-        s = open(p, encoding='utf-8', newline='').read()
-        open(p, 'w', encoding='utf-8', newline='').write(updates(fn(s)))
+    rd = lambda n: open(os.path.join(live, n), encoding='utf-8', newline='').read()
+    full = updates(lighter(rd('full.html')))
+    light = cabin_lists(updates(lighter_bedroom(rd('light.html'))), full)
+    for n, t in (('full.html', full), ('light.html', light)):
+        open(os.path.join(live, n), 'w', encoding='utf-8', newline='').write(t)
     print('ok')

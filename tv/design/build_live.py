@@ -6,7 +6,7 @@ Before the page's own scripts run, a loader reads the cabin's guests.json and th
 (synchronously, so everything starts with real data) into window.LIVE. The page reloads itself at 10:01 AM,
 at sunrise and sunset, and every 2 hours, so guests, check-out mode, holidays, weather and night stay current."""
 import re
-from build_lighter import lighter, lighter_bedroom, updates
+from build_lighter import lighter, lighter_bedroom, updates, cabin_lists
 
 LOADER = r'''<script>
 /* ===== LIVE: real guest + weather before anything else runs ===== */
@@ -118,6 +118,7 @@ if __name__ == '__main__':
     import os
     out = '/home/claude/brookwood-welcome/tv/live'
     os.makedirs(out, exist_ok=True)
-    open(f'{out}/full.html', 'w').write(full(open('/home/claude/tvdemo/pi5-max.html').read()))
-    open(f'{out}/light.html', 'w').write(light(open('/home/claude/tvdemo/zero-fun.html').read()))
+    f = full(open('/home/claude/tvdemo/pi5-max.html').read())
+    open(f'{out}/full.html', 'w').write(f)
+    open(f'{out}/light.html', 'w').write(cabin_lists(light(open('/home/claude/tvdemo/zero-fun.html').read()), f))
     print('ok')
