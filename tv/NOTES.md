@@ -216,3 +216,10 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
 - Room names for the 6 TVs.
 - Bedroom TVs: full motion or a calmer night version?
 - Brookwood e-paper sign was off on Dec 13: needs turning on (and charging) for the holiday signs.
+
+## Install log
+- Dec 23, 2026 — Brookwood-tv-Livingroom (Pi 5) installed in Orlando with pi/tv-install.sh (commit be4d89e) over SSH
+  (`ssh windy@Brookwood-tv-Livingroom.local`; this Pi did not join Raspberry Pi Connect). Live screen confirmed on the TV:
+  "Merry Christmas, Andy!", live weather + 3 days, night, creek. CEC sees the TV on /dev/cec1 (physical address 2.0.0.0);
+  remote not tested yet (no remote). Temps 57-62 C, throttled 0x0 after a first boot that showed under-voltage (0x50000).
+  TODO: replace the Active Cooler (fan plug broken); test remote at the cabin; run the 3D test page on this Pi.
