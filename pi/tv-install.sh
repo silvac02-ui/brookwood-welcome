@@ -111,6 +111,23 @@ KEYS = {'up': e.KEY_UP, 'down': e.KEY_DOWN, 'left': e.KEY_LEFT, 'right': e.KEY_R
         'exit': e.KEY_ESC, 'back': e.KEY_ESC, 'backward': e.KEY_ESC}
 ui = UInput({e.EV_KEY: list(set(KEYS.values()))}, name='cabin-tv-remote')
 def run(*a): return subprocess.run(a, capture_output=True, text=True).stdout
+# The Pi's own HDMI-CEC driver also turns remote presses into key presses (an input device named like "vc4-hdmi").
+# The browser got those AND ours, so one press moved the menu 2-3 items. Hold that device so only our keys count.
+import threading
+from evdev import InputDevice, list_devices
+held = {}
+def hold_kernel_remote():
+    while True:
+        for path in list_devices():
+            if path in held: continue
+            try:
+                d = InputDevice(path)
+                if d.name != 'cabin-tv-remote' and any(w in d.name.lower() for w in ('cec', 'hdmi')):
+                    d.grab(); held[path] = d; print('holding', d.name, path, flush=True)
+            except OSError:
+                pass
+        time.sleep(15)
+threading.Thread(target=hold_kernel_remote, daemon=True).start()
 while True:
     for dev in sorted(glob.glob('/dev/cec*')):
         run('cec-ctl', '-d', dev, '--playback', '--osd-name', 'Welcome', '-S')
@@ -139,6 +156,7 @@ while True:
             last_key, last_t = k.group(1), now
             code = KEYS[k.group(1)]
             ui.write(e.EV_KEY, code, 1); ui.syn(); ui.write(e.EV_KEY, code, 0); ui.syn()
+            print('key', k.group(1), flush=True)
         p.wait()
     time.sleep(10)
 PY
