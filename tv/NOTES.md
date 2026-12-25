@@ -258,6 +258,11 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   prefers-reduced-motion switch removed from light.html (a TV has no viewer setting; it could stop every animation).
   Dec 25 11:25: "Happy Holidays from all of us" capitalized on all TVs; the i in Holidays has a small swinging red ornament
   instead of its dot (ORN in build_lighter.updates()).
+  Dec 25 11:35: holiday icon dots (holiday-dots-v2): each occasion's icon replaces the dot of the ! after the guest's
+  name (ornament, Easter bunny, US flag, heart, shamrock, pumpkin, leaf, balloon, flower, fish, star, sun); at Christmas also
+  the i in "Christmas" and "Holidays". Occasion is read from the greeting text. MLK Day: no icon. Sub-line now ends with "!".
+  Amenities capitalized: Pickleball, Hoops & Putting / Hoops, Creek & Games / Hot Tub.
+  Installer: "basement" in the hostname also gets the full design (basement card was named Brookwood-tv-Basement).
   STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;
   Brookwood-tv-basementliving (Pi 5) card not made yet.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh

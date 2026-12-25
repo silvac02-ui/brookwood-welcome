@@ -1,7 +1,7 @@
 #!/bin/bash
 # Cabin TV welcome screen installer (Raspberry Pi 5 living rooms + Pi Zero 2 W bedrooms).
 # Run on the Pi:  curl -fsSL https://raw.githubusercontent.com/silvac02-ui/brookwood-welcome/main/pi/tv-install.sh | sudo bash
-# The hostname decides everything:  windy-... / brookwood-...  = which cabin;  "living" in the name = full design (Pi 5).
+# The hostname decides everything:  windy-... / brookwood-...  = which cabin;  "living" or "basement" in the name = full design (Pi 5).
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Please run with sudo"; exit 1; }
 U="${SUDO_USER:-$(getent passwd 1000 | cut -d: -f1)}"; H="$(getent passwd "$U" | cut -d: -f6)"
@@ -9,7 +9,7 @@ HOST="$(hostname)"; low="${HOST,,}"
 # only TV Pis (names like windy-tv-master); never the e-paper sign Pis (windy-welcome, Brookwood-welcome)
 [[ "$low" == *-tv-* ]] || { echo "This Pi is '$HOST', not a TV Pi (its name has no -tv-). Nothing changed."; exit 1; }
 case "$low" in brookwood*) CAB=brookwood ;; windy*) CAB=windy ;; *) echo "Hostname '$HOST' must start with windy or brookwood"; exit 1 ;; esac
-if [[ "$low" == *living* ]]; then PAGE=full; else PAGE=light; fi
+if [[ "$low" == *living* || "$low" == *basement* ]]; then PAGE=full; else PAGE=light; fi
 URL="https://silvac02-ui.github.io/brookwood-welcome/tv/live/${PAGE}.html?cabin=${CAB}"
 echo "== $HOST: cabin=$CAB design=$PAGE user=$U"
 echo "   $URL"
