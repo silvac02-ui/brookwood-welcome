@@ -68,21 +68,18 @@ def lighter(s):
 MARK_Z = 'lighter graphics (Pi Zero 2 W, 512 MB)'
 CSS_Z = '''<style>
 /* ===== lighter graphics (Pi Zero 2 W, 512 MB). Must stay the last style block ===== */
+/* Dec 25, 2026: the Zeros now run Cog (WPE WebKit), which has room for the moving details again (41 C, 142 MB free):
+   lights twinkle, Santa's sleigh flies, clouds drift, stars twinkle. Still off: the sky's day/night fade and the parallax
+   layers; fewer raindrops / snowflakes / balloons / confetti than the living room. */
 .glass{background:rgba(24,48,35,.86)}
-/* the sky holds still: day or night comes from the real sunset */
-.dusk,.night,.stars,.moon{animation:none;opacity:0}
+.dusk,.night{animation:none}
 .dusk{display:none}
-.sun,.stars i,.layer,.clouds,.cloudi,.sh-arrow{animation:none;will-change:auto}
-.fly{display:none}
+.layer,.sh-arrow{animation:none;will-change:auto}
 .hello,.name,.dates{animation:none;opacity:1}
 .pane{visibility:hidden;transition:none}.pane.on{visibility:visible}
 .menu button{transition:none}
-.bulb{animation:none}
-.bulb:nth-of-type(12n){animation:twk 6s ease-in-out infinite}
 .rain i:nth-child(n+19),.snow i:nth-child(n+17){display:none}
 .bal:nth-of-type(n+5),#confetti i:nth-child(n+11),.fb:nth-child(n+3),.rise:nth-child(n+7),.fall:nth-child(n+7){display:none}
-.bunch .tb,.egg,.flag .st{animation:none}
-.flw{animation:grow 2.4s ease-out both}
 .glowp{filter:none}
 /* Brookwood hides the Windy-only lines; the check-out line stays inside its panel */
 .c-brook [data-cabin=windy]{display:none!important}
@@ -130,6 +127,8 @@ def _lists(s):
     return a, b
 
 def bedroom_lists(light, full):
+    # a TV has no viewer setting to respect; Cog may report "reduced motion", which stopped every animation (Dec 25, 2026)
+    light = re.sub(r'@media\s*\(prefers-reduced-motion:\s*reduce\)\{[^{}]*\{[^{}]*\}\}', '', light)
     if "Kenny's Pizza" in light:
         return light
     fa, fb = _lists(full)

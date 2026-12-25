@@ -61,7 +61,7 @@ html.live .frame{position:fixed;inset:0;width:100vw;height:100vh;aspect-ratio:au
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -472,21 +472,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 </style>
 <style>
 /* ===== lighter graphics (Pi Zero 2 W, 512 MB). Must stay the last style block ===== */
+/* Dec 25, 2026: the Zeros now run Cog (WPE WebKit), which has room for the moving details again (41 C, 142 MB free):
+   lights twinkle, Santa's sleigh flies, clouds drift, stars twinkle. Still off: the sky's day/night fade and the parallax
+   layers; fewer raindrops / snowflakes / balloons / confetti than the living room. */
 .glass{background:rgba(24,48,35,.86)}
-/* the sky holds still: day or night comes from the real sunset */
-.dusk,.night,.stars,.moon{animation:none;opacity:0}
+.dusk,.night{animation:none}
 .dusk{display:none}
-.sun,.stars i,.layer,.clouds,.cloudi,.sh-arrow{animation:none;will-change:auto}
-.fly{display:none}
+.layer,.sh-arrow{animation:none;will-change:auto}
 .hello,.name,.dates{animation:none;opacity:1}
 .pane{visibility:hidden;transition:none}.pane.on{visibility:visible}
 .menu button{transition:none}
-.bulb{animation:none}
-.bulb:nth-of-type(12n){animation:twk 6s ease-in-out infinite}
 .rain i:nth-child(n+19),.snow i:nth-child(n+17){display:none}
 .bal:nth-of-type(n+5),#confetti i:nth-child(n+11),.fb:nth-child(n+3),.rise:nth-child(n+7),.fall:nth-child(n+7){display:none}
-.bunch .tb,.egg,.flag .st{animation:none}
-.flw{animation:grow 2.4s ease-out both}
 .glowp{filter:none}
 /* Brookwood hides the Windy-only lines; the check-out line stays inside its panel */
 .c-brook [data-cabin=windy]{display:none!important}
