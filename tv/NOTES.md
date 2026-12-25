@@ -263,6 +263,10 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   the i in "Christmas" and "Holidays". Occasion is read from the greeting text. MLK Day: no icon. Sub-line now ends with "!".
   Amenities capitalized: Pickleball, Hoops & Putting / Hoops, Creek & Games / Hot Tub.
   Installer: "basement" in the hostname also gets the full design (basement card was named Brookwood-tv-Basement).
+  Dec 25 12:00: Brookwood-tv-Basement (Pi 5) installed (d1d3809), but the remote did nothing: cec-ctl's monitor never sees
+  the presses (same on the Zero); they only arrive on the driver's own input devices (vc4-hdmi-0/1), which the previous
+  version grabbed and threw away. cabin-tv-cec.py rewritten: grab vc4-hdmi-*/cec devices (not the "HDMI Jack" ones), read their
+  presses (value 1 only, repeats ignored, same key within 0.35 s ignored), send one key from cabin-tv-remote.
   STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;
   Brookwood-tv-basementliving (Pi 5) card not made yet.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh

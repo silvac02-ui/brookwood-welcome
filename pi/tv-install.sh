@@ -104,30 +104,65 @@ fi
 echo "== TV remote (HDMI-CEC): arrows / OK / Back reach the welcome screen"
 cat > /usr/local/bin/cabin-tv-cec.py <<'PY'
 #!/usr/bin/env python3
-# Listens to the TV remote over HDMI-CEC and types the keys into the welcome screen.
-import glob, re, subprocess, time
-from evdev import UInput, ecodes as e
-KEYS = {'up': e.KEY_UP, 'down': e.KEY_DOWN, 'left': e.KEY_LEFT, 'right': e.KEY_RIGHT, 'select': e.KEY_ENTER,
-        'exit': e.KEY_ESC, 'back': e.KEY_ESC, 'backward': e.KEY_ESC}
-ui = UInput({e.EV_KEY: list(set(KEYS.values()))}, name='cabin-tv-remote')
-def run(*a): return subprocess.run(a, capture_output=True, text=True).stdout
-# The Pi's own HDMI-CEC driver also turns remote presses into key presses (an input device named like "vc4-hdmi").
-# The browser got those AND ours, so one press moved the menu 2-3 items. Hold that device so only our keys count.
-import threading
-from evdev import InputDevice, list_devices
+# TV remote over HDMI-CEC -> one clean key press per button for the welcome screen.
+# The Pi's HDMI-CEC driver turns remote presses into keys on its own input device ("vc4-hdmi-0" / "vc4-hdmi-1" /
+# "vc4-hdmi"); it repeats while a button is held, and the page also saw some presses twice. So we hold (grab) those
+# devices, read their presses ourselves, drop repeats and doubles, and send one key per press from 'cabin-tv-remote'.
+# cec-ctl only announces the Pi to the TV ("Welcome", a playback device) so the TV sends it the remote's buttons.
+# Fixed Dec 25, 2026: on the Pi 5 the presses only ever arrived on the driver's device, never in cec-ctl's monitor.
+import glob, re, subprocess, threading, time
+from evdev import UInput, InputDevice, list_devices, ecodes as e
+
+OUT = [e.KEY_UP, e.KEY_DOWN, e.KEY_LEFT, e.KEY_RIGHT, e.KEY_ENTER, e.KEY_ESC]
+MAP = {e.KEY_UP: e.KEY_UP, e.KEY_DOWN: e.KEY_DOWN, e.KEY_LEFT: e.KEY_LEFT, e.KEY_RIGHT: e.KEY_RIGHT,
+       e.KEY_ENTER: e.KEY_ENTER, e.KEY_OK: e.KEY_ENTER, e.KEY_SELECT: e.KEY_ENTER, e.KEY_KPENTER: e.KEY_ENTER,
+       e.KEY_ESC: e.KEY_ESC, e.KEY_BACK: e.KEY_ESC, e.KEY_EXIT: e.KEY_ESC}
+NAMES = {e.KEY_UP: 'up', e.KEY_DOWN: 'down', e.KEY_LEFT: 'left', e.KEY_RIGHT: 'right', e.KEY_ENTER: 'ok', e.KEY_ESC: 'back'}
+ui = UInput({e.EV_KEY: OUT}, name='cabin-tv-remote')
+lock = threading.Lock()
+last = {'key': None, 't': 0.0}
+
+def send(code, why):
+    with lock:
+        now = time.monotonic()
+        if code == last['key'] and now - last['t'] < 0.35:      # same button again within 0.35 s: a repeat/double
+            return
+        last['key'], last['t'] = code, now
+        ui.write(e.EV_KEY, code, 1); ui.syn(); ui.write(e.EV_KEY, code, 0); ui.syn()
+    print('key', NAMES.get(code, code), 'from', why, flush=True)
+
+def is_remote(name):
+    n = name.lower()
+    return name != 'cabin-tv-remote' and 'jack' not in n and ('cec' in n or n.startswith('vc4-hdmi'))
+
+def read_device(d):
+    try:
+        for ev in d.read_loop():
+            if ev.type == e.EV_KEY and ev.value == 1 and ev.code in MAP:   # 1 = pressed (2 = held/repeat: ignored)
+                send(MAP[ev.code], d.name)
+    except OSError:
+        pass
+    held.pop(d.path, None)
+
 held = {}
-def hold_kernel_remote():
+def watch_devices():
     while True:
         for path in list_devices():
             if path in held: continue
             try:
                 d = InputDevice(path)
-                if d.name != 'cabin-tv-remote' and any(w in d.name.lower() for w in ('cec', 'hdmi')):
-                    d.grab(); held[path] = d; print('holding', d.name, path, flush=True)
+                if is_remote(d.name):
+                    d.grab(); held[path] = d
+                    print('listening to', d.name, path, flush=True)
+                    threading.Thread(target=read_device, args=(d,), daemon=True).start()
             except OSError:
                 pass
         time.sleep(15)
-threading.Thread(target=hold_kernel_remote, daemon=True).start()
+threading.Thread(target=watch_devices, daemon=True).start()
+
+def run(*a): return subprocess.run(a, capture_output=True, text=True).stdout
+CEC = {'up': e.KEY_UP, 'down': e.KEY_DOWN, 'left': e.KEY_LEFT, 'right': e.KEY_RIGHT, 'select': e.KEY_ENTER,
+       'exit': e.KEY_ESC, 'back': e.KEY_ESC, 'backward': e.KEY_ESC}
 while True:
     for dev in sorted(glob.glob('/dev/cec*')):
         run('cec-ctl', '-d', dev, '--playback', '--osd-name', 'Welcome', '-S')
@@ -135,28 +170,20 @@ while True:
         m = re.search(r'Physical Address\s*:\s*([0-9a-f.]+)', info)
         if not m or m.group(1) == 'f.f.f.f':
             continue                                  # nothing connected on this HDMI port
+        print('TV found on', dev, 'at', m.group(1), flush=True)
         run('cec-ctl', '-d', dev, '-t0', '--image-view-on')
         run('cec-ctl', '-d', dev, '-t0', '--active-source', 'phys-addr=' + m.group(1))
+        # some setups also show the presses here; same filter, so a press seen twice still counts once
         p = subprocess.Popen(['cec-ctl', '-d', dev, '-M'], stdout=subprocess.PIPE, text=True)
-        # One remote press = one step. TVs (Vizio seen Dec 25, 2026) send USER_CONTROL_PRESSED again while a button
-        # is held, and some send it twice, which made the menu jump 2-3 items. So: only "Received ... PRESSED"
-        # messages count, and the same key within 0.35 s is ignored.
-        pressed, last_key, last_t = False, None, 0.0
+        pressed = False
         for line in p.stdout:
             if 'USER_CONTROL' in line:
                 pressed = 'Received' in line and 'USER_CONTROL_PRESSED' in line
                 continue
             k = re.search(r'ui-cmd:\s*([a-z-]+)', line)
-            if not (pressed and k and k.group(1) in KEYS):
-                continue
-            pressed = False
-            now = time.monotonic()
-            if k.group(1) == last_key and now - last_t < 0.35:
-                continue
-            last_key, last_t = k.group(1), now
-            code = KEYS[k.group(1)]
-            ui.write(e.EV_KEY, code, 1); ui.syn(); ui.write(e.EV_KEY, code, 0); ui.syn()
-            print('key', k.group(1), flush=True)
+            if pressed and k and k.group(1) in CEC:
+                pressed = False
+                send(CEC[k.group(1)], 'cec-ctl')
         p.wait()
     time.sleep(10)
 PY
