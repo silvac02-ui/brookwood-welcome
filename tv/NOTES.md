@@ -248,6 +248,8 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   real tv/live/light.html on Brookwood-tv-master: live page, stays on its menu, lights animate. Installer now installs cog on Zeros
   (no Chromium, no fbi). The hourly tv/zero/ pictures are still made by the Action as a fallback (not used by any Pi).
   CONFIRMED 09:38: after the installer (b178e08) the TV remote (a Vizio) moves the bedroom menu over HDMI-CEC: live page + remote work.
+  But one press jumped 2-3 menu items (video). cabin-tv-cec.py now counts only Received USER_CONTROL_PRESSED and ignores the
+  same key repeated within 0.35 s. Re-run the installer on any Pi to get it.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
   (use the normal PowerShell or C:\Windows\Sysnative\OpenSSH\ssh.exe); router again needed a restart before Pis were visible.
 

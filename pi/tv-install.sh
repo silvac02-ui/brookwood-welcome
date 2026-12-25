@@ -121,11 +121,24 @@ while True:
         run('cec-ctl', '-d', dev, '-t0', '--image-view-on')
         run('cec-ctl', '-d', dev, '-t0', '--active-source', 'phys-addr=' + m.group(1))
         p = subprocess.Popen(['cec-ctl', '-d', dev, '-M'], stdout=subprocess.PIPE, text=True)
+        # One remote press = one step. TVs (Vizio seen Dec 25, 2026) send USER_CONTROL_PRESSED again while a button
+        # is held, and some send it twice, which made the menu jump 2-3 items. So: only "Received ... PRESSED"
+        # messages count, and the same key within 0.35 s is ignored.
+        pressed, last_key, last_t = False, None, 0.0
         for line in p.stdout:
+            if 'USER_CONTROL' in line:
+                pressed = 'Received' in line and 'USER_CONTROL_PRESSED' in line
+                continue
             k = re.search(r'ui-cmd:\s*([a-z-]+)', line)
-            if k and 'PRESSED' not in line and k.group(1) in KEYS:
-                code = KEYS[k.group(1)]
-                ui.write(e.EV_KEY, code, 1); ui.write(e.EV_KEY, code, 0); ui.syn()
+            if not (pressed and k and k.group(1) in KEYS):
+                continue
+            pressed = False
+            now = time.monotonic()
+            if k.group(1) == last_key and now - last_t < 0.35:
+                continue
+            last_key, last_t = k.group(1), now
+            code = KEYS[k.group(1)]
+            ui.write(e.EV_KEY, code, 1); ui.syn(); ui.write(e.EV_KEY, code, 0); ui.syn()
         p.wait()
     time.sleep(10)
 PY
