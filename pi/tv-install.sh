@@ -18,7 +18,10 @@ echo "== Installing (a few minutes)"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 CHROME=chromium; apt-cache show chromium >/dev/null 2>&1 || CHROME=chromium-browser
-apt-get install -y -qq "$CHROME" v4l-utils python3-evdev >/dev/null
+ZERO=no; [ "$(awk '/MemTotal/{print $2}' /proc/meminfo)" -lt 900000 ] && ZERO=yes
+# Pi Zero 2 W: no browser at all (Chromium never managed a page in 415 MB); it shows GitHub's pictures of the page with fbi
+if [ "$ZERO" = yes ]; then apt-get install -y -qq fbi v4l-utils python3-evdev curl >/dev/null
+else apt-get install -y -qq "$CHROME" v4l-utils python3-evdev >/dev/null; fi
 DESKTOP=no; [ -e /usr/bin/labwc ] || [ -e /usr/bin/wayfire ] && DESKTOP=yes
 # Under 1 GB of RAM (Pi Zero 2 W): never run the desktop, even if the card has it. The desktop eats memory and
 # Raspberry Pi's chromium launcher stops on an "under 1GB of RAM" question that a TV can't answer.
@@ -28,12 +31,11 @@ if [ "$MEMKB" -lt 900000 ] && [ "$DESKTOP" = yes ]; then
   DESKTOP=no; systemctl set-default multi-user.target >/dev/null 2>&1 || true
   sed -i '/cabin-tv/d' "$H/.config/labwc/autostart" 2>/dev/null || true
 fi
-# Zero: 415 MB is too little for the welcome page itself; show GitHub's pictures of it instead (tv/live/zero.html)
-if [ "$MEMKB" -lt 900000 ]; then PAGE=zero; URL="https://silvac02-ui.github.io/brookwood-welcome/tv/live/zero.html?cabin=${CAB}"; echo "   Zero: showing pictures of the page: $URL"; fi
-[ "$DESKTOP" = no ] && apt-get install -y -qq cage seatd >/dev/null
-CBIN="$(command -v chromium || command -v chromium-browser)"
+[ "$ZERO" = yes ] && PAGE=pictures
+[ "$DESKTOP" = no ] && [ "$ZERO" = no ] && apt-get install -y -qq cage seatd >/dev/null
+CBIN="$(command -v chromium || command -v chromium-browser || true)"
 # skip the launcher's RAM question: start the real browser directly
-[ "$MEMKB" -lt 900000 ] && for b in /usr/lib/chromium/chromium /usr/lib/chromium-browser/chromium-browser; do [ -x "$b" ] && CBIN="$b" && break; done
+[ "$MEMKB" -lt 900000 ] && for b in /usr/lib/chromium/chromium /usr/lib/chromium-browser/chromium-browser; do [ -x "$b" ] && CBIN="$b" && break; done || true
 FLAGS="--kiosk --noerrdialogs --disable-infobars --incognito --password-store=basic --no-first-run --disable-session-crashed-bubble --disable-features=Translate --autoplay-policy=no-user-gesture-required --check-for-update-interval=31536000"
 [ "$PAGE" != full ] && FLAGS="$FLAGS --disable-smooth-scrolling --renderer-process-limit=1"
 
@@ -51,8 +53,45 @@ if [ "$DESKTOP" = yes ]; then
   if [ -f "$H/.config/wayfire.ini" ]; then sed -i '/cabin-tv/d' "$H/.config/wayfire.ini"
     grep -q '^\[autostart\]' "$H/.config/wayfire.ini" || printf '\n[autostart]\n' >> "$H/.config/wayfire.ini"
     sed -i "/^\[autostart\]/a cabintv = $CBIN $FLAGS '$URL'  # cabin-tv" "$H/.config/wayfire.ini"; fi
+elif [ "$ZERO" = yes ]; then
+  echo "== Pi Zero: slideshow of the welcome screen (new pictures from GitHub every 10 minutes, 15 s each)"
+  cat > /usr/local/bin/cabin-tv-zero.sh <<'SH'
+#!/bin/bash
+# Pi Zero bedroom TV: GitHub takes a picture of each part of the welcome page every hour (scripts/render_tv_zero.py).
+# Download them every 10 minutes and show them full screen, 15 seconds each, with fbi (no browser needed).
+CAB="$1"; B="https://silvac02-ui.github.io/brookwood-welcome/tv/zero"; D=/var/lib/cabin-tv; mkdir -p "$D"; last=""
+show(){ pkill -x fbi; sleep 1; setterm --cursor off >/dev/tty1 2>/dev/null
+  fbi -T 1 -d /dev/fb0 -noverbose -a -t 15 "$D"/show-*.jpg </dev/null >/dev/null 2>&1 & }
+while true; do
+  j="$(curl -fsS -m 30 "$B/$CAB.json?t=$(date +%s)")"
+  n="$(printf '%s' "$j" | python3 -c 'import sys,json;print(json.load(sys.stdin)["n"])' 2>/dev/null)"
+  if [ -n "$n" ] && [ "$j" != "$last" ]; then ok=1
+    for i in $(seq 0 $((n-1))); do curl -fsS -m 60 -o "$D/new-$i.jpg" "$B/$CAB-$i.jpg?t=$(date +%s)" || ok=0; done
+    if [ "$ok" = 1 ]; then rm -f "$D"/show-*.jpg; for i in $(seq 0 $((n-1))); do mv "$D/new-$i.jpg" "$D/show-$i.jpg"; done; last="$j"; show; fi
+  fi
+  { pgrep -x fbi >/dev/null || ! ls "$D"/show-*.jpg >/dev/null 2>&1; } || show
+  sleep 600
+done
+SH
+  chmod +x /usr/local/bin/cabin-tv-zero.sh
+  cat > /etc/systemd/system/cabin-tv.service <<UNIT
+[Unit]
+Description=Cabin TV welcome screen (Pi Zero slideshow)
+After=network-online.target
+Wants=network-online.target
+[Service]
+ExecStart=/usr/local/bin/cabin-tv-zero.sh $CAB
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl disable getty@tty1 >/dev/null 2>&1 || true
+  systemctl enable cabin-tv >/dev/null
+  # 1080p on the TV, matching the pictures
+  grep -q 'video=HDMI-A-1:1920x1080' /boot/firmware/cmdline.txt 2>/dev/null || sed -i '1 s/$/ video=HDMI-A-1:1920x1080@60/' /boot/firmware/cmdline.txt 2>/dev/null || true
 else
-  echo "== No desktop (Zero): small kiosk that starts Chromium full screen on the TV"
+  echo "== No desktop: small kiosk that starts Chromium full screen on the TV"
   systemctl enable --now seatd >/dev/null 2>&1 || true
   usermod -aG video,render,input,seat "$U" 2>/dev/null || true
   cat > /etc/systemd/system/cabin-tv.service <<EOF

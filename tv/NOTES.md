@@ -239,6 +239,8 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   FIX: the Zeros no longer run the page. scripts/render_tv_zero.py (GitHub Action, now also hourly at :47) takes one 1920x1080 JPEG
   per menu item of tv/live/light.html for each cabin -> tv/zero/<cabin>-<n>.jpg + <cabin>.json; tv/live/zero.html shows them,
   up/down on the remote change pictures, back to the first after 2 idle min, reloads every 10 min. Installer uses zero.html under 1 GB RAM.
+  UPDATE 00:20: even zero.html stayed white (Chromium draws nothing on this Zero). Installer now skips Chromium on Zeros entirely:
+  /usr/local/bin/cabin-tv-zero.sh downloads tv/zero/<cabin>-*.jpg every 10 min and shows them with fbi, 15 s each (no remote needed).
   Also seen: the laptop kept dropping onto the other Wi-Fi (192.168.50.x) and the router sometimes stops Wi-Fi devices seeing each
   other (fixed by a router restart). Ask Christian for the router model to turn off client/AP isolation.
 
