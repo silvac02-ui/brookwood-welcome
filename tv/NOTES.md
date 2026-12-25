@@ -244,12 +244,6 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   Also seen: the laptop kept dropping onto the other Wi-Fi (192.168.50.x) and the router sometimes stops Wi-Fi devices seeing each
   other (fixed by a router restart). Ask Christian for the router model to turn off client/AP isolation.
 
-- Dec 25, 2026 — FINAL for the Zeros: Cog (WPE WebKit, `cog --platform=drm URL`, run by systemd as root, no desktop) runs the
-  real tv/live/light.html on Brookwood-tv-master: live page, stays on its menu, lights animate. Installer now installs cog on Zeros
-  (no Chromium, no fbi). The hourly tv/zero/ pictures are still made by the Action as a fallback (not used by any Pi).
-  Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
-  (use the normal PowerShell or C:\Windows\Sysnative\OpenSSH\ssh.exe); router again needed a restart before Pis were visible.
-
 ## Lighter graphics for the living rooms (Dec 24, 2026)
 Brookwood-tv-Livingroom showed "Aw, Snap! Error code: 9" (page force-killed; most likely the 1 GB Pi ran out of memory, not yet
 confirmed in its log). `design/build_lighter.py` now runs last on tv/live/full.html (build_live.py calls it): solid panels instead of

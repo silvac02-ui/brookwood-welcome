@@ -19,9 +19,8 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 CHROME=chromium; apt-cache show chromium >/dev/null 2>&1 || CHROME=chromium-browser
 ZERO=no; [ "$(awk '/MemTotal/{print $2}' /proc/meminfo)" -lt 900000 ] && ZERO=yes
-# Pi Zero 2 W: Chromium never managed a page in 415 MB. Cog (WPE WebKit, made for small kiosk screens) runs the real
-# bedroom page fine (tested on Brookwood-tv-master Dec 25, 2026), drawing straight to the TV with no desktop.
-if [ "$ZERO" = yes ]; then apt-get install -y -qq cog v4l-utils python3-evdev curl >/dev/null
+# Pi Zero 2 W: no browser at all (Chromium never managed a page in 415 MB); it shows GitHub's pictures of the page with fbi
+if [ "$ZERO" = yes ]; then apt-get install -y -qq fbi v4l-utils python3-evdev curl >/dev/null
 else apt-get install -y -qq "$CHROME" v4l-utils python3-evdev >/dev/null; fi
 DESKTOP=no; [ -e /usr/bin/labwc ] || [ -e /usr/bin/wayfire ] && DESKTOP=yes
 # Under 1 GB of RAM (Pi Zero 2 W): never run the desktop, even if the card has it. The desktop eats memory and
@@ -32,6 +31,7 @@ if [ "$MEMKB" -lt 900000 ] && [ "$DESKTOP" = yes ]; then
   DESKTOP=no; systemctl set-default multi-user.target >/dev/null 2>&1 || true
   sed -i '/cabin-tv/d' "$H/.config/labwc/autostart" 2>/dev/null || true
 fi
+[ "$ZERO" = yes ] && PAGE=pictures
 [ "$DESKTOP" = no ] && [ "$ZERO" = no ] && apt-get install -y -qq cage seatd >/dev/null
 CBIN="$(command -v chromium || command -v chromium-browser || true)"
 # skip the launcher's RAM question: start the real browser directly
@@ -54,25 +54,41 @@ if [ "$DESKTOP" = yes ]; then
     grep -q '^\[autostart\]' "$H/.config/wayfire.ini" || printf '\n[autostart]\n' >> "$H/.config/wayfire.ini"
     sed -i "/^\[autostart\]/a cabintv = $CBIN $FLAGS '$URL'  # cabin-tv" "$H/.config/wayfire.ini"; fi
 elif [ "$ZERO" = yes ]; then
-  echo "== Pi Zero: the live welcome page in Cog, full screen on the TV (no desktop, no Chromium)"
-  systemctl stop cabin-tv 2>/dev/null || true; pkill -x fbi 2>/dev/null || true
-  rm -f /usr/local/bin/cabin-tv-zero.sh
+  echo "== Pi Zero: slideshow of the welcome screen (new pictures from GitHub every 10 minutes, 15 s each)"
+  cat > /usr/local/bin/cabin-tv-zero.sh <<'SH'
+#!/bin/bash
+# Pi Zero bedroom TV: GitHub takes a picture of each part of the welcome page every hour (scripts/render_tv_zero.py).
+# Download them every 10 minutes and show them full screen, 15 seconds each, with fbi (no browser needed).
+CAB="$1"; B="https://silvac02-ui.github.io/brookwood-welcome/tv/zero"; D=/var/lib/cabin-tv; mkdir -p "$D"; last=""
+show(){ pkill -x fbi; sleep 1; setterm --cursor off >/dev/tty1 2>/dev/null
+  fbi -T 1 -d /dev/fb0 -noverbose -a -t 15 "$D"/show-*.jpg </dev/null >/dev/null 2>&1 & }
+while true; do
+  j="$(curl -fsS -m 30 "$B/$CAB.json?t=$(date +%s)")"
+  n="$(printf '%s' "$j" | python3 -c 'import sys,json;print(json.load(sys.stdin)["n"])' 2>/dev/null)"
+  if [ -n "$n" ] && [ "$j" != "$last" ]; then ok=1
+    for i in $(seq 0 $((n-1))); do curl -fsS -m 60 -o "$D/new-$i.jpg" "$B/$CAB-$i.jpg?t=$(date +%s)" || ok=0; done
+    if [ "$ok" = 1 ]; then rm -f "$D"/show-*.jpg; for i in $(seq 0 $((n-1))); do mv "$D/new-$i.jpg" "$D/show-$i.jpg"; done; last="$j"; show; fi
+  fi
+  { pgrep -x fbi >/dev/null || ! ls "$D"/show-*.jpg >/dev/null 2>&1; } || show
+  sleep 600
+done
+SH
+  chmod +x /usr/local/bin/cabin-tv-zero.sh
   cat > /etc/systemd/system/cabin-tv.service <<UNIT
 [Unit]
-Description=Cabin TV welcome screen (Pi Zero, Cog)
+Description=Cabin TV welcome screen (Pi Zero slideshow)
 After=network-online.target
 Wants=network-online.target
 [Service]
-ExecStartPre=/bin/sh -c 'for i in \$(seq 30); do getent hosts silvac02-ui.github.io >/dev/null && exit 0; sleep 2; done; exit 0'
-ExecStart=/usr/bin/cog --platform=drm '$URL'
+ExecStart=/usr/local/bin/cabin-tv-zero.sh $CAB
 Restart=always
-RestartSec=5
+RestartSec=10
 [Install]
 WantedBy=multi-user.target
 UNIT
   systemctl disable getty@tty1 >/dev/null 2>&1 || true
   systemctl enable cabin-tv >/dev/null
-  # 1080p on the TV (a quarter of the pixels of 4K, much easier for the Zero)
+  # 1080p on the TV, matching the pictures
   grep -q 'video=HDMI-A-1:1920x1080' /boot/firmware/cmdline.txt 2>/dev/null || sed -i '1 s/$/ video=HDMI-A-1:1920x1080@60/' /boot/firmware/cmdline.txt 2>/dev/null || true
 else
   echo "== No desktop: small kiosk that starts Chromium full screen on the TV"
