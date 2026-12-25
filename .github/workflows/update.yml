@@ -11,6 +11,8 @@ on:
     - cron: "20 9,14,20 * * *"
     # right after the 10:00 AM guest switch (15:02 UTC = 10:02 EST, 14:02 UTC = 10:02 EDT)
     - cron: "2 14,15 * * *"
+    # bedroom TV pictures for the Pi Zeros stay fresh (weather, day/night): every hour
+    - cron: "47 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -51,6 +53,10 @@ jobs:
           pip install -q playwright
           python3 -m playwright install --with-deps chromium >/dev/null
           python3 scripts/render_signs.py
+
+      - name: Make the bedroom TV pictures for the Pi Zeros (tv/zero/, shown by tv/live/zero.html)
+        continue-on-error: true
+        run: python3 scripts/render_tv_zero.py
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

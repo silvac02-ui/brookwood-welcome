@@ -28,12 +28,14 @@ if [ "$MEMKB" -lt 900000 ] && [ "$DESKTOP" = yes ]; then
   DESKTOP=no; systemctl set-default multi-user.target >/dev/null 2>&1 || true
   sed -i '/cabin-tv/d' "$H/.config/labwc/autostart" 2>/dev/null || true
 fi
+# Zero: 415 MB is too little for the welcome page itself; show GitHub's pictures of it instead (tv/live/zero.html)
+if [ "$MEMKB" -lt 900000 ]; then PAGE=zero; URL="https://silvac02-ui.github.io/brookwood-welcome/tv/live/zero.html?cabin=${CAB}"; echo "   Zero: showing pictures of the page: $URL"; fi
 [ "$DESKTOP" = no ] && apt-get install -y -qq cage seatd >/dev/null
 CBIN="$(command -v chromium || command -v chromium-browser)"
 # skip the launcher's RAM question: start the real browser directly
 [ "$MEMKB" -lt 900000 ] && for b in /usr/lib/chromium/chromium /usr/lib/chromium-browser/chromium-browser; do [ -x "$b" ] && CBIN="$b" && break; done
 FLAGS="--kiosk --noerrdialogs --disable-infobars --incognito --password-store=basic --no-first-run --disable-session-crashed-bubble --disable-features=Translate --autoplay-policy=no-user-gesture-required --check-for-update-interval=31536000"
-[ "$PAGE" = light ] && FLAGS="$FLAGS --disable-smooth-scrolling --renderer-process-limit=1"
+[ "$PAGE" != full ] && FLAGS="$FLAGS --disable-smooth-scrolling --renderer-process-limit=1"
 
 # screen never blanks
 raspi-config nonint do_blanking 1 2>/dev/null || true

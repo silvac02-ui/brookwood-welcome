@@ -234,6 +234,14 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   and the Pi's chromium launcher stopped on "not recommended ... less than 1GB of RAM / Cancel / Launch anyway". Installer fixed: under
   1 GB RAM it turns the desktop off (multi-user target), uses the cage kiosk, and starts /usr/lib/chromium/chromium directly.
 
+- Dec 24-25, 2026 — Brookwood-tv-master: even with the desktop off, Chromium on the Zero (415 MB, ~200 MB in swap) never finished
+  the bedroom page (pale screen, page title blank; a headless test printed nothing). Network was fine (guests.json / Open-Meteo 200 in <1 s).
+  FIX: the Zeros no longer run the page. scripts/render_tv_zero.py (GitHub Action, now also hourly at :47) takes one 1920x1080 JPEG
+  per menu item of tv/live/light.html for each cabin -> tv/zero/<cabin>-<n>.jpg + <cabin>.json; tv/live/zero.html shows them,
+  up/down on the remote change pictures, back to the first after 2 idle min, reloads every 10 min. Installer uses zero.html under 1 GB RAM.
+  Also seen: the laptop kept dropping onto the other Wi-Fi (192.168.50.x) and the router sometimes stops Wi-Fi devices seeing each
+  other (fixed by a router restart). Ask Christian for the router model to turn off client/AP isolation.
+
 ## Lighter graphics for the living rooms (Dec 24, 2026)
 Brookwood-tv-Livingroom showed "Aw, Snap! Error code: 9" (page force-killed; most likely the 1 GB Pi ran out of memory, not yet
 confirmed in its log). `design/build_lighter.py` now runs last on tv/live/full.html (build_live.py calls it): solid panels instead of

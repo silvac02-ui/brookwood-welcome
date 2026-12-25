@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cabin TV (Pi Zero)</title>
+<style>html,body{margin:0;height:100%;background:#1f3d2b;overflow:hidden;cursor:none}
+img{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;display:block}</style></head>
+<body><img id="p" alt="">
+<script>
+// The Pi Zero 2 W has too little memory to run the welcome page, so GitHub takes pictures of it
+// (one per menu item, scripts/render_tv_zero.py) and this page shows them. Up/down on the remote change pictures.
+const CAB=/^b/i.test(new URLSearchParams(location.search).get('cabin')||'')?'brookwood':'windy';
+const BASE='../zero/';let n=1,cur=0,stamp=Date.now(),last=Date.now();
+const img=document.getElementById('p');
+const show=()=>{img.src=BASE+CAB+'-'+cur+'.jpg?t='+stamp};
+const load=()=>fetch(BASE+CAB+'.json?t='+Date.now()).then(r=>r.json()).then(j=>{n=j.n||1;if(cur>=n)cur=0;stamp=Date.now();show()}).catch(()=>{});
+document.addEventListener('keydown',e=>{last=Date.now();
+ if(e.key==='ArrowDown'||e.key==='ArrowRight'){cur=(cur+1)%n;show();e.preventDefault()}
+ else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){cur=(cur+n-1)%n;show();e.preventDefault()}});
+setInterval(()=>{if(Date.now()-last>120000&&cur!==0){cur=0;show()}},5000);  // back to the first picture after 2 idle minutes
+setInterval(load,10*60*1000);   // new pictures every 10 minutes
+load();
+</script></body></html>
