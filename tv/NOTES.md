@@ -274,6 +274,8 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   Dec 25 12:35: check-out screen asks for a review in the 6th "Before you go" spot: five hopping gold stars, "Loved it? Leave
   us 5 stars" / "Anything not perfect? Message us in the app before you go, and we'll make it right" (add_review in
   build_lighter.py). Worded so it never steers guests away from reviewing (Airbnb/FTC).
+  NOTE: everything until Jan 2, 2027 is a TEST WEEK in Orlando (guest names/dates on screen are real bookings, but no guest
+  sees the TVs yet). Install at the cabins starts Jan 2.
   STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;
   Brookwood-tv-basementliving (Pi 5) card not made yet.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
