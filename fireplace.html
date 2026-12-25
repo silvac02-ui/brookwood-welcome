@@ -40,6 +40,22 @@
     #bar { height: 1.2vw; }
     #paused { font-size: 3.4vw; bottom: 3vw; }
   }
+  /* written steps (same design as the printed sign) */
+  #steps { box-sizing: border-box; width: 100%; max-width: 640px; margin: 0 auto; padding: 28px 22px 48px; background: #fff; color: #16181a; font-size: 18px; line-height: 1.4; }
+  #steps h1 { font-size: 38px; line-height: 1.02; margin: 0 0 18px; font-weight: 800; letter-spacing: -.01em; }
+  #steps h2 { font-size: 22px; line-height: 1.2; margin: 26px 0 4px; }
+  #steps .warn { background: #ffc72c; padding: 14px 16px; font-weight: 600; margin: 0; }
+  #steps ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  #steps li { counter-increment: n; position: relative; padding: 12px 0 12px 46px; border-bottom: 2px solid #16181a; }
+  #steps li:last-child { border-bottom: 0; }
+  #steps li::before { content: counter(n); position: absolute; left: 0; top: 8px; width: 34px; text-align: center; font-size: 32px; line-height: 1.1; font-weight: 800; color: #c93f00; }
+  #steps li b { display: block; font-size: 20px; line-height: 1.25; }
+  #steps .box { border: 3px solid #16181a; padding: 14px 16px; margin-top: 18px; }
+  #steps .box h2 { margin-top: 0; }
+  html, body { height: auto; }
+  body, #steps { display: block; }
+  #stage { margin: 0 auto; }
+  @media (orientation: portrait) { body { display: block; } }
 </style>
 </head>
 <body>
@@ -176,6 +192,25 @@
 <div id="fade"></div>
 </div>
 
+<main id="steps">
+<h1>Check the pilot. Then turn it ON.</h1>
+<p class="warn">Smell gas? Don't light it. Leave the cabin, then call 911 from outside.</p>
+<ol style="margin-top:8px">
+<li><b>Check the pilot light</b>Look to see if the small pilot flame is on.</li>
+<li><b>Pilot already on? Turn the right-hand knob to ON</b>The fireplace should turn on. You can also use the remote.</li>
+</ol>
+<h2>Pilot OFF? Light it by hand</h2>
+<ol>
+<li>Push in the right-hand knob and turn it to PILOT.</li>
+<li>Push and hold the knob down.</li>
+<li>Still holding, press the striker button on the left again and again until the pilot lights.</li>
+<li>Once it's lit, keep holding the knob for 30 to 60 seconds.</li>
+<li>Release the knob and turn it to ON.</li>
+<li>Use the remote to turn on the fireplace.</li>
+</ol>
+<div class="box"><h2>Pilot won't light?</h2>Turn the knob to OFF and wait 5 minutes before you try again. Still nothing? Message us.</div>
+<div class="box"><h2>When you check out</h2>Turn off the fireplace, but leave the pilot light on.</div>
+</main>
 <script>
 (() => {
   const D = 45, K = D / 30;  // 45 s total; scenes authored on a 30-unit timeline
