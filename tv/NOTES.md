@@ -267,6 +267,10 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   the presses (same on the Zero); they only arrive on the driver's own input devices (vc4-hdmi-0/1), which the previous
   version grabbed and threw away. cabin-tv-cec.py rewritten: grab vc4-hdmi-*/cec devices (not the "HDMI Jack" ones), read their
   presses (value 1 only, repeats ignored, same key within 0.35 s ignored), send one key from cabin-tv-remote.
+  Dec 25 12:05: basement Pi 5 remote test: cec-ctl --give-device-power-status -> "Not Acknowledged" = the CEC wire isn't
+  getting through (cable/adapter); same TV works with the Zero. Christian ordered 4 UGREEN one-piece micro-HDMI to HDMI 4K60
+  cables (arrive Dec 26). RULE for Pi 5s: full micro-HDMI cable, no adapter, into the TV's HDMI 1. Test: the command above
+  should answer pwr-state. Backup if CEC ever fails: Flirc USB IR receiver (ordered; may be returned).
   STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;
   Brookwood-tv-basementliving (Pi 5) card not made yet.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
