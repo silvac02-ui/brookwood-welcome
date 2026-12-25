@@ -247,6 +247,7 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
 - Dec 25, 2026 — FINAL for the Zeros: Cog (WPE WebKit, `cog --platform=drm URL`, run by systemd as root, no desktop) runs the
   real tv/live/light.html on Brookwood-tv-master: live page, stays on its menu, lights animate. Installer now installs cog on Zeros
   (no Chromium, no fbi). The hourly tv/zero/ pictures are still made by the Action as a fallback (not used by any Pi).
+  CONFIRMED 09:38: after the installer (b178e08) the TV remote (a Vizio) moves the bedroom menu over HDMI-CEC: live page + remote work.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
   (use the normal PowerShell or C:\Windows\Sysnative\OpenSSH\ssh.exe); router again needed a restart before Pis were visible.
 
