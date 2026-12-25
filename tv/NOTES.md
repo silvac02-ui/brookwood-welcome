@@ -250,6 +250,9 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   CONFIRMED 09:38: after the installer (b178e08) the TV remote (a Vizio) moves the bedroom menu over HDMI-CEC: live page + remote work.
   But one press jumped 2-3 menu items (video). cabin-tv-cec.py now counts only Received USER_CONTROL_PRESSED and ignores the
   same key repeated within 0.35 s. Re-run the installer on any Pi to get it.
+  REAL CAUSE (fixed efa33d7, confirmed working 10:47 Dec 25): the Pi's own CEC driver also creates a key input device
+  (vc4-hdmi), so the browser got every press twice. cabin-tv-cec.py now grabs any input device named *cec*/*hdmi* and
+  logs each key it sends (journalctl -u cabin-tv-cec). Use installer commit efa33d7 or later on all Pis.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
   (use the normal PowerShell or C:\Windows\Sysnative\OpenSSH\ssh.exe); router again needed a restart before Pis were visible.
 
