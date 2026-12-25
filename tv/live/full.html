@@ -701,7 +701,7 @@ document.querySelectorAll('.picker [data-co]').forEach(b=>{b.setAttribute('aria-
 /* ===== Raspberry Pi 5 max ===== */
 const GUESTS={
  windy:{brand:'Windy Valley · Blue Ridge',hello:'Happy Birthday,',name:'Brandt!',dates:'Dec 17 – 23, 2026 · have the best birthday!',occ:'birthday'},
- brook:{brand:'The View at the Blue · Brookwood',hello:'Merry Christmas,',name:'Leigh!',dates:'Dec 17 – 22, 2026 · happy holidays from all of us',occ:'xmas'}};
+ brook:{brand:'The View at the Blue · Brookwood',hello:'Merry Christmas,',name:'Leigh!',dates:'Dec 17 – 22, 2026 · Happy Holidays from all of us',occ:'xmas'}};
 var cab='windy';
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let lv='',LC=['#d9653f','#f2c464','#b5482c','#e8a33d','#8a9a3c'];
@@ -728,7 +728,7 @@ const setCab=c=>{cab=c;const g=GUESTS[c];
 
 /* ===== fun extras ===== */
 var occOverride=null;
-const OCC_TEXT={birthday:['Happy Birthday,','have the best birthday!'],xmas:['Merry Christmas,','happy holidays from all of us'],
+const OCC_TEXT={birthday:['Happy Birthday,','have the best birthday!'],xmas:['Merry Christmas,','Happy Holidays from all of us'],
  ny:['Happy New Year,','cheers to 2027!'],july4:['Happy 4th of July,','enjoy the fireworks!']};
 const occHtml2=o=>{
  if(o==='birthday'){const C=['#d63a2f','#f2c464','#8fb8d8','#6c9a78','#e58f5f','#c86bb0','#f6f0e2'];let h='';
@@ -919,5 +919,16 @@ btns.forEach((b,i)=>b.addEventListener('click',()=>{pick(i);frame.focus()}));
 frame.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){pick(cur+1);e.preventDefault()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){pick(cur-1);e.preventDefault()}});
 }
 </script>
+<style>/* holiday-ornament-i: the dot of the i in "Holidays" is a little Christmas ornament */
+.orn-i{position:relative;display:inline-block}
+.orn-i svg{position:absolute;left:50%;top:-.10em;width:.5em;height:.6em;margin-left:-.25em;transform-origin:50% 0;animation:ornsw 3.2s ease-in-out infinite}
+@keyframes ornsw{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}</style>
+<script>(function(){
+ const ORN='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 0v4" stroke="#f2c464" stroke-width="1.6"/><rect x="7" y="3.5" width="6" height="4" rx="1" fill="#f2c464"/><circle cx="10" cy="15" r="8" fill="#d23a35"/><path d="M3.4 12.5c4.4 2.2 8.8 2.2 13.2 0" stroke="#f6f0e2" stroke-width="1.6" fill="none" opacity=".9"/><circle cx="7" cy="11.5" r="1.8" fill="#fff" opacity=".55"/></svg>';
+ const fix=()=>{document.querySelectorAll('#gdates,.dates').forEach(el=>{
+   if(el.querySelector('.orn-i')||!/Happy Holidays/.test(el.textContent))return;
+   el.innerHTML=el.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace('Happy Holidays','Happy Hol<span class="orn-i">ı'+ORN+'</span>days')})};
+ fix();new MutationObserver(fix).observe(document.body,{subtree:true,childList:true,characterData:true});
+})();</script>
 </body>
 </html>

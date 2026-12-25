@@ -256,6 +256,8 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
 - Dec 25, 2026 11:05 — Brookwood-tv-2ndbed (Zero) installed with 13c1fee: Cog live page, good to go.
   Dec 25 11:15: bedroom page moving details back on for Cog (all lights twinkle, Santa's sleigh, clouds, stars) and the
   prefers-reduced-motion switch removed from light.html (a TV has no viewer setting; it could stop every animation).
+  Dec 25 11:25: "Happy Holidays from all of us" capitalized on all TVs; the i in Holidays has a small swinging red ornament
+  instead of its dot (ORN in build_lighter.updates()).
   STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;
   Brookwood-tv-basementliving (Pi 5) card not made yet.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
