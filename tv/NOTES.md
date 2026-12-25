@@ -300,7 +300,7 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 - Done by updates() in design/build_lighter.py on the live pages; the older design files still show the old values.
 
 ## Griddle and fireplace how-tos with QR codes (Dec 25, 2026)
-- New phone page `griddle.html` (BROOKWOOD ONLY: its listing has the Blackstone, Windy's does not). `fireplace.html` now has the
+- New phone page `griddle.html` (both cabins: Christian says they have the same griddle and valve). `fireplace.html` now has the
   written steps under the animation. Both use the look of the printed signs.
-- TVs (full.html + light.html, How-to & notes): new griddle card with QR, data-cabin="brook"; fireplace text updated (hold 30-60 sec).
-- E-paper footers: Brookwood shows fireplace + griddle codes; Windy now shows the fireplace code (hidden May-Sep like Brookwood's).
+- TVs (full.html + light.html, How-to & notes): new griddle card with QR at both cabins; "Video coming soon" pills moved beside the titles to make room; fireplace text updated (hold 30-60 sec).
+- E-paper footers: both cabins show fireplace + griddle codes (the fireplace code is hidden May-Sep).
