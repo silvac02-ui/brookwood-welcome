@@ -253,6 +253,9 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   REAL CAUSE (fixed efa33d7, confirmed working 10:47 Dec 25): the Pi's own CEC driver also creates a key input device
   (vc4-hdmi), so the browser got every press twice. cabin-tv-cec.py now grabs any input device named *cec*/*hdmi* and
   logs each key it sends (journalctl -u cabin-tv-cec). Use installer commit efa33d7 or later on all Pis.
+- Dec 25, 2026 11:05 — Brookwood-tv-2ndbed (Zero) installed with 13c1fee: Cog live page, good to go.
+  STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;
+  Brookwood-tv-basementliving (Pi 5) card not made yet.
   Connection gotchas that day: Proton VPN on the laptop (10.2.0.2) hides the Pis; "Windows PowerShell (x86)" has no ssh
   (use the normal PowerShell or C:\Windows\Sysnative\OpenSSH\ssh.exe); router again needed a restart before Pis were visible.
 
