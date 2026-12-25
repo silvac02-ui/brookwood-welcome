@@ -172,6 +172,18 @@ ORN = r"""<style>/* holiday-dots-v2: each holiday's little icon takes the place 
 })();</script>
 """
 
+# Dec 25, 2026: review request on the check-out screen (sixth spot of "Before you go"), five gently hopping stars.
+# Wording asks happy guests for 5 stars and invites anyone with a problem to message first; it does not steer anyone
+# away from reviewing (Airbnb / FTC rules).
+REVIEW_LI = '<li class="rv"><div><i class="st5" aria-label="5 stars"><em>★</em><em>★</em><em>★</em><em>★</em><em>★</em></i><b>Loved it? Leave us 5 stars</b><span>Anything not perfect? Message us in the app before you go, and we’ll make it right</span></div></li>'
+REVIEW_CSS = '<style>.col li.rv{border:1.5px solid rgba(242,196,100,.5);border-radius:14px;padding:6px 16px;background:rgba(242,196,100,.10)}\n.col li.rv .st5{display:block;font-style:normal;color:#f2c464;font-size:26px;letter-spacing:3px;line-height:1;margin:2px 0 3px}\n.col li.rv .st5 em{font-style:normal;display:inline-block;animation:st5 2.4s ease-in-out infinite}\n.col li.rv .st5 em:nth-child(2){animation-delay:.2s}.col li.rv .st5 em:nth-child(3){animation-delay:.4s}\n.col li.rv .st5 em:nth-child(4){animation-delay:.6s}.col li.rv .st5 em:nth-child(5){animation-delay:.8s}\n@keyframes st5{0%,60%,100%{transform:translateY(0) scale(1);opacity:.85}30%{transform:translateY(-5px) scale(1.25);opacity:1;text-shadow:0 0 10px rgba(242,196,100,.9)}}\n.col li.rv b{display:block;color:#f2c464;font-size:26px;line-height:1.15}.col li.rv span{display:block}</style>'
+def add_review(s):
+    if 'class="rv"' in s:
+        return s
+    i = s.index('class="pane cop"'); j = s.index('</ol>', i)
+    s = s[:j] + REVIEW_LI + s[j:]
+    return s.replace('</body>', REVIEW_CSS + '\n</body>', 1)
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -182,6 +194,7 @@ def updates(s):
     for a, b in (('Pickleball, hoops &amp; putting', 'Pickleball, Hoops &amp; Putting'),
                  ('Hoops, creek &amp; games', 'Hoops, Creek &amp; Games'), ('<div>Hot tub<span>', '<div>Hot Tub<span>')):
         s = s.replace(a, b)
+    s = add_review(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')
