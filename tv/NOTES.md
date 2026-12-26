@@ -328,5 +328,5 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 ## Dec 26 15:20 — "amen-v1" amenities corner (all TVs, both cabins)
 - Bottom-left: one small animated stick-figure amenity at a time, 10 s each, fades out then the next fades in.
 - Windy: Pickleball, Hoops, Putting, Hot Tub. Brookwood (NO pickleball): Hoops, Putting, Game Room (arcade + pool table; NO ping pong or air hockey since Dec 26),
-  Creek (stone skipping), Hot Tub, Outdoor Movies (pergola + screen; the outdoor theater is planned/coming).
+  Creek (stone skipping), Hot Tub, Outdoor Movies (pergola + screen showing our own brown pup in a red bandana chasing a blue songbird; theater is planned/coming).
 - Drawings: tv/design/amenities.html; inserted by add_amen() in build_lighter.py (marker amen-v1).
