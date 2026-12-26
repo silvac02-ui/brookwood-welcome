@@ -277,6 +277,8 @@ lower snow count / terrain detail first, then frosted glass. (Uses three.js from
   Dec 26 08:30: check-out right column: text-us QR + "Rebook direct & save / No fees · scan to text"; squared gold-bordered
   "Safe travels home!" card: follow line, cabin Instagram + @theviewat_theblue (TikTok) in gold badges (generic icons, no brand
   logos), "Return guests: COMEBACK10 / 10% off your next stay" (add_followup in build_lighter.py). Christian honors the code.
+  Dec 26 08:55: check-out "Rebook direct & save" QR now opens https://theviewattheblue.com ("No fees · scan to book");
+  the Wi-Fi & check-out page keeps the text-Jessica QR (checkout_site_qr in build_lighter.py).
   NOTE: everything until Jan 2, 2027 is a TEST WEEK in Orlando (guest names/dates on screen are real bookings, but no guest
   sees the TVs yet). Install at the cabins starts Jan 2.
   STILL TO DO: windy-tv-whitebedroom, windy-tv-master (Zeros); re-run 13c1fee on both living-room Pi 5s for the remote fix;

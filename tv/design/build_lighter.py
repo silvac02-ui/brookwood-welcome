@@ -187,7 +187,7 @@ def add_review(s):
 # Dec 26, 2026: check-out screen right column: text-us QR with "Rebook direct & save / No fees", and a squared
 # "Safe travels home!" card (follow line, cabin Instagram + TikTok handles in gold badges, COMEBACK10 = 10% off).
 # Generic icons only (no Airbnb/TikTok/Instagram logos: trademarks).
-FOLLOW_HTML = '<div class="dbk"><b>Rebook direct<br>&amp; save</b><span>No fees · scan to text</span></div><div class="stcard"><b class="sth">Safe travels home!</b><span class="fol">Follow along for renovations, new amenities &amp; return-guest updates</span><span class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#1f3d2b" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#1f3d2b" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#1f3d2b"/></svg><strong data-cabin="brook">@theviewatthebluecreek</strong><strong data-cabin="windy">@theviewattheblue</strong></span><span class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9a5 5 0 1 0 4 5V3c.5 2.5 2.5 4.5 5 5" fill="none" stroke="#1f3d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>@theviewat_theblue</strong></span><span class="cde">Return guests: <strong>COMEBACK10</strong><em>10% off your next stay</em></span></div>'
+FOLLOW_HTML = '<div class="dbk"><b>Rebook direct<br>&amp; save</b><span>No fees · scan to book</span></div><div class="stcard"><b class="sth">Safe travels home!</b><span class="fol">Follow along for renovations, new amenities &amp; return-guest updates</span><span class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#1f3d2b" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#1f3d2b" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#1f3d2b"/></svg><strong data-cabin="brook">@theviewatthebluecreek</strong><strong data-cabin="windy">@theviewattheblue</strong></span><span class="row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9a5 5 0 1 0 4 5V3c.5 2.5 2.5 4.5 5 5" fill="none" stroke="#1f3d2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>@theviewat_theblue</strong></span><span class="cde">Return guests: <strong>COMEBACK10</strong><em>10% off your next stay</em></span></div>'
 FOLLOW_CSS = '<style>.cop .txq{width:300px;align-self:stretch;margin-top:-58px;display:flex;flex-direction:column;justify-content:center}\n\n.stcard{border:2px solid #f2c464;border-radius:8px;background:rgba(14,32,22,.55);padding:0 0 10px;text-align:left;overflow:hidden}\n.stcard .sth{display:block;background:#f2c464;color:#1f3d2b!important;font:900 27px Bitter,serif;padding:9px 14px;margin-bottom:8px;text-align:center}\n.stcard .fol{display:block;font:600 16px/1.3 Inter,sans-serif;opacity:.95;padding:0 14px 6px;text-align:center}\n.stcard .row{display:flex;align-items:center;gap:9px;padding:4px 14px;font-size:17px;opacity:1}\n.stcard .row .ic{width:24px;height:24px;flex:none;background:none;padding:0;margin:0}\n.stcard .row strong{font-weight:800;color:#f6f0e2;white-space:nowrap;font-size:17px}\n.stcard .row.gold strong{color:#f2c464}\n.stcard .cde{display:block;margin:8px 14px 0;font:600 16px Inter,sans-serif;padding:6px 8px;border:1.5px dashed #f2c464;border-radius:6px;text-align:center;opacity:1}\n.stcard .cde strong{color:#f2c464;font-weight:900;letter-spacing:1.5px}\n.cop .txq{display:grid!important;grid-template-columns:118px 1fr;column-gap:12px;row-gap:10px;align-content:center}\n.cop .txq>svg{grid-column:1;grid-row:1;width:118px!important;height:118px!important;padding:8px!important;border-radius:12px!important;margin:0!important}\n.cop .txq .dbk{grid-column:2;grid-row:1;align-self:center;text-align:left}\n.cop .txq .dbk b{font:900 25px/1.05 Bitter,serif;color:#f2c464;display:block}\n.cop .txq .dbk span{display:block;font:700 15px Inter,sans-serif;margin-top:5px;color:#f6f0e2;opacity:1}\n.cop .txq .stcard{grid-column:1/3;grid-row:2}\n.stcard .row .ic{width:32px!important;height:32px!important;padding:5px!important;box-sizing:border-box;background:#f2c464!important;border-radius:8px;box-shadow:0 0 0 2px rgba(242,196,100,.35)}\n.stcard .row{gap:11px;padding:5px 14px}\n.stcard .cde em{display:block;font-style:normal;font-weight:800;color:#f6f0e2;font-size:15px;margin-top:1px}\n.stcard .sth{padding:7px 14px;margin-bottom:6px}.stcard .row{padding:4px 14px}.stcard{padding-bottom:8px}\n.cop .txq{margin-top:-74px!important;row-gap:7px!important;grid-template-columns:104px 1fr!important}\n.cop .txq>svg{width:104px!important;height:104px!important}\n.stcard .fol{font-size:15px!important;padding-bottom:4px!important}.stcard .cde{margin-top:6px!important;padding:4px 8px!important}\n.cop .col{gap:4px 26px!important}.cop .col li{padding:5px 0!important}.cop .col li b{font-size:25px}.cop .col li span{font-size:17px}\n.cop .txq{width:285px!important}.cop .col li.rv{padding:5px 14px!important}\n</style>'
 def add_followup(s):
     if 'class="stcard"' in s:
@@ -195,6 +195,18 @@ def add_followup(s):
     i = s.index('class="pane cop"'); a = s.index('<b>Come back soon!</b>', i); b = s.index('</div>', a)
     s = s[:a] + FOLLOW_HTML + s[b:]
     return s.replace('</body>', FOLLOW_CSS + '\n</body>', 1)
+
+# Dec 26, 2026: the check-out "Rebook direct & save" QR opens the website (https://theviewattheblue.com), not a text.
+# (The Wi-Fi & check-out page keeps the "Need anything? Scan to text Jessica" QR.)
+def checkout_site_qr(s):
+    i = s.index('class="pane cop"'); t = s.index('<div class="txq">', i) + len('<div class="txq">')
+    s = s.replace('No fees \u00b7 scan to text', 'No fees \u00b7 scan to book')
+    if s.startswith('<svg viewBox="0 0 33 33"', t):
+        return s
+    m = re.search(r'<svg viewBox="0 0 33 33"[^>]*aria-label="QR code to theviewattheblue.com">.*?</svg>', s, re.S)
+    e = s.index('</svg>', t) + 6
+    s = s[:t] + m.group(0).replace('width="100%" height="100%"', '') + s[e:]
+    return s.replace('No fees · scan to book', 'No fees · scan to book')
 
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
@@ -208,6 +220,7 @@ def updates(s):
         s = s.replace(a, b)
     s = add_review(s)
     s = add_followup(s)
+    s = checkout_site_qr(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')
