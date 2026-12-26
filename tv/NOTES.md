@@ -324,3 +324,9 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 - Real moon phase on the night moon. Shooting stars every 20-40 s at night: living rooms (Pi 5) only.
 - Fade between pages: living rooms only. Gold shimmer across the guest name once a minute: all TVs.
 - Code: add_polish() in tv/design/build_lighter.py (marker polish-v1). Bedrooms (light.html) skip meteors + fades.
+
+## Dec 26 15:20 — "amen-v1" amenities corner (all TVs, both cabins)
+- Bottom-left: one small animated stick-figure amenity at a time, 10 s each, fades out then the next fades in.
+- Windy: Pickleball, Hoops, Putting, Hot Tub. Brookwood (NO pickleball): Hoops, Putting, Game Room (ping pong),
+  Creek (stone skipping), Hot Tub, Outdoor Movies (pergola + screen; the outdoor theater is planned/coming).
+- Drawings: tv/design/amenities.html; inserted by add_amen() in build_lighter.py (marker amen-v1).

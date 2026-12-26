@@ -293,6 +293,18 @@ def add_polish(s):
         s = s[:m] + '<div class="meteors"></div>' + s[m:]
     return s.replace('</body>', POLISH_CSS + (POLISH_CSS_PI5 if pi5 else '') + POLISH_JS + '\n</body>', 1)
 
+# Dec 26, 2026 "amen-v1": small animated stick-figure amenities in the bottom-left corner, one at a time,
+# 10 s each, fading into the next. Windy: Pickleball, Hoops, Putting, Hot Tub. Brookwood: Hoops, Putting,
+# Game Room, Creek, Hot Tub, Outdoor Movies (pergola). Drawings live in tv/design/amenities.html.
+AMEN_MARK = 'amen-v1'
+def add_amen(s):
+    if AMEN_MARK in s:
+        return s
+    import os
+    a = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'amenities.html')).read()
+    m = re.search(r'<div class="tv[^"]*" id="tv">', s)
+    return s[:m.end()] + '\n' + a + s[m.end():]
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -307,6 +319,7 @@ def updates(s):
     s = add_followup(s)
     s = checkout_site_qr(s)
     s = add_polish(s)
+    s = add_amen(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')
