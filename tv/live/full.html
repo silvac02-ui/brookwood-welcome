@@ -141,7 +141,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 <div class="tv w-cloudy" id="tv">
   <div class="sky day"></div><div class="sky dusk"></div><div class="sky night"></div>
   <div class="stars"><div id="stars"></div><i class="shoot"></i><i class="shoot s2"></i></div>
-  <div class="moon"><i></i><i></i><i></i></div>
+  <div class="meteors"></div><div class="moon"><i></i><i></i><i></i></div>
   <div class="sun"></div>
   <div class="clouds" id="clouds"></div>
   <div class="gray"></div>
@@ -1014,5 +1014,74 @@ frame.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight
 .cop .col{gap:4px 26px!important}.cop .col li{padding:5px 0!important}.cop .col li b{font-size:25px}.cop .col li span{font-size:17px}
 .cop .txq{width:285px!important}.cop .col li.rv{padding:5px 14px!important}
 </style>
+<style>/* polish-v1 */
+.hero{position:absolute}
+.clk{position:absolute;right:40px;top:44px;font:600 20px Inter,sans-serif;color:#f6f0e2;opacity:.9;letter-spacing:.4px;text-align:right;white-space:nowrap;line-height:1.15}
+.clk b{display:block;font:800 34px Bitter,serif;color:#f2c464;letter-spacing:0}
+#wxi g[stroke="#f6c35c"],#wx3 g[stroke="#f6c35c"]{transform-box:fill-box;transform-origin:center;animation:wxspin 40s linear infinite}
+#wxi circle[fill="#f6c35c"],#wx3 circle[fill="#f6c35c"]{animation:wxglow 5s ease-in-out infinite}
+#wxi g[stroke="#9cc3dc"],#wx3 g[stroke="#9cc3dc"]{animation:wxrain 1.1s linear infinite}
+#wxi g[fill="#fff"],#wx3 g[fill="#fff"]{animation:wxsnow 3.2s ease-in-out infinite}
+@keyframes wxspin{to{transform:rotate(360deg)}}
+@keyframes wxglow{0%,100%{opacity:.88}50%{opacity:1}}
+@keyframes wxrain{0%{transform:translateY(-5px);opacity:0}25%{opacity:1}100%{transform:translateY(7px);opacity:0}}
+@keyframes wxsnow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.wxs{display:block;font-size:17px!important;opacity:.8!important;margin-top:2px;white-space:nowrap}
+.goldhr,.bluehr,.pinkhr{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 20s linear}
+.goldhr{background:linear-gradient(180deg,rgba(120,80,140,.38) 0%,rgba(235,120,80,.42) 38%,rgba(255,150,70,.62) 62%,rgba(255,190,100,.66) 80%,rgba(255,170,90,.5) 100%)}
+.goldhr::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 62% 62%,rgba(255,170,80,.45),rgba(255,140,60,0) 70%)}
+.pinkhr{background:linear-gradient(180deg,rgba(140,120,200,.32) 0%,rgba(245,150,180,.42) 45%,rgba(255,190,150,.58) 75%,rgba(255,210,150,.5) 100%)}
+.pinkhr::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 40% 65%,rgba(255,170,170,.4),rgba(255,170,170,0) 70%)}
+.bluehr{background:linear-gradient(180deg,rgba(40,60,130,.40) 0%,rgba(90,90,170,.30) 60%,rgba(220,130,110,.18) 100%)}
+.moon{overflow:hidden}
+.moon .mshade{position:absolute;inset:-3px;border-radius:50%;background:#18223b;filter:blur(2px)}
+.name,#coname{background:linear-gradient(100deg,currentColor 0 40%,#f2c464 45%,#fff4cf 50%,#f2c464 55%,currentColor 60% 100%);
+ background-size:320% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 60s linear infinite}
+.name .hd b{background:inherit;background-size:inherit;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:inherit}
+@keyframes shim{0%,93%{background-position:100% 0}100%{background-position:0 0}}
+</style><style>/* polish-v1, Pi 5 only */
+.pane{visibility:hidden;transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s!important}
+.pane.on{visibility:visible;transition:opacity .5s ease,transform .5s ease,visibility 0s!important}
+.meteors{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
+.t-night .meteors{display:block}
+.meteors i{position:absolute;width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);
+ transform:rotate(-24deg);opacity:0;animation:meteor 1.4s ease-out forwards}
+@keyframes meteor{0%{opacity:0;translate:0 0}12%{opacity:1}100%{opacity:0;translate:-520px 230px}}
+</style><script>/* polish-v1 */(function(){
+ const pad=n=>(n<10?'0':'')+n, DAY=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const t12=d=>{let h=d.getHours()%12||12;return h+':'+pad(d.getMinutes())}, ap=d=>d.getHours()<12?'AM':'PM';
+ // 1. clock + date in the greeting card
+ const hero=document.querySelector('.hero');
+ if(hero&&!hero.querySelector('.clk')){const c=document.createElement('div');c.className='clk';hero.appendChild(c);
+  const hit=()=>{const a=c.getBoundingClientRect();return ['#brand','.brand','#hello'].some(q=>{const e=hero.querySelector(q);if(!e)return false;const r=document.createRange();r.selectNodeContents(e);
+   return [...r.getClientRects()].some(b=>b.right>a.left-12&&b.left<a.right&&b.bottom>a.top&&b.top<a.bottom)})};
+  const tick=()=>{const d=new Date();c.innerHTML='<b>'+t12(d)+' '+ap(d)+'</b>'+DAY[d.getDay()]+', '+MON[d.getMonth()]+' '+d.getDate();
+   c.style.top='';if(hit()){c.style.top='auto';c.style.bottom='96px'}if(hit())c.style.display='none'};tick();setInterval(tick,10000)}
+ // 3. golden hour / sunrise glow + sunrise and sunset times in the weather card
+ const moon=document.querySelector('.moon');
+ const sky=moon&&moon.parentElement, anchor=sky&&(sky.querySelector('.rays')||moon);let gold,pink,blue;
+ if(sky){[gold,pink,blue]=['goldhr','pinkhr','bluehr'].map(k=>{const e=document.createElement('div');e.className=k;sky.insertBefore(e,anchor);return e})}
+ const L=window.LIVE||{}, lat=L.lat||34.9125, lon=L.lon||-84.3388;
+ let rise=null,set=null;
+ const ramp=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+ const glow=()=>{if(!rise||!gold)return;const now=Date.now(),ms=(now-set)/60000,mr=(now-rise)/60000;
+  gold.style.opacity=(ramp(ms,-55,-5)*(1-ramp(ms,5,25))).toFixed(3);
+  blue.style.opacity=(ramp(ms,0,20)*(1-ramp(ms,45,75))).toFixed(3);
+  pink.style.opacity=(ramp(mr,-35,-5)*(1-ramp(mr,20,55))).toFixed(3)};
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&daily=sunrise,sunset&timezone=America%2FNew_York&forecast_days=1')
+  .then(r=>r.ok?r.json():null).then(j=>{const d=j&&j.daily;if(!d)return;rise=new Date(d.sunrise[0]).getTime();set=new Date(d.sunset[0]).getTime();
+   const w=document.getElementById('wxw');if(w&&!document.querySelector('.wxs')){const s=document.createElement('small');s.className='wxs';
+    const R=new Date(rise),S=new Date(set);s.textContent='Sunrise '+t12(R)+' \u00b7 Sunset '+t12(S);w.after(s)}
+   glow()}).catch(()=>{});
+ setInterval(glow,30000);
+ // 4. real moon phase (shadow disc slides across the moon)
+ if(moon){const p=(((Date.now()-Date.UTC(2000,0,6,18,14))/864e5)/29.530588853)%1;
+  const sh=document.createElement('b');sh.className='mshade';const w=1-2*Math.abs(p-.5);
+  sh.style.transform='translateX('+((p<.5?-1:1)*w*104).toFixed(1)+'%)';if(p>.47&&p<.53)sh.style.display='none';moon.appendChild(sh)}
+ // shooting stars at night (Pi 5 page only: the .shoot layer exists only there)
+ const sh=document.querySelector('.meteors');
+ if(sh){const fire=()=>{const i=document.createElement('i');i.style.left=(700+Math.random()*1150|0)+'px';i.style.top=(30+Math.random()*230|0)+'px';
+   sh.appendChild(i);setTimeout(()=>i.remove(),1600);setTimeout(fire,18000+Math.random()*24000)};setTimeout(fire,6000)}
+})();</script>
 </body>
 </html>

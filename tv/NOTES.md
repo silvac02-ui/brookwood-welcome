@@ -315,3 +315,12 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 - TVs (full.html + light.html, How-to & notes): the fire pit card's "Video coming soon" pill is now a QR to that page, with new
   text (2 logs, starter and kindling, 2 logs across). Card padding cut to 1px so all 4 cards fit at Windy.
 - Leave with the firewood: fire starters, long lighter, gloves, poker, water bucket.
+
+## Dec 26 15:05 — "polish-v1" visual enhancements (approved: 1-5 and 7; idle photo mode NOT done)
+- Live gold clock + date, top-right of the greeting card (moves/hides if a long greeting would touch it).
+- Animated weather icons (sun rays turn, rain falls, snow drifts) in the main icon and 3-day list.
+- Golden-hour glow ~50 min before sunset -> blue dusk after; pink-gold glow at sunrise. Real sunrise/sunset
+  from Open-Meteo shown as "Sunrise 7:40 · Sunset 5:38" in the weather card.
+- Real moon phase on the night moon. Shooting stars every 20-40 s at night: living rooms (Pi 5) only.
+- Fade between pages: living rooms only. Gold shimmer across the guest name once a minute: all TVs.
+- Code: add_polish() in tv/design/build_lighter.py (marker polish-v1). Bedrooms (light.html) skip meteors + fades.
