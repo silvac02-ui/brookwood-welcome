@@ -304,3 +304,9 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
   written steps under the animation. Both use the look of the printed signs.
 - TVs (full.html + light.html, How-to & notes): new griddle card with QR at both cabins; "Video coming soon" pills moved beside the titles to make room; fireplace text updated (hold 30-60 sec).
 - E-paper footers: both cabins show fireplace + griddle codes (the fireplace code is hidden May-Sep).
+
+## Fire pit how-to with QR code (Dec 25, 2026)
+- New phone page `fire-pit.html` (both cabins): 7 cartoon steps, including no-tools kindling. No hatchet, on purpose.
+- TVs (full.html + light.html, How-to & notes): the fire pit card's "Video coming soon" pill is now a QR to that page, with new
+  text (2 logs, starter and kindling, 2 logs across). Card padding cut to 1px so all 4 cards fit at Windy.
+- Leave with the firewood: fire starters, long lighter, gloves, poker, water bucket.
