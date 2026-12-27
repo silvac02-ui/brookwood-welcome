@@ -21,7 +21,7 @@ CHROME=chromium; apt-cache show chromium >/dev/null 2>&1 || CHROME=chromium-brow
 ZERO=no; [ "$(awk '/MemTotal/{print $2}' /proc/meminfo)" -lt 900000 ] && ZERO=yes
 # Pi Zero 2 W: Chromium never managed a page in 415 MB. Cog (WPE WebKit, made for small kiosk screens) runs the real
 # bedroom page fine (tested on Brookwood-tv-master Dec 25, 2026), drawing straight to the TV with no desktop.
-if [ "$ZERO" = yes ]; then apt-get install -y -qq cog v4l-utils python3-evdev curl >/dev/null
+if [ "$ZERO" = yes ]; then apt-get install -y -qq cog v4l-utils python3-evdev curl gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-alsa >/dev/null
 else apt-get install -y -qq "$CHROME" v4l-utils python3-evdev >/dev/null; fi
 DESKTOP=no; [ -e /usr/bin/labwc ] || [ -e /usr/bin/wayfire ] && DESKTOP=yes
 # Under 1 GB of RAM (Pi Zero 2 W): never run the desktop, even if the card has it. The desktop eats memory and

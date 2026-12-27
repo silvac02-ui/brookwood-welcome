@@ -320,6 +320,21 @@ def add_netqr(s):
            '<span>Want to shoot hoops? Unhook the net from the hoop pole and clip it to the yellow post.</span></div>' + qr + '</div>')
     return s[:m.start()] + new + s[m.end():]
 
+# Dec 27, 2026 "sound-v1": soft original ambient music (warm chords, soft piano, forest hush, distant birds)
+# on both cabins' welcome screens. Quiet volume, fades in, off 10 PM - 8 AM. Files: tv/live/serene.ogg / .m4a.
+SOUND_MARK = 'sound-v1'
+SOUND_HTML = r"""<!-- sound-v1 --><audio id="amb" loop preload="auto"><source src="serene.ogg" type="audio/ogg; codecs=opus"><source src="serene.m4a" type="audio/mp4"></audio>
+<script>(function(){const a=document.getElementById('amb');if(!a)return;const MAX=.35;a.volume=0;let fade=null;
+ const want=()=>{const h=new Date().getHours();return h>=8&&h<22};
+ const ramp=(to,ms)=>{clearInterval(fade);const st=a.volume,t0=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);a.volume=st+(to-st)*k;if(k>=1){clearInterval(fade);if(to===0)a.pause()}},100)};
+ const check=()=>{if(want()){if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}ramp(MAX,5000)}else if(!a.paused)ramp(0,5000)};
+ check();setInterval(check,60000)})();</script>
+"""
+def add_sound(s):
+    if SOUND_MARK in s:
+        return s
+    return s.replace('</body>', SOUND_HTML + '</body>', 1)
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -336,6 +351,7 @@ def updates(s):
     s = add_polish(s)
     s = add_amen(s)
     s = add_netqr(s)
+    s = add_sound(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')

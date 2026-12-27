@@ -1292,5 +1292,11 @@ frame.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight
 .wifi{position:relative}.wifi .txq svg.rq{box-shadow:0 0 0 5px #2a1a12,0 10px 22px rgba(0,0,0,.45)}
 .wifi .txq b,.wifi .txq span{opacity:1;text-shadow:0 2px 5px rgba(0,0,0,.65)}
 </style><!--/cabart-->
+<!-- sound-v1 --><audio id="amb" loop preload="auto"><source src="serene.ogg" type="audio/ogg; codecs=opus"><source src="serene.m4a" type="audio/mp4"></audio>
+<script>(function(){const a=document.getElementById('amb');if(!a)return;const MAX=.35;a.volume=0;let fade=null;
+ const want=()=>{const h=new Date().getHours();return h>=8&&h<22};
+ const ramp=(to,ms)=>{clearInterval(fade);const st=a.volume,t0=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);a.volume=st+(to-st)*k;if(k>=1){clearInterval(fade);if(to===0)a.pause()}},100)};
+ const check=()=>{if(want()){if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}ramp(MAX,5000)}else if(!a.paused)ramp(0,5000)};
+ check();setInterval(check,60000)})();</script>
 </body>
 </html>

@@ -351,3 +351,10 @@ Windy Valley: front of the cabin (`design/windy_cabin_art.py`). Brookwood: "Cree
 (`design/brookwood_cabin_art.py`, opt3; opt1 front porch and opt2 back decks at night are kept there too).
 The QR keeps its size and solid tile so it still scans.
 Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops both drawings.
+
+## Dec 27 16:50 — "sound-v1" background music on both cabins (all TVs)
+- Original ambient piece (Claude-made, no copyright): slow warm chords + soft piano over a smooth forest hush and
+  distant birds. 72 s seamless loop: tv/live/serene.ogg (Opus, used) + serene.m4a (fallback).
+- Volume 35% of the TV's level, 5 s fade in/out, plays 8 AM - 10 PM only (checked every minute). add_sound() in build_lighter.py.
+- Pi 5 Chromium already had --autoplay-policy=no-user-gesture-required. Zeros (Cog): installer now also installs
+  gstreamer1.0-plugins-base/-good/-alsa. If a Zero is silent, re-run the installer on it. Tested: plays at 3 PM, silent at 11 PM.
