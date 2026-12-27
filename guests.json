@@ -14,7 +14,8 @@
   {
     "name": "Alec",
     "arrive": "2026-12-30",
-    "depart": "2027-01-02"
+    "depart": "2027-01-02",
+    "occasion": "holiday"
   },
   {
     "name": "Andrew",
