@@ -344,3 +344,8 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
   unhook at hoop pole -> clip to yellow post; plus "Back to pickleball" steps).
 - TV How-to item: "Video coming soon" removed, text "Unhook the net from the hoop pole and clip it to the yellow post",
   QR (tv/design/qr_pickleball_net.svg, checked it scans) via add_netqr() in build_lighter.py. Windy only.
+
+## Cartoon cabin behind the "text Jessica" QR (Christian, Dec 27, 2026)
+Windy Valley living-room TV only (`tv/live/full.html?cabin=windy`): a flat cartoon of the real cabin sits behind the QR on
+Wi-Fi & check-out. The QR keeps its size and solid tile so it still scans. Drawing: `design/windy_cabin_art.py`;
+run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops it. Brookwood gets its own once he picks one.
