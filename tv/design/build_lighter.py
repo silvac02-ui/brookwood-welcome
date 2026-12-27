@@ -305,6 +305,21 @@ def add_amen(s):
     m = re.search(r'<div class="tv[^"]*" id="tv">', s)
     return s[:m.end()] + '\n' + a + s[m.end():]
 
+# Dec 27, 2026: Windy How-to "Removing the pickleball net" now has its guide page (pickleball-net.html,
+# animated drone photo + steps) and a QR code, instead of "Video coming soon".
+NETQR_URL = 'https://silvac02-ui.github.io/brookwood-welcome/pickleball-net.html'
+def add_netqr(s):
+    if 'Pickleball net how-to QR code' in s:
+        return s
+    import os
+    m = re.search(r'<div class="fi nq" data-cabin="windy">(<svg.*?</svg>)<div class="ft"><b>Removing the pickleball net <i class="soon">.*?</i></b><span>.*?</span></div></div>', s, re.S)
+    if not m:
+        return s
+    qr = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qr_pickleball_net.svg')).read().strip()
+    new = ('<div class="fi" data-cabin="windy">' + m.group(1) + '<div class="ft"><b>Removing the pickleball net</b>'
+           '<span>Want to shoot hoops? Unhook the net from the hoop pole and clip it to the yellow post.</span></div>' + qr + '</div>')
+    return s[:m.start()] + new + s[m.end():]
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -320,6 +335,7 @@ def updates(s):
     s = checkout_site_qr(s)
     s = add_polish(s)
     s = add_amen(s)
+    s = add_netqr(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')

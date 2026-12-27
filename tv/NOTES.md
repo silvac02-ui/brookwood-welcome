@@ -338,3 +338,9 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 ## Dec 27 00:01 — windy-tv-whitebedroom (Zero 2 W) installed
 - Cog bedroom page (light, cabin=windy). 59.6°C after boot, throttled 0x0, 138 MB available. All 4 bedroom Zeros done.
 - Left: Monday cables for the Pi 5s (basement, Windy living), Brookwood living room after its case.
+
+## Dec 27 00:40 — Windy How-to: "Removing the pickleball net" now has a QR
+- New guest page pickleball-net.html (owner's drone photo pickleball-net-court.jpg + animated arrows:
+  unhook at hoop pole -> clip to yellow post; plus "Back to pickleball" steps).
+- TV How-to item: "Video coming soon" removed, text "Unhook the net from the hoop pole and clip it to the yellow post",
+  QR (tv/design/qr_pickleball_net.svg, checked it scans) via add_netqr() in build_lighter.py. Windy only.
