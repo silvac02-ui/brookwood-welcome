@@ -330,3 +330,7 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 - Windy: Pickleball, Hoops, Putting, Hot Tub. Brookwood (NO pickleball): Hoops, Putting, Game Room (arcade + pool table; NO ping pong or air hockey since Dec 26),
   Creek (stone skipping), Hot Tub, Outdoor Movies (pergola + screen showing our own brown pup in a red bandana chasing a blue songbird; theater is planned/coming).
 - Drawings: tv/design/amenities.html; inserted by add_amen() in build_lighter.py (marker amen-v1).
+
+## Dec 26 23:42 — windy-tv-master (Zero 2 W) installed
+- Cog bedroom page (light, cabin=windy) + remote work. 63.4°C right after boot, throttled 0x0, 122 MB available.
+- Left: windy-tv-whitebedroom (Zero); Monday cables for Pi 5s.
