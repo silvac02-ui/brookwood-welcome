@@ -334,3 +334,7 @@ Rail Bikes. Windy: Papa John's, Mineral Springs Trail, Curtis Switch, Expedition
 ## Dec 26 23:42 — windy-tv-master (Zero 2 W) installed
 - Cog bedroom page (light, cabin=windy) + remote work. 63.4°C right after boot, throttled 0x0, 122 MB available.
 - Left: windy-tv-whitebedroom (Zero); Monday cables for Pi 5s.
+
+## Dec 27 00:01 — windy-tv-whitebedroom (Zero 2 W) installed
+- Cog bedroom page (light, cabin=windy). 59.6°C after boot, throttled 0x0, 138 MB available. All 4 bedroom Zeros done.
+- Left: Monday cables for the Pi 5s (basement, Windy living), Brookwood living room after its case.
