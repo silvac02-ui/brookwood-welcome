@@ -64,6 +64,8 @@ After=network-online.target
 Wants=network-online.target
 [Service]
 ExecStartPre=/bin/sh -c 'for i in \$(seq 30); do getent hosts silvac02-ui.github.io >/dev/null && exit 0; sleep 2; done; exit 0'
+# the Zero has no clock battery: wait for the real time, then drop Cog's saved copy so it always loads the newest page
+ExecStartPre=/bin/sh -c 'for i in \$(seq 30); do [ "\$(timedatectl show -p NTPSynchronized --value)" = yes ] && break; sleep 2; done; rm -rf /root/.cache/cog /root/.local/share/cog; exit 0'
 ExecStart=/usr/bin/cog --platform=drm '$URL'
 Restart=always
 RestartSec=5

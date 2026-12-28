@@ -386,3 +386,11 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 28 13:02 — griddle cook wears a chef hat; new "Fire Pit & S’mores" scene (two people on logs toasting marshmallows that turn golden, flickering fire, sparks). Both cabins, right after Griddle.
 
 ## Dec 28 13:10 — Hoops scene: 10 s = two jump shots, then he dribbles in and dunks (hangs on the rim). Each amenity scene now restarts from the beginning when it appears. Generator: scripts/make_hoops.py (session copy).
+
+## Dec 28 15:20 — chase-v4 + Zero stale-page fix
+- Deer/bear chase: both fade into the forest before the amenities corner and come back out of the forest
+  (no more crossing the amenities or the remote hints). Deer spot moved to x 960.
+- A Brookwood Zero still showed this morning's page (sliding fireflies, no deer/griddle/s'mores). Cause: Cog keeps a saved
+  copy, and the Zero has no clock battery, so right after boot its clock is hours behind and the saved copy looks "fresh".
+  Installer now waits for the real time (NTP) and deletes Cog's saved copy before every start. Re-run the installer on
+  each Zero once to get this.
