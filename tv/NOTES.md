@@ -372,3 +372,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
   Brookwood living room/basement drinks from the creek with ripples; bedroom pages graze (no creek there). Darker at night.
 - Fireflies (.fly) hidden everywhere. Bug fixed: the birds' animation was also named "fly", which made the fireflies
   slide across the screen; birds now use "birdfly".
+
+## Dec 28 12:25 — birds moved to the open sky in the middle (between the welcome and weather cards), away from the Christmas lights at the top. 36 s glide loop.
