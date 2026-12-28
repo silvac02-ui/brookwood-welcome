@@ -347,8 +347,11 @@ def add_birds(s):
 # Dec 28, 2026 "deer-v1": small deer at the bottom near the treeline; grazes (Windy) / drinks from the creek
 # with ripples (Brookwood) every 14 s. Darker at night. tv/design/deer.html. All TVs.
 def add_deer(s):
-    if 'deer-v1' in s:
+    # Dec 28 12:50: the deer is now "chase-v2": it grazes, a bear wanders in and chases it off, the deer
+    # escapes and walks back (18 s loop). Same file tv/design/deer.html.
+    if 'chase-v2' in s:
         return s
+    s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- deer-v1.*?\)\}\)\(\)</script>', '', s, flags=re.S)
     import os
     d = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deer.html')).read()
     if 'lighter graphics (Pi Zero' in s:   # bedroom page has no creek at the bottom: graze on grass at both cabins
