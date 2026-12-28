@@ -378,3 +378,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 28 12:40 — "santa-v2": Christmas sleigh redrawn (Santa in red suit/hat/beard, red sleigh, gift sack, 2 brown reindeer in front). tv/design/sleigh.svg, fix_santa() in build_lighter.py.
 
 ## Dec 28 12:52 — "chase-v2" replaces the grazing deer on all TVs (both cabins): deer grazes ~4 s, bear walks in, deer bolts left, bear runs after (smooth leg gallop, same ground line), deer escapes and walks back. 18 s loop. tv/design/deer.html. Darker at night.
+
+## Dec 28 12:58 — "chase-v3": deer grazes ~5 s (0.5-5.4 s) before the bear comes; same spot as before. Head/leg timeline (SMIL) restarted together with the movement (CSS) so they stay in step. Generator: scripts/make_chase.py (session copy).
