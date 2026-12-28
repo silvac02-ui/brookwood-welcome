@@ -394,3 +394,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
   copy, and the Zero has no clock battery, so right after boot its clock is hours behind and the saved copy looks "fresh".
   Installer now waits for the real time (NTP) and deletes Cog's saved copy before every start. Re-run the installer on
   each Zero once to get this.
+
+## Dec 28 15:58 — chase-v5: when the bear walks in, the deer looks back over its shoulder, jumps with its tail up (startled), then bolts; it now fades out closer to the amenities corner (~x 450). Bear runs a little farther too.
