@@ -344,20 +344,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
   <div class="sky day"></div><div class="sky dusk"></div><div class="sky night"></div>
   <div class="stars"><div id="stars"></div><i class="shoot"></i><i class="shoot s2"></i></div>
-  <div class="meteors"></div><!-- birds-v1 --><style>
+  <div class="meteors"></div><!-- birds-v1 (v2 size) --><style>
 .flock{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .t-night .flock{display:none}
-.flock .b{position:absolute;left:-80px;width:56px;height:23px;animation:fly 38s linear infinite}
+.flock .b{position:absolute;left:-80px;width:112px;height:46px;animation:fly 38s linear infinite}
 .flock .b svg{width:100%;height:100%;overflow:visible}
-.flock .b path{fill:none;stroke:#2c3a40;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.flock .b path{fill:none;stroke:#2c3a40;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .flock .b .w{transform-origin:50% 60%;animation:flap .7s ease-in-out infinite}
 @keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}
 @keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(560px,-18px)}50%{transform:translate(1080px,10px)}75%{transform:translate(1560px,-12px)}100%{transform:translate(2080px,6px)}}
 </style>
 <div class="flock" aria-hidden="true">
- <div class="b" style="top:30px;animation-delay:-14s"><svg viewBox="0 0 34 14"><path class="w" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
- <div class="b" style="top:62px;left:-130px;width:46px;height:19px;animation-delay:-14.6s"><svg viewBox="0 0 34 14"><path class="w" style="animation-delay:-.25s" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
- <div class="b" style="top:18px;left:-170px;width:40px;height:16px;animation-delay:-15.1s"><svg viewBox="0 0 34 14"><path class="w" style="animation-delay:-.45s" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
+ <div class="b" style="top:10px;animation-delay:-14s"><svg viewBox="0 0 34 14"><path class="w" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
+ <div class="b" style="top:36px;left:-150px;width:92px;height:38px;animation-delay:-14.6s"><svg viewBox="0 0 34 14"><path class="w" style="animation-delay:-.25s" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
+ <div class="b" style="top:2px;left:-230px;width:80px;height:33px;animation-delay:-15.1s"><svg viewBox="0 0 34 14"><path class="w" style="animation-delay:-.45s" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
 </div>
 <div class="moon"><i></i><i></i><i></i></div>
   <div class="sun"></div>

@@ -364,3 +364,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
   hidden at night. tv/design/birds.html, add_birds() in build_lighter.py. All TVs, both cabins.
 - Cartoon cabin behind the text-Jessica QR now also on the bedroom pages: add_cabin_art.py writes full.html AND light.html
   (and no longer adds extra spaces on re-runs). Rebuild order: build_lighter.py, then add_cabin_art.py.
+
+## Dec 28 08:40 — birds doubled (112/92/80 px), tops 10/36/2 px so they fly above the cards.
