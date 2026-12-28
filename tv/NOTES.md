@@ -382,3 +382,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 28 12:58 — "chase-v3": deer grazes ~5 s (0.5-5.4 s) before the bear comes; same spot as before. Head/leg timeline (SMIL) restarted together with the movement (CSS) so they stay in step. Generator: scripts/make_chase.py (session copy).
 
 ## Dec 28 13:00 — Griddle amenity scene added (stick figure flipping burgers on the flat-top, steam rising). Windy: after Hot Tub. Brookwood: before Outdoor Movies. tv/design/amenities.html.
+
+## Dec 28 13:02 — griddle cook wears a chef hat; new "Fire Pit & S’mores" scene (two people on logs toasting marshmallows that turn golden, flickering fire, sparks). Both cabins, right after Griddle.
