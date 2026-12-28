@@ -349,8 +349,10 @@ def add_birds(s):
 def add_deer(s):
     # Dec 28 12:50: the deer is now "chase-v2": it grazes, a bear wanders in and chases it off, the deer
     # escapes and walks back (18 s loop). Same file tv/design/deer.html.
-    if 'chase-v6' in s:
+    if 'chase-v8' in s:
         return s
+    s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v7.*?\}\}\)\(\)</script>', '', s, flags=re.S)
+    s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v6.*?\}\}\)\(\)</script>', '', s, flags=re.S)
     s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v5.*?\}\}\)\(\)</script>', '', s, flags=re.S)
     s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v4.*?\}\}\)\(\)</script>', '', s, flags=re.S)
     s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v3.*?\}\}\)\(\)</script>', '', s, flags=re.S)
