@@ -384,3 +384,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 28 13:00 — Griddle amenity scene added (stick figure flipping burgers on the flat-top, steam rising). Windy: after Hot Tub. Brookwood: before Outdoor Movies. tv/design/amenities.html.
 
 ## Dec 28 13:02 — griddle cook wears a chef hat; new "Fire Pit & S’mores" scene (two people on logs toasting marshmallows that turn golden, flickering fire, sparks). Both cabins, right after Griddle.
+
+## Dec 28 13:10 — Hoops scene: 10 s = two jump shots, then he dribbles in and dunks (hangs on the rim). Each amenity scene now restarts from the beginning when it appears. Generator: scripts/make_hoops.py (session copy).
