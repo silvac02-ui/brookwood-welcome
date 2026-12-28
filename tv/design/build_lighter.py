@@ -355,6 +355,19 @@ def add_deer(s):
         d = d.replace('</style>', '.deer .rip{display:none}.c-brook .deer .tuft{display:inline}</style>', 1)
     return s.replace('</body>', '<script>(function(){var t=document.getElementById("tv");if(t)t.insertAdjacentHTML("beforeend",' + __import__('json').dumps(d) + ')})()</script></body>', 1)
 
+# Dec 28, 2026 "santa-v2": the Christmas sleigh is now a real Santa (red suit, white beard, hat, gift sack)
+# in a red sleigh with gold runners, pulled by two brown reindeer in front. Drawing: tv/design/sleigh.svg.
+def fix_santa(s):
+    if 'santa-v2' in s:
+        return s
+    import os, json
+    g = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sleigh.svg')).read()
+    m = re.search(r"const SLEIGH=svgw\(420,90,.*?'<circle cx=\"306\" cy=\"12\" r=\"5\" fill=\"#d63a2f\"/>'\);", s, re.S)
+    if not m:
+        return s
+    new = "const SLEIGH=/*santa-v2*/svgw(420,100," + json.dumps(g) + ",'0 -10 420 100');"
+    return s[:m.start()] + new + s[m.end():]
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -374,6 +387,7 @@ def updates(s):
     s = add_sound(s)
     s = add_birds(s)
     s = add_deer(s)
+    s = fix_santa(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')

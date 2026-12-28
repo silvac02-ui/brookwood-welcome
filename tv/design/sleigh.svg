@@ -1,0 +1,38 @@
+<g>
+<g transform="translate(400,0) scale(-1,1)">
+ <path d="M226 32q-2 26 12 30h112q14 0 18-16l4-20q-26 8-44 2-24 8-56 0-20 6-46 4z" fill="#c8312a" stroke="#8f1f18" stroke-width="2"/>
+ <path d="M232 42h128" stroke="#f2c464" stroke-width="3"/>
+ <path d="M222 70h146q14 0 18-10" stroke="#d9b45a" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <path d="M246 62v8M342 62v8" stroke="#d9b45a" stroke-width="3"/>
+ <path d="M318 36q-10-26 14-30 22 2 18 30z" fill="#8a6a3c"/><path d="M330 8q2-6 8-4" stroke="#5e4523" stroke-width="2" fill="none"/>
+ <rect x="296" y="20" width="16" height="14" rx="2" fill="#2f8f5b"/><path d="M304 20v14M296 26h16" stroke="#f2c464" stroke-width="2"/>
+ <path d="M262 34q2-18 18-18t18 18z" fill="#c8312a"/>
+ <path d="M258 34h44" stroke="#f6f0e2" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="280" cy="10" r="8" fill="#f2d2b5"/>
+ <path d="M271 11q9 16 18 0q-1 9-9 12-8-3-9-12z" fill="#fbfaf6"/>
+ <path d="M276 11q4 3 8 0" stroke="#fbfaf6" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="277" cy="8" r="1.2" fill="#222"/><circle cx="284" cy="8" r="1.2" fill="#222"/>
+ <circle cx="280.5" cy="11" r="1.8" fill="#e8a08a"/>
+ <path d="M271 5q8-14 19-3 4 4 8 10" fill="#c8312a" stroke="#c8312a" stroke-width="2"/>
+ <path d="M270 6q10-5 20 0" stroke="#fbfaf6" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="299" cy="13" r="3.4" fill="#fbfaf6"/>
+ <path d="M266 22q-14 4-36 16" stroke="#c8312a" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="230" cy="38" r="3" fill="#fbfaf6"/>
+</g>
+<g transform="translate(200,0)">
+ <g id="rd">
+  <path d="M22 52q4-12 20-13h22q12 1 15 9l2 6q-2 6-10 7H35q-11 0-13-9z" fill="#8a5a33"/>
+  <path d="M30 58l-6 18M38 60l-2 18M66 60l6 17M73 58l9 15" stroke="#5e3b20" stroke-width="3.4" stroke-linecap="round"><animate attributeName="d" values="M30 58l-6 18M38 60l-2 18M66 60l6 17M73 58l9 15;M30 58l4 17M38 60l-8 16M66 60l-2 18M73 58l2 18;M30 58l-6 18M38 60l-2 18M66 60l6 17M73 58l9 15" dur=".6s" repeatCount="indefinite"/></path>
+  <path d="M74 46q6-12 10-18l7 2q-2 8-9 17z" fill="#8a5a33"/>
+  <ellipse cx="91" cy="28" rx="9" ry="6" fill="#8a5a33" transform="rotate(-12 91 28)"/>
+  <circle cx="99" cy="27" r="2.2" fill="#2a1a10"/>
+  <circle cx="90" cy="25" r="1.3" fill="#111"/>
+  <path d="M85 22q-4-8-10-10M80 15l-5 1M88 22q0-9 4-13M91 12l4-2" stroke="#d9c6a1" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M22 50q-5-2-6 3" stroke="#f6f0e2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 41h18" stroke="#c8312a" stroke-width="3"/><circle cx="68" cy="41" r="2" fill="#f2c464"/>
+ </g>
+ <use href="#rd" x="98"/>
+ <path d="M96 44h32" stroke="#d9b45a" stroke-width="1.8"/>
+</g>
+ <path d="M170 38q50-6 88 3" stroke="#5e3b20" stroke-width="1.4" fill="none"/>
+</g>

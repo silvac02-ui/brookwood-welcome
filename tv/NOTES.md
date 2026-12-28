@@ -374,3 +374,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
   slide across the screen; birds now use "birdfly".
 
 ## Dec 28 12:25 — birds moved to the open sky in the middle (between the welcome and weather cards), away from the Christmas lights at the top. 36 s glide loop.
+
+## Dec 28 12:40 — "santa-v2": Christmas sleigh redrawn (Santa in red suit/hat/beard, red sleigh, gift sack, 2 brown reindeer in front). tv/design/sleigh.svg, fix_santa() in build_lighter.py.
