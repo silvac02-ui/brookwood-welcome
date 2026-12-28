@@ -396,3 +396,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
   each Zero once to get this.
 
 ## Dec 28 15:58 — chase-v5: when the bear walks in, the deer looks back over its shoulder, jumps with its tail up (startled), then bolts; it now fades out closer to the amenities corner (~x 450). Bear runs a little farther too.
+
+## Dec 28 16:03 — chase-v6: while the deer looks back it trembles, its eye goes wide and a gold "!" with alarm lines pops above its head.
