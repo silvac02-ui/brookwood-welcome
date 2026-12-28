@@ -366,3 +366,9 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
   (and no longer adds extra spaces on re-runs). Rebuild order: build_lighter.py, then add_cabin_art.py.
 
 ## Dec 28 08:40 — birds doubled (112/92/80 px), tops 10/36/2 px so they fly above the cards.
+
+## Dec 28 08:45 — deer added, fireflies removed (owner)
+- "deer-v1" (tv/design/deer.html, add_deer()): small deer at the bottom by the treeline, all TVs. Windy grazes on grass;
+  Brookwood living room/basement drinks from the creek with ripples; bedroom pages graze (no creek there). Darker at night.
+- Fireflies (.fly) hidden everywhere. Bug fixed: the birds' animation was also named "fly", which made the fireflies
+  slide across the screen; birds now use "birdfly".

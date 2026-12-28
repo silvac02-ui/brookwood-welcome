@@ -344,6 +344,17 @@ def add_birds(s):
     i = s.index('<div class="moon">')
     return s[:i] + b + s[i:]
 
+# Dec 28, 2026 "deer-v1": small deer at the bottom near the treeline; grazes (Windy) / drinks from the creek
+# with ripples (Brookwood) every 14 s. Darker at night. tv/design/deer.html. All TVs.
+def add_deer(s):
+    if 'deer-v1' in s:
+        return s
+    import os
+    d = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deer.html')).read()
+    if 'lighter graphics (Pi Zero' in s:   # bedroom page has no creek at the bottom: graze on grass at both cabins
+        d = d.replace('</style>', '.deer .rip{display:none}.c-brook .deer .tuft{display:inline}</style>', 1)
+    return s.replace('</body>', '<script>(function(){var t=document.getElementById("tv");if(t)t.insertAdjacentHTML("beforeend",' + __import__('json').dumps(d) + ')})()</script></body>', 1)
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -362,6 +373,7 @@ def updates(s):
     s = add_netqr(s)
     s = add_sound(s)
     s = add_birds(s)
+    s = add_deer(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')

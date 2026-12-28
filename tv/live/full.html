@@ -344,15 +344,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 
   <div class="sky day"></div><div class="sky dusk"></div><div class="sky night"></div>
   <div class="stars"><div id="stars"></div><i class="shoot"></i><i class="shoot s2"></i></div>
-  <div class="meteors"></div><!-- birds-v1 (v2 size) --><style>
+  <div class="meteors"></div><!-- birds-v1 (v3) --><style>
 .flock{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
 .t-night .flock{display:none}
-.flock .b{position:absolute;left:-80px;width:112px;height:46px;animation:fly 38s linear infinite}
+.flock .b{position:absolute;left:-80px;width:112px;height:46px;animation:birdfly 38s linear infinite}
 .flock .b svg{width:100%;height:100%;overflow:visible}
 .flock .b path{fill:none;stroke:#2c3a40;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
 .flock .b .w{transform-origin:50% 60%;animation:flap .7s ease-in-out infinite}
 @keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.55)}}
-@keyframes fly{0%{transform:translate(0,0)}25%{transform:translate(560px,-18px)}50%{transform:translate(1080px,10px)}75%{transform:translate(1560px,-12px)}100%{transform:translate(2080px,6px)}}
+@keyframes birdfly{0%{transform:translate(0,0)}25%{transform:translate(560px,-18px)}50%{transform:translate(1080px,10px)}75%{transform:translate(1560px,-12px)}100%{transform:translate(2080px,6px)}}
+.fly{display:none!important} /* fireflies removed Dec 28 (owner) */
 </style>
 <div class="flock" aria-hidden="true">
  <div class="b" style="top:10px;animation-delay:-14s"><svg viewBox="0 0 34 14"><path class="w" d="M1 5 Q9 -1 17 8 Q25 -1 33 5"/></svg></div>
@@ -1308,7 +1309,7 @@ frame.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight
  const ramp=(to,ms)=>{clearInterval(fade);const st=a.volume,t0=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);a.volume=st+(to-st)*k;if(k>=1){clearInterval(fade);if(to===0)a.pause()}},100)};
  const check=()=>{if(want()){if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}ramp(MAX,5000)}else if(!a.paused)ramp(0,5000)};
  check();setInterval(check,60000)})();</script>
-  <!--cabart--><style>
+  <script>(function(){var t=document.getElementById("tv");if(t)t.insertAdjacentHTML("beforeend","<!-- deer-v1 --><style>\n.deer{position:absolute;left:1060px;top:958px;width:126px;height:105px;pointer-events:none;z-index:4}\n.c-brook .deer .tuft{display:none}.c-windy .deer .rip{display:none}\n.deer svg{width:100%;height:100%;overflow:visible}\n.t-night .deer{filter:brightness(.45)}\n</style>\n<div class=\"deer\" aria-hidden=\"true\"><svg viewBox=\"0 0 120 100\">\n <g class=\"tuft\" fill=\"#4f8a4a\"><path d=\"M8 96l3-9 2 9zM14 96l2-7 3 7zM30 96l2-8 2 8zM100 96l2-7 2 7z\"/></g>\n<g class=\"rip\" fill=\"none\" stroke=\"#cfeaf3\" stroke-width=\"1.4\">\n  <ellipse cx=\"22\" cy=\"93\" rx=\"2\" ry=\".8\"><animate attributeName=\"rx\" values=\"0;0;14;14\" keyTimes=\"0;.24;.36;1\" dur=\"14s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;.24;.25;.38;1\" dur=\"14s\" repeatCount=\"indefinite\"/></ellipse>\n  <ellipse cx=\"22\" cy=\"93\" rx=\"2\" ry=\".8\"><animate attributeName=\"rx\" values=\"0;0;14;14\" keyTimes=\"0;.44;.56;1\" dur=\"14s\" repeatCount=\"indefinite\"/><animate attributeName=\"opacity\" values=\"0;0;1;0;0\" keyTimes=\"0;.44;.45;.58;1\" dur=\"14s\" repeatCount=\"indefinite\"/></ellipse>\n </g>\n <g stroke-linecap=\"round\">\n  <path d=\"M46 58l-3 37M53 60l1 35M84 58l3 37M91 56l3 39\" stroke=\"#7a4c2c\" stroke-width=\"4.2\"/>\n  <path d=\"M43 92v3M54 92v3M87 92v3M94 92v3\" stroke=\"#3a2416\" stroke-width=\"4.4\"/>\n </g>\n <ellipse cx=\"69\" cy=\"50\" rx=\"30\" ry=\"14\" fill=\"#9a6337\"/>\n <ellipse cx=\"69\" cy=\"57\" rx=\"22\" ry=\"6\" fill=\"#c89a6c\" opacity=\".7\"/>\n <g><ellipse cx=\"99\" cy=\"44\" rx=\"4\" ry=\"6\" fill=\"#9a6337\"/><ellipse cx=\"100\" cy=\"47\" rx=\"2.6\" ry=\"4\" fill=\"#f6f0e2\"/>\n  <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 98 40;0 98 40;-25 98 40;10 98 40;0 98 40;0 98 40\" keyTimes=\"0;.76;.78;.8;.82;1\" dur=\"14s\" repeatCount=\"indefinite\"/></g>\n <g>\n  <path d=\"M40 54 L20 20 L29 13 L54 46 Z\" fill=\"#9a6337\"/>\n  <ellipse cx=\"16\" cy=\"16\" rx=\"11\" ry=\"6.5\" fill=\"#9a6337\" transform=\"rotate(-20 16 16)\"/>\n  <ellipse cx=\"6.5\" cy=\"20\" rx=\"3\" ry=\"2.6\" fill=\"#3a2416\"/>\n  <circle cx=\"14\" cy=\"12.5\" r=\"1.6\" fill=\"#1d120b\"/>\n  <g><ellipse cx=\"27\" cy=\"6\" rx=\"3\" ry=\"7.5\" fill=\"#8a5730\" transform=\"rotate(35 27 6)\"/>\n   <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 25 11;0 25 11;18 25 11;0 25 11;0 25 11\" keyTimes=\"0;.05;.07;.09;1\" dur=\"14s\" repeatCount=\"indefinite\"/></g>\n  <animateTransform attributeName=\"transform\" type=\"rotate\" values=\"0 46 50;0 46 50;-100 46 50;-95 46 50;-101 46 50;-95 46 50;-100 46 50;0 46 50;0 46 50\" keyTimes=\"0;.14;.22;.32;.42;.52;.62;.7;1\" dur=\"14s\" repeatCount=\"indefinite\" calcMode=\"spline\" keySplines=\"0 0 1 1;.4 0 .2 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .2 1;0 0 1 1\"/>\n </g>\n</svg></div>\n")})()</script>  <!--cabart--><style>
   .cabart{position:absolute;right:-40px;top:-34px;width:540px;height:calc(100% + 68px);border-radius:0 28px 28px 0;-webkit-mask:linear-gradient(90deg,transparent 0,#000 11%);mask:linear-gradient(90deg,transparent 0,#000 11%)}
   .wifi{position:relative}.wifi .txq svg.rq{box-shadow:0 0 0 5px #2a1a12,0 10px 22px rgba(0,0,0,.45)}
   .wifi .txq b,.wifi .txq span{opacity:1;text-shadow:0 2px 5px rgba(0,0,0,.65)}
