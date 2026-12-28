@@ -335,6 +335,15 @@ def add_sound(s):
         return s
     return s.replace('</body>', SOUND_HTML + '</body>', 1)
 
+# Dec 28, 2026 "birds-v1": three birds flap slowly across the top of the sky, behind the cards (day only). All TVs.
+def add_birds(s):
+    if 'birds-v1' in s:
+        return s
+    import os
+    b = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'birds.html')).read()
+    i = s.index('<div class="moon">')
+    return s[:i] + b + s[i:]
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -352,6 +361,7 @@ def updates(s):
     s = add_amen(s)
     s = add_netqr(s)
     s = add_sound(s)
+    s = add_birds(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1
         s = s.replace('</body>', ORN + '</body>')

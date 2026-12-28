@@ -358,3 +358,9 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 - Volume 35% of the TV's level, 5 s fade in/out, plays 8 AM - 10 PM only (checked every minute). add_sound() in build_lighter.py.
 - Pi 5 Chromium already had --autoplay-policy=no-user-gesture-required. Zeros (Cog): installer now also installs
   gstreamer1.0-plugins-base/-good/-alsa. If a Zero is silent, re-run the installer on it. Tested: plays at 3 PM, silent at 11 PM.
+
+## Dec 28 08:10 — birds + cabin picture on all TVs
+- "birds-v1": three birds (56/46/40 px) flap slowly across the top of the sky behind the cards, ~38 s per crossing,
+  hidden at night. tv/design/birds.html, add_birds() in build_lighter.py. All TVs, both cabins.
+- Cartoon cabin behind the text-Jessica QR now also on the bedroom pages: add_cabin_art.py writes full.html AND light.html
+  (and no longer adds extra spaces on re-runs). Rebuild order: build_lighter.py, then add_cabin_art.py.
