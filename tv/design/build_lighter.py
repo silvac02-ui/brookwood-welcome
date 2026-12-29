@@ -379,6 +379,12 @@ def fix_santa(s):
     new = "const SLEIGH=/*santa-v2*/svgw(420,100," + json.dumps(g) + ",'0 -10 420 100');"
     return s[:m.start()] + new + s[m.end():]
 
+# Dec 29, 2026: owner removed the creek (water) strip at the bottom of the Brookwood screens. All TVs.
+def no_creek(s):
+    if 'no-creek-v1' in s:
+        return s
+    return s.replace('</body>', '<style>/* no-creek-v1 */.c-brook .creek{display:none!important}</style></body>', 1)
+
 def updates(s):
     s = re.sub(r'\$20(?!\d)', '$10', s)          # Share & get $10 (was $20)
     # Dec 25, 2026: "Happy Holidays" capitalized, and its i wears an ornament instead of a dot
@@ -398,6 +404,7 @@ def updates(s):
     s = add_sound(s)
     s = add_birds(s)
     s = add_deer(s)
+    s = no_creek(s)
     s = fix_santa(s)
     if ORN_MARK not in s:
         assert s.count('</body>') == 1

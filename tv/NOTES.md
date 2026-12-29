@@ -408,3 +408,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 28 19:00 — Brookwood-tv-Basement: new UGREEN micro-HDMI cable into HDMI 1 + installer re-run -> remote works (one step per press). Flirc no longer needed for it.
 
 ## Dec 29 06:08 — owner: ALL TV Pis re-installed with the latest installer (remote fix, Zero stale-page fix, audio packages). Remotes OK. Next: Jan 2 cabin install (Wi-Fi at each cabin; Windy e-paper IP in /etc/windy-sign.conf).
+
+## Dec 29 09:20 — Brookwood creek/water strip at the bottom removed on all TVs (no_creek(), marker no-creek-v1). The creek in the cartoon cabin picture is kept.
