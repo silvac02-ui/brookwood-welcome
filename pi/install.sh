@@ -67,9 +67,14 @@ cat > /etc/systemd/system/windy-sign.service <<EOF
 Description=Update the Windy Valley e-paper sign
 After=network-online.target windy-sign-web.service
 Wants=network-online.target
+# Dec 29, 2026: if the screen is asleep and the push fails, try again every 15 minutes (up to 8 times)
+StartLimitIntervalSec=3h
+StartLimitBurst=8
 [Service]
 Type=oneshot
 ExecStart=$DIR/windy-sign.sh
+Restart=on-failure
+RestartSec=15min
 EOF
 # 5:00 am (morning weather), 10:05 am (after checkout: next guest), 4:00 pm (weather refresh)
 cat > /etc/systemd/system/windy-sign.timer <<EOF

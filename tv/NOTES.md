@@ -410,3 +410,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 29 06:08 — owner: ALL TV Pis re-installed with the latest installer (remote fix, Zero stale-page fix, audio packages). Remotes OK. Next: Jan 2 cabin install (Wi-Fi at each cabin; Windy e-paper IP in /etc/windy-sign.conf).
 
 ## Dec 29 09:20 — Brookwood creek/water strip at the bottom removed on all TVs (no_creek(), marker no-creek-v1). The creek in the cartoon cabin picture is kept.
+
+## Dec 29 11:30 — e-paper sign: 10:05 update failed (screen asleep, no retry). install.sh now retries a failed push every 15 min, up to 8 times. Existing Pis: add the drop-in /etc/systemd/system/windy-sign.service.d/retry.conf (command given to owner).
