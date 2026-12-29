@@ -414,3 +414,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 29 11:30 — e-paper sign: 10:05 update failed (screen asleep, no retry). install.sh now retries a failed push every 15 min, up to 8 times. Existing Pis: add the drop-in /etc/systemd/system/windy-sign.service.d/retry.conf (command given to owner).
 
 ## Dec 29 17:16 — Brookwood-tv-Livingroom (Pi 5, passive case) all-day temp log 06:20-17:10: steady 52.7-56.0 C, throttled 0x0 the whole day. Passive case is fine.
+
+## Dec 29 17:47 — Brookwood-tv-Livingroom: magnetic USB fan on top of the passive case (high) + official 27W supply: 54 C -> 33.4 C in 30 min, throttled 0x0, 4.99 V in. Good setup for all Pi 5s.
