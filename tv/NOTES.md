@@ -404,3 +404,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 28 17:20 — chase-v9 (30 s loop): after the deer and bear leave, a detailed wild turkey walks out and pecks; a red fox (black socks, white muzzle/chest, dark ear backs, amber eye, banded tail) creeps in; turkey looks back trembling with "!", fox bares its teeth with "GRRR!"; both run and fade before the amenities; deer walks back at 24 s. All TVs. Generator: scripts/make_chase2.py (session copy).
 
 ## Dec 28 17:55 — chase-v10 (42 s loop): permanent small tree at x~1190; after the fox and turkey, a squirrel family comes out: the mother climbs the tree, comes down head-first with two acorns and gives one to each baby; they nibble, then go back behind the tree. Deer returns at 34.5 s. Detailed squirrels (layered bushy tails, ear tufts, cream bellies, whiskers). Generator: scripts/make_chase3.py (session copy).
+
+## Dec 28 19:00 — Brookwood-tv-Basement: new UGREEN micro-HDMI cable into HDMI 1 + installer re-run -> remote works (one step per press). Flirc no longer needed for it.
