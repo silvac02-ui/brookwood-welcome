@@ -5,20 +5,23 @@ src=sys.argv[1]; dst=sys.argv[2]
 s=open(src).read()
 
 # ---- warp definitions: new time t -> original time u ----
-def mkwarp(H,D,rejoin):            # hold at H for D seconds; identity again from new time `rejoin`
+def mkwarp(pts):                   # pts: [(new t, original u)], linear between, jumps allowed (repeat t)
     def w(t):
-        if t<H: return t
-        if t<H+D: return H
-        if t<rejoin: return t-D
-        return t
+        for (t0,u0),(t1,u1) in zip(pts,pts[1:]):
+            if t0<=t<t1: return u0+(u1-u0)*(t-t0)/(t1-t0)
+        return pts[-1][1]
     def fwd(u):                    # original keyTime -> new time (for sparse SMIL)
-        if u<H: return u
-        if u+D<rejoin: return u+D
+        for (t0,u0),(t1,u1) in zip(pts,pts[1:]):
+            if t1>t0 and u1>u0 and u0<=u<u1: return t0+(u-u0)*(t1-t0)/(u1-u0)
+        for (t0,u0),(t1,u1) in zip(pts,pts[1:]):
+            if u0==u==u1: return t0
         return u
     return w,fwd
-W={'dr':mkwarp(6.85,3.00,13.6),'br':mkwarp(8.35,2.60,14.6),
-   'tk':mkwarp(16.85,0.85,20.6),'fx':mkwarp(16.95,1.05,22.6)}
-EMO={'dr':(8.35,9.85),'br':(8.35,9.85),'tk':(16.2,17.7),'fx':(16.2,17.7)}
+W={'dr':mkwarp([(0,0),(6.85,6.85),(9.85,6.85),(13.6,10.6),(13.6,30),(37.5,30),(37.5,34.5),(41.5,39.5),(42,42)]),
+   'br':mkwarp([(0,0),(8.35,8.35),(10.95,8.35),(14.6,12.0),(14.6,20),(42,20)]),
+   'tk':mkwarp([(0,0),(2.8,0),(19.65,16.85),(20.5,16.85),(23.3,19.65),(23.3,30),(42,30)]),
+   'fx':mkwarp([(0,0),(2.8,0),(19.75,16.95),(20.8,16.95),(25.35,21.5),(25.35,30),(42,30)])}
+EMO={'dr':(8.35,9.85),'br':(8.35,9.85),'tk':(19.0,20.5),'fx':(19.0,20.5)}
 OLDEMO={'dr':'0.1429;0.1655','br':'0.1429;0.1655','tk':'0.3714;0.3929','fx':'0.3714;0.3929'}
 KF={'dr':'drM','br':'brM','tk':'tkM','fx':'fxM'}
 
@@ -113,7 +116,6 @@ def sk(lst): return ';'.join('0' if t==0 else ('1' if t>=T else kt(t)) for t in 
 tailk=sk([0,fwd(6.9),fwd(7.0),fwd(10.2),fwd(10.3),T])
 DEER=f'''<div class="dr"><svg viewBox="0 0 120 100"><defs><linearGradient id="dbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f4f2b"/><stop offset=".55" stop-color="#a36a3b"/><stop offset="1" stop-color="#c79766"/></linearGradient></defs><g><animateTransform attributeName="transform" type="translate" values="{trem}" keyTimes="{GRID}" dur="42.0s" calcMode="discrete" repeatCount="indefinite"/>
  <path d="M46 58l-3 37M53 60l1 35M84 58l3 37M91 56l3 39" stroke="#6f4325" stroke-width="4.4" stroke-linecap="round">{anim_d(dlegs)}</path>
- <path d="M46 58l-3 37M53 60l1 35M84 58l3 37M91 56l3 39" stroke="#2a1a10" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0 34 4 100" opacity=".9">{anim_d(dlegs)}</path>
  <path d="M40 50 Q42 36 64 36 Q90 34 99 44 Q103 58 92 63 Q70 68 50 64 Q39 60 40 50Z" fill="url(#dbody)"/>
  <path d="M50 40 Q68 34 92 40" stroke="#6a3f20" stroke-width="2.4" fill="none" opacity=".55"/>
  <ellipse cx="70" cy="61" rx="18" ry="3.6" fill="#efe0c8" opacity=".85"/>

@@ -349,8 +349,9 @@ def add_birds(s):
 def add_deer(s):
     # Dec 28 12:50: the deer is now "chase-v2": it grazes, a bear wanders in and chases it off, the deer
     # escapes and walks back (18 s loop). Same file tv/design/deer.html.
-    if 'chase-v12' in s:
+    if 'chase-v13' in s:
         return s
+    s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v12.*?\}\}\)\(\)</script>', '', s, flags=re.S)
     s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v11.*?\}\}\)\(\)</script>', '', s, flags=re.S)
     s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v10.*?\}\}\)\(\)</script>', '', s, flags=re.S)
     s = re.sub(r'<script>\(function\(\)\{var t=document.getElementById\("tv"\);if\(t\)t.insertAdjacentHTML\("beforeend","<!-- chase-v9.*?\}\}\)\(\)</script>', '', s, flags=re.S)
@@ -366,7 +367,7 @@ def add_deer(s):
     d = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'deer.html')).read()
     if 'lighter graphics (Pi Zero' in s:   # bedroom page has no creek at the bottom: graze on grass at both cabins
         d = d.replace('</style>', '.deer .rip{display:none}.c-brook .deer .tuft{display:inline}</style>', 1)
-    return s.replace('</body>', '<script>(function(){var t=document.getElementById("tv");if(t)t.insertAdjacentHTML("beforeend",' + __import__('json').dumps(d) + ');var c=t&&t.querySelector(".chase");if(c){c.querySelectorAll("svg").forEach(function(v){if(v.setCurrentTime)v.setCurrentTime(0)});c.querySelectorAll(".dr,.br").forEach(function(e){e.style.animation="none";void e.offsetWidth;e.style.animation=""})}})()</script></body>', 1)
+    return s.replace('</body>', '<script>(function(){var t=document.getElementById("tv");if(t)t.insertAdjacentHTML("beforeend",' + __import__('json').dumps(d) + ');var c=t&&t.querySelector(".chase");if(c){c.querySelectorAll("svg").forEach(function(v){if(v.setCurrentTime)v.setCurrentTime(0)});c.querySelectorAll(".dr,.br").forEach(function(e){e.style.animation="none";void e.offsetWidth;e.style.animation=""});var S=c.querySelectorAll("svg"),t0=performance.now();function sy(){var e=(performance.now()-t0)/1000;for(var i=0;i<S.length;i++){var v=S[i];if(v.getCurrentTime&&Math.abs(v.getCurrentTime()-e)>.12)v.setCurrentTime(e)}if(document.getAnimations){var A=document.getAnimations();for(var j=0;j<A.length;j++){var a=A[j],g=a.effect&&a.effect.target;if(g&&c.contains(g)&&Math.abs((a.currentTime||0)-e*1000)>120)a.currentTime=e*1000}}}setInterval(sy,1000)}})()</script></body>', 1)
 
 # Dec 28, 2026 "santa-v2": the Christmas sleigh is now a real Santa (red suit, white beard, hat, gift sack)
 # in a red sleigh with gold runners, pulled by two brown reindeer in front. Drawing: tv/design/sleigh.svg.

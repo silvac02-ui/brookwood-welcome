@@ -166,11 +166,35 @@ CSS=('.chase .pa{position:absolute;left:690px;top:983px;width:60px;height:80px;a
 KFS=kf('rcM',rc_pos)+kf('rfM',sc_fn)+kf('rbM',bag_fn)+''.join(kf(c+'M',mm_fn(td,xd,g)) for c,td,xd,g in MMS)
 s=s.replace('</style>',CSS+KFS+'</style>',1)
 s=s.replace('@@RACCOON@@',FIRE+PEOPLE_HTML+''.join(MM.format(c=c) for c,_,_,_ in MMS)+RC)
-s=s.replace('<!-- chase-v11 -->','<!-- chase-v12 -->',1)
+s=s.replace('<!-- chase-v11 -->','<!-- chase-v13 -->',1)
 open(dst,'w').write(s); print('ok',len(s))
 
 # ---- shrink: collapse repeated frames (same look, much smaller file for the Pi Zero) ----
 s=open(dst).read()
+# ---- move the whole raccoon scene later (after the fox has gone) ----
+OFF=4.0; d=OFF/T
+def rot_kf(m):
+    name,body=m.group(1),m.group(2)
+    fr=[(float(p),v) for p,v in re.findall(r'([\d.]+)%\{([^}]*)\}',body)]
+    wrap=(1-d)*100
+    vw=[v for p,v in fr if p<=wrap+1e-6][-1]
+    nf=sorted(((p+OFF/T*100)%100,v) for p,v in fr if p<100-1e-6)
+    nf=[(0.0,vw)]+[f for f in nf if f[0]>0]+[(100.0,vw)]
+    return '@keyframes '+name+'{'+''.join(f'{p:.3f}%{{{v}}}' for p,v in nf)+'}'
+s=re.sub(r'@keyframes (rcM|rfM|rbM|mm1M|mm2M|mm3M)\{((?:[\d.]+%\{[^}]*\})+)\}',rot_kf,s)
+def rot_smil(tag):
+    if 'dur="42.0s"' not in tag: return tag
+    kv=re.search(r'keyTimes="([^"]*)"',tag); vv=re.search(r'values="([^"]*)"',tag)
+    k=[float(x) for x in kv.group(1).split(';')]; v=vv.group(1).split(';')
+    wrapv=[b for a,b in zip(k,v) if a<=1-d+1e-9][-1]
+    pairs=sorted(((a+d)%1,b) for a,b in zip(k,v) if a<1-1e-9)
+    pairs=[(0,wrapv)]+[q for q in pairs if q[0]>1e-9]+[(1,wrapv)]
+    tag=tag.replace(kv.group(0),'keyTimes="'+';'.join('0' if a==0 else '1' if a==1 else f'{a:.4f}' for a,b in pairs)+'"')
+    return tag.replace(vv.group(0),'values="'+';'.join(b for a,b in pairs)+'"')
+for cls in ['rf','rbag','mm1','mm2','mm3','pa','pk','ptx','rc']:
+    a=s.find(f'<div class="{cls}">'); b=s.find('</svg></div>',a)+12
+    s=s[:a]+re.sub(r'<animate\w*[^>]*>',lambda m:rot_smil(m.group(0)),s[a:b])+s[b:]
+
 def squash_kf(m):
     name,body=m.group(1),m.group(2)
     fr=re.findall(r'([\d.]+)%\{([^}]*)\}',body)
