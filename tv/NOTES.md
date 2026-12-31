@@ -416,3 +416,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Dec 29 17:16 — Brookwood-tv-Livingroom (Pi 5, passive case) all-day temp log 06:20-17:10: steady 52.7-56.0 C, throttled 0x0 the whole day. Passive case is fine.
 
 ## Dec 29 17:47 — Brookwood-tv-Livingroom: magnetic USB fan on top of the passive case (high) + official 27W supply: 54 C -> 33.4 C in 30 min, throttled 0x0, 4.99 V in. Good setup for all Pi 5s.
+
+## Dec 31 11:05 — chase-v11: deer waits until the bear is right behind him; bear rears up on hind legs with open mouth/teeth + ROAR while the deer looks back shaking with "!" (8.35-9.85 s), then deer runs and bear chases. Fox stops closer (left 975); turkey "!" and fox GRRR together (16.2-17.7 s), then turkey runs and fox follows. More detailed deer (antlers, white throat/rump/tail, shading) and bear (hump, fur shading, claws, muzzle). Made with tv/design/scripts/retime_v11.py from the v10 file.
