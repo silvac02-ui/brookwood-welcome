@@ -132,29 +132,69 @@ def sc_fn(t): return 0,0,lerp(SC_OP,t),1
 def bag_fn(t): return 0,0,(lerp(SC_OP,t) if t<25.4 else 0),1
 
 def hide(t0,t1): return f'<animate attributeName="opacity" values="1;0;1;1" keyTimes="0;{kt(t0)};{kt(t1)};1" dur="42.0s" calcMode="discrete" repeatCount="indefinite"/>'
-def fig(sc,mir,hand,tip,hey,laugh):
+def vis(wins,default_on=False):
+    """opacity on during the (t0,t1) windows (or off during them if default_on)"""
+    ks=['0'];vs=['1' if default_on else '0']
+    for t0,t1 in sorted(wins):
+        ks+= [kt(t0),kt(t1)]; vs+= (['0','1'] if default_on else ['1','0'])
+    ks.append('1'); vs.append(vs[-1])
+    return f'<animate attributeName="opacity" values="{";".join(vs)}" keyTimes="{";".join(ks)}" dur="42.0s" calcMode="discrete" repeatCount="indefinite"/>'
+def hops(jumps):
+    """jumps: [(t,height,dur)] -> discrete translate list on the 0.05 s grid"""
+    v=[]
+    for i in range(N):
+        t=i*DT; y=0
+        for t0,h,d in jumps:
+            if t0<=t<t0+d: u=(t-t0)/d; y=-h*4*u*(1-u)
+        v.append(f'0 {y:.1f}')
+    return disc('transform','translate',v)
+def fig(mir,hand,tip,P):
     W,H=60,80
     hx,hy=hand; tx,ty=tip
-    g=f'<g stroke="#f6f0e2" stroke-width="3" stroke-linecap="round" fill="none">'
-    body=('<circle cx="30" cy="12" r="8"/><path d="M30 20 V48 M30 48 L22 78 M30 48 L38 78"/>')
-    calm=(f'<g>{hide(hey[0],hey[1])}<path d="M30 26 L{hx} {hy} M30 30 L{hx-2} {hy+3}"/></g>'
-          f'<g opacity="0">{show(hey[0],hey[1])}<path d="M30 26 L18 6 M30 30 L{hx-2} {hy+3}"/></g>')
+    HEY,AWW,LAU,BLINK=P['hey'],P['aww'],P['laugh'],P['blink']
+    busy=[HEY,AWW,LAU]
+    st='stroke="#f6f0e2" stroke-width="3" stroke-linecap="round" fill="none"'
+    body=f'<g {st}><circle cx="30" cy="12" r="8"/><path d="M30 20 V48 M30 48 L22 78 M30 48 L38 78"/></g>'
+    # arms: holding the stick; surprise = free arm thrown up (waving); laugh = hand on belly
+    free_calm=f'<path d="M30 30 L{hx-2} {hy+3}"/>'
+    free_hey=(f'<g><animateTransform attributeName="transform" type="rotate" values="0 30 27;-18 30 27;0 30 27" dur=".35s" repeatCount="indefinite"/>'
+              f'<path d="M30 27 L{P["up"][0]} {P["up"][1]}"/><circle cx="{P["up"][0]}" cy="{P["up"][1]}" r="1.6" fill="#f6f0e2" stroke="none"/></g>')
+    free_laugh='<path d="M30 30 L38 38 L31 42"/>'
+    arms=(f'<g {st}><path d="M30 26 L{hx} {hy}"/>'
+          f'<g>{vis([HEY,LAU],True)}{free_calm}</g><g opacity="0">{vis([HEY])}{free_hey}</g><g opacity="0">{vis([LAU])}{free_laugh}</g></g>')
     stick=(f'<g><animateTransform attributeName="transform" type="rotate" values="0 {hx} {hy};-4 {hx} {hy};0 {hx} {hy}" dur="2.4s" repeatCount="indefinite"/>'
            f'<path d="M{hx} {hy} L{tx} {ty}" stroke="#a27a4e" stroke-width="2"/>'
            f'<rect x="{tx-4}" y="{ty-4}" width="8" height="7" rx="2.4" fill="#f1d6a8" stroke="#c98d4a" stroke-width="1"/></g>')
-    face=('<g stroke="none" fill="#f6f0e2"><circle cx="33" cy="10.5" r="1.3"/><circle cx="27.5" cy="10.5" r="1.3"/></g>'
-          + f'<g>{hide(hey[0],(laugh or hey)[1])}<path d="M27 15 q3 2.4 6 0" stroke-width="1.6"/></g>'
-          + f'<g opacity="0">{show(hey[0],hey[1])}<ellipse cx="30" cy="15.6" rx="2" ry="2.4" stroke-width="1.4"/></g>'
-          + (f'<g opacity="0">{show(laugh[0],laugh[1])}<path d="M26.5 14.6 q3.5 4 7 0z" stroke-width="1.4" fill="#f6f0e2"/></g>' if laugh else ''))
-    inner=g+body+calm+'</g>'+stick+'<g stroke="#f6f0e2" fill="none">'+face+'</g>'
+    W_='#f6f0e2'
+    face=(
+      # happy eyes (with blinks) / wide eyes / sad eyes / laughing eyes
+      f'<g>{vis(busy+BLINK,True)}<g fill="{W_}"><circle cx="33" cy="10.5" r="1.3"/><circle cx="27.5" cy="10.5" r="1.3"/></g></g>'
+      f'<g opacity="0">{vis(BLINK)}<path d="M26.3 10.6h2.4M31.8 10.6h2.4" stroke="{W_}" stroke-width="1.2"/></g>'
+      f'<g opacity="0">{vis([HEY])}<circle cx="27" cy="10.2" r="2.3" fill="#1d120b" stroke="{W_}" stroke-width="1"/><circle cx="33.4" cy="10.2" r="2.3" fill="#1d120b" stroke="{W_}" stroke-width="1"/>'
+      f'<circle cx="27.6" cy="10.2" r=".9" fill="{W_}"/><circle cx="34" cy="10.2" r=".9" fill="{W_}"/><path d="M24.6 6.4l3.6-1M31.8 5.4l3.6 1" stroke="{W_}" stroke-width="1.2"/></g>'
+      f'<g opacity="0">{vis([AWW])}<g fill="{W_}"><circle cx="27.5" cy="11" r="1.2"/><circle cx="33" cy="11" r="1.2"/></g><path d="M25 8.2l3.6 1.2M35.4 8.2l-3.6 1.2" stroke="{W_}" stroke-width="1.1"/></g>'
+      f'<g opacity="0">{vis([LAU])}<path d="M26 11 q1.5-2 3 0M31.5 11 q1.5-2 3 0" stroke="{W_}" stroke-width="1.2" fill="none"/></g>'
+      # mouths
+      f'<g>{vis(busy,True)}<path d="M27 15 q3 2.4 6 0" stroke="{W_}" stroke-width="1.6" fill="none"/></g>'
+      f'<g opacity="0">{vis([HEY])}<ellipse cx="30" cy="16" rx="2.4" ry="3" fill="#1d120b" stroke="{W_}" stroke-width="1.3"/></g>'
+      f'<g opacity="0">{vis([AWW])}<path d="M27 17 q3 -2.6 6 0" stroke="{W_}" stroke-width="1.5" fill="none"/></g>'
+      f'<g opacity="0">{vis([LAU])}<path d="M26 14.2 q4 5.4 8 0z" fill="{W_}"/></g>'
+      # shock lines around the head while surprised
+      f'<g opacity="0">{vis([HEY])}<path d="M19 4l-3-3M30 1.5v-3.5M41 4l3-3M19 16l-4 1M41 16l4 1" stroke="#f2c464" stroke-width="1.4" stroke-linecap="round"/></g>'
+    )
+    inner=f'<g>{hops(P["jumps"])}{body}{arms}{stick}{face}</g>'
     if mir: inner=f'<g transform="translate({W} 0) scale(-1 1)">{inner}</g>'
     return f'<svg viewBox="0 0 {W} {H}">{inner}</svg>'
-HEY=(25.6,26.9); LAUGH=(30.4,31.2)
-ADULT=fig(1,False,(46,34),(100,40),HEY,None)
-KID=fig(.7,True,(46,34),(96,31),HEY,LAUGH)
+HEY=(25.6,26.9); AWW=(27.0,29.3); LAUGH=(30.4,31.6)
+ADULT=fig(False,(46,34),(100,40),dict(hey=HEY,aww=AWW,laugh=LAUGH,blink=[(22.6,22.75),(24.1,24.25),(32.4,32.55)],
+          up=(44,6),jumps=[(25.6,8,.35),(30.5,3,.25),(30.9,3,.25)]))
+KID=fig(True,(46,34),(96,31),dict(hey=HEY,aww=AWW,laugh=LAUGH,blink=[(23.2,23.35),(24.7,24.85),(32.9,33.05)],
+          up=(18,4),jumps=[(21.6,4,.3),(22.4,4,.3),(25.6,11,.4),(26.1,11,.4),(30.45,5,.3),(30.85,5,.3),(31.25,5,.3)]))
+NOTE=(f'<g opacity="0">{vis([(21.8,23.6)])}<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;8 -18;8 -18" keyTimes="0;{kt(21.8)};{kt(23.6)};1" dur="42.0s" repeatCount="indefinite"/>'
+      '<path d="M40 30 v-9 l6-2 v9" stroke="#f6f0e2" stroke-width="1.6" fill="none"/><ellipse cx="38.6" cy="30" rx="2.4" ry="1.8" fill="#f6f0e2"/><ellipse cx="44.6" cy="28" rx="2.4" ry="1.8" fill="#f6f0e2"/></g></g>')
 TXT=lambda x,y,t0,t1,w: f'<g opacity="0">{show(t0,t1)}<text x="{x}" y="{y}" font-family="Bitter,Georgia,serif" font-weight="900" font-size="15" fill="#f6f0e2" stroke="#1d120b" stroke-width=".8">{w}</text></g>'
 PEOPLE_HTML=(f'<div class="pa">{ADULT}</div><div class="pk">{KID}</div>'
-  f'<div class="ptx"><svg viewBox="0 0 300 60">{TXT(6,22,25.6,26.9,"Hey!")}{TXT(150,30,25.6,26.9,"Hey!")}{TXT(150,30,30.4,31.2,"haha!")}</svg></div>')
+  f'<div class="ptx"><svg viewBox="0 0 300 60">{NOTE}{TXT(6,22,25.6,26.9,"Hey!")}{TXT(150,26,25.6,26.9,"Hey!!")}{TXT(146,30,27.2,29.0,"aww...")}{TXT(150,30,30.4,31.6,"haha!")}{TXT(0,22,30.6,31.6,"ha ha!")}</svg></div>')
 CSS=('.chase .pa{position:absolute;left:690px;top:983px;width:60px;height:80px;animation:rfM 42.0s linear infinite}'
      '.chase .pk{position:absolute;left:827px;top:997px;width:50px;height:66px;animation:rfM 42.0s linear infinite}'
      '.chase .ptx{position:absolute;left:680px;top:950px;width:300px;height:60px;animation:rfM 42.0s linear infinite}'
