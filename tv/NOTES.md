@@ -428,3 +428,5 @@ Run `design/add_cabin_art.py` last, after `build_live.py`, or a rebuild drops bo
 ## Jan 1 09:22 — chase-v14: fox has more detail (shaded fur, ruff, whiskers, ear fur) and swipes twice at the turkey with a raised paw + swish marks during GRRR (19.45-20.35 s); the turkey hops back each time and is never touched. Stick figures: humming note, blinks, kid bounces; on the raid wide eyes, raised brows, open mouths, shock lines, waving arm, jumps, "Hey!"/"Hey!!"; then sad brows + "aww..."; then laughing faces, kid holds belly, "haha!"/"ha ha!". Chain: retime_v11.py (deer_v10_source) -> make_raccoon.py -> fox_v14.py -> deer.html.
 
 ## Jan 1 09:56 — windy-welcome sign Pi: retry drop-in installed (/etc/systemd/system/windy-sign.service.d/retry.conf: Restart=on-failure, RestartSec=15min, StartLimitBurst=8 in 3h). Manual --force at 09:45 failed (screen asleep, Errno 113), 09:50 pushed OK.
+
+## Jan 1 10:03 — sign retry changed to every 5 min, up to 24 tries in 3 h (windy-welcome drop-in updated; pi/install.sh updated to match).
